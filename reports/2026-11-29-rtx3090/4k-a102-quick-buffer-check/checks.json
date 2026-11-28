@@ -1,0 +1,53 @@
+{
+  "release_sha256": "6a8a696d68f998cdbe69af52218f7764787ea6a592997b2e14f270fac79f3c3d",
+  "tests": [
+    {
+      "test": "resource::tests::a_depth_planes_twin_is_drawn_into_the_plane",
+      "readback_messages": [
+        "Verified exact R8 lighting values: publish_early=true, pixels=[0, 255, 0, 255, 255, 0, 255, 0, 0, 0, 255, 0, 255, 0, 0, 255]"
+      ]
+    },
+    {
+      "test": "descriptor::tests::batched_constant_slots_preserve_gpu_values_across_heaps",
+      "readback_messages": [
+        "Verified three GPU values across two heaps after repeated and missing slots"
+      ]
+    },
+    {
+      "test": "host::upcheck::tests::each_submission_reads_its_own_copy_in_pc_memory",
+      "readback_messages": []
+    },
+    {
+      "test": "host::upcheck::tests::each_submission_reads_its_own_copy_on_the_card",
+      "readback_messages": []
+    },
+    {
+      "test": "host::wide_refresh_tests::few_short_refreshes_stay_on_the_submitting_thread",
+      "readback_messages": []
+    },
+    {
+      "test": "host::card_steps::tests::joined_and_compact_spans_preserve_d3d12_bytes",
+      "readback_messages": [
+        "Verified 40 logical reads via 40 staging copies including destination gaps",
+        "Verified 40 logical reads via 1 staging copies including destination gaps",
+        "Verified 1200 logical reads via 1200 staging copies including destination gaps"
+      ]
+    },
+    {
+      "test": "host::refresh_tests::refreshes_in_front_of_the_steps_some_left_out_by_nothing_new",
+      "readback_messages": []
+    },
+    {
+      "test": "host::refresh_tests::the_quick_look_knows_clean_copies_and_every_writer_has_it_forget",
+      "readback_messages": []
+    },
+    {
+      "test": "host::upcheck::tests::two_public_copies_in_the_same_list",
+      "readback_messages": []
+    },
+    {
+      "test": "host::refresh_tests::unchanged_ranges_are_known",
+      "readback_messages": []
+    }
+  ]
+}
