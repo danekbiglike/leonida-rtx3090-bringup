@@ -1,0 +1,1688 @@
+build,elapsed_s,present_interval_us,draw_calls
+Batched descriptors,0.025931,61755,2757
+Batched descriptors,0.107132,81200,6378
+Batched descriptors,0.175862,68729,5881
+Batched descriptors,0.229117,53254,823
+Batched descriptors,0.311266,82150,8317
+Batched descriptors,0.353359,42092,1093
+Batched descriptors,0.463777,110418,10173
+Batched descriptors,0.523599,59821,2894
+Batched descriptors,0.582664,59064,3095
+Batched descriptors,0.653478,70814,7277
+Batched descriptors,0.71012,56641,3284
+Batched descriptors,0.752034,41914,3052
+Batched descriptors,0.873565,121531,10492
+Batched descriptors,0.951104,77539,5040
+Batched descriptors,1.01791,66804,4810
+Batched descriptors,1.076873,58963,4638
+Batched descriptors,1.129046,52172,1200
+Batched descriptors,1.233541,104495,9304
+Batched descriptors,1.299223,65682,5374
+Batched descriptors,1.330428,31204,0
+Batched descriptors,1.428474,98045,9896
+Batched descriptors,1.502337,73863,5069
+Batched descriptors,1.582188,79851,4897
+Batched descriptors,1.636776,54588,3644
+Batched descriptors,1.70092,64143,5835
+Batched descriptors,1.752503,51582,4479
+Batched descriptors,1.828026,75523,5408
+Batched descriptors,1.906309,78283,4824
+Batched descriptors,1.967813,61503,4991
+Batched descriptors,2.022779,54966,4495
+Batched descriptors,2.119632,96853,5062
+Batched descriptors,2.191115,71483,4939
+Batched descriptors,2.251845,60729,3966
+Batched descriptors,2.312705,60860,5786
+Batched descriptors,2.372694,59989,4712
+Batched descriptors,2.450452,77757,6175
+Batched descriptors,2.504079,53627,2451
+Batched descriptors,2.577498,73418,7549
+Batched descriptors,2.660304,82807,6856
+Batched descriptors,2.745507,85202,7420
+Batched descriptors,2.814166,68659,4536
+Batched descriptors,2.892723,78557,9992
+Batched descriptors,2.949641,56917,3756
+Batched descriptors,3.03996,90319,9836
+Batched descriptors,3.113412,73452,4822
+Batched descriptors,3.196497,83085,7598
+Batched descriptors,3.282612,86115,6117
+Batched descriptors,3.357733,75120,6067
+Batched descriptors,3.441054,83320,5776
+Batched descriptors,3.523508,82455,6368
+Batched descriptors,3.610978,87469,6060
+Batched descriptors,3.710411,99433,6071
+Batched descriptors,3.787086,76674,5434
+Batched descriptors,3.883506,96419,6590
+Batched descriptors,3.979347,95840,5860
+Batched descriptors,4.062856,83510,6502
+Batched descriptors,4.121373,58516,2131
+Batched descriptors,4.211475,90101,10169
+Batched descriptors,4.315144,103669,6152
+Batched descriptors,4.420343,105199,5904
+Batched descriptors,4.520402,100058,6403
+Batched descriptors,4.583971,63569,2367
+Batched descriptors,4.704416,120444,10110
+Batched descriptors,4.795964,91547,6529
+Batched descriptors,4.846268,50304,2
+Batched descriptors,4.969645,123376,13458
+Batched descriptors,5.077783,108138,6671
+Batched descriptors,5.155611,77827,6515
+Batched descriptors,5.248115,92504,6793
+Batched descriptors,5.330236,82121,6800
+Batched descriptors,5.424197,93960,6738
+Batched descriptors,5.506029,81831,0
+Batched descriptors,5.644287,138258,13471
+Batched descriptors,5.70756,63273,2386
+Batched descriptors,5.804188,96628,11084
+Batched descriptors,5.862896,58707,1831
+Batched descriptors,5.975347,112451,11643
+Batched descriptors,6.095912,120564,6736
+Batched descriptors,6.186099,90187,6744
+Batched descriptors,6.282762,96662,6604
+Batched descriptors,6.367943,85181,6873
+Batched descriptors,6.44972,81777,6761
+Batched descriptors,6.552853,103131,6656
+Batched descriptors,6.617969,65116,2453
+Batched descriptors,6.717549,99580,11068
+Batched descriptors,6.795855,78305,6170
+Batched descriptors,6.880669,84814,7315
+Batched descriptors,6.959149,78479,6589
+Batched descriptors,7.049514,90365,6702
+Batched descriptors,7.435158,385644,7195
+Batched descriptors,7.537257,102098,6627
+Batched descriptors,7.591106,53848,1784
+Batched descriptors,7.712636,121531,11462
+Batched descriptors,7.748126,35489,0
+Batched descriptors,7.933985,185859,14406
+Batched descriptors,8.042006,108021,6733
+Batched descriptors,8.120213,78206,6689
+Batched descriptors,8.224561,104347,6691
+Batched descriptors,8.284321,59759,5742
+Batched descriptors,8.378962,94641,7618
+Batched descriptors,8.455805,76843,6759
+Batched descriptors,8.582322,126516,6691
+Batched descriptors,8.663885,81562,6692
+Batched descriptors,8.72976,65875,2013
+Batched descriptors,8.837656,107896,11379
+Batched descriptors,8.86852,30864,0
+Batched descriptors,8.980219,111699,10429
+Batched descriptors,9.074404,94184,9352
+Batched descriptors,9.145989,71584,5370
+Batched descriptors,9.255486,109497,10035
+Batched descriptors,9.295709,40222,0
+Batched descriptors,9.437494,141785,14722
+Batched descriptors,9.538098,100603,6528
+Batched descriptors,9.622267,84168,6696
+Batched descriptors,9.724066,101799,5079
+Batched descriptors,9.801571,77505,4629
+Batched descriptors,9.864068,62496,1007
+Batched descriptors,9.938945,74876,6286
+Batched descriptors,9.976691,37747,570
+Batched descriptors,10.084771,108079,7660
+Batched descriptors,10.171704,86933,3898
+Batched descriptors,10.237831,66125,3903
+Batched descriptors,10.294723,56893,2524
+Batched descriptors,10.365885,71160,5277
+Batched descriptors,10.411842,45957,1518
+Batched descriptors,10.501419,89577,6411
+Batched descriptors,10.556578,55158,3929
+Batched descriptors,10.617258,60679,3889
+Batched descriptors,10.695243,77984,3968
+Batched descriptors,10.744029,48785,3452
+Batched descriptors,10.796923,52894,2460
+Batched descriptors,10.870043,73119,5559
+Batched descriptors,10.905758,35715,294
+Batched descriptors,11.011393,105634,7799
+Batched descriptors,11.089587,78194,3905
+Batched descriptors,11.147204,57616,2775
+Batched descriptors,11.230128,82923,5082
+Batched descriptors,11.278065,47935,616
+Batched descriptors,11.357005,78941,7240
+Batched descriptors,11.425533,68527,3927
+Batched descriptors,11.477983,52450,3925
+Batched descriptors,11.517289,39305,991
+Batched descriptors,11.586433,69144,6466
+Batched descriptors,11.64734,60907,4163
+Batched descriptors,11.693079,45739,2715
+Batched descriptors,11.729793,36713,722
+Batched descriptors,11.821889,92095,7454
+Batched descriptors,11.90053,78642,3424
+Batched descriptors,11.97287,72339,7055
+Batched descriptors,12.028572,55701,3934
+Batched descriptors,12.119816,91244,4068
+Batched descriptors,12.193864,74047,3468
+Batched descriptors,12.245327,51462,3052
+Batched descriptors,12.31229,66963,3749
+Batched descriptors,12.374165,61874,3633
+Batched descriptors,12.467023,92858,3541
+Batched descriptors,12.543359,76334,3455
+Batched descriptors,12.604401,61042,2755
+Batched descriptors,12.687601,83200,3678
+Batched descriptors,12.747839,60237,3193
+Batched descriptors,12.800402,52563,2655
+Batched descriptors,12.869981,69579,3746
+Batched descriptors,12.951318,81335,3170
+Batched descriptors,13.029085,77767,3149
+Batched descriptors,13.088529,59444,3142
+Batched descriptors,13.14971,61181,3302
+Batched descriptors,13.233637,83926,4407
+Batched descriptors,13.297468,63831,3392
+Batched descriptors,13.371878,74410,3508
+Batched descriptors,13.43969,67812,3344
+Batched descriptors,13.506287,66596,1902
+Batched descriptors,13.564986,58699,1735
+Batched descriptors,13.629327,64341,2023
+Batched descriptors,13.65647,27143,0
+Batched descriptors,13.74198,85510,3799
+Batched descriptors,13.799611,57631,1907
+Batched descriptors,13.826891,27278,0
+Batched descriptors,13.899298,72407,4232
+Batched descriptors,13.945461,46162,1468
+Batched descriptors,13.99999,54530,1041
+Batched descriptors,14.03734,37349,632
+Batched descriptors,14.088091,50750,1344
+Batched descriptors,14.139405,51314,1105
+Batched descriptors,14.182946,43540,820
+Batched descriptors,14.205518,22572,0
+Batched descriptors,14.315873,110354,6711
+Batched descriptors,14.385464,69590,3813
+Batched descriptors,14.419019,33555,0
+Batched descriptors,14.55138,132361,6933
+Batched descriptors,14.622757,71377,3046
+Batched descriptors,14.694233,71476,3347
+Batched descriptors,14.749287,55053,3226
+Batched descriptors,14.808139,58852,3683
+Batched descriptors,14.859567,51427,3428
+Batched descriptors,14.917082,57515,3919
+Batched descriptors,14.966716,49633,1990
+Batched descriptors,15.042891,76175,5838
+Batched descriptors,15.112012,69120,3741
+Batched descriptors,15.179487,67475,5642
+Batched descriptors,15.250551,71063,4133
+Batched descriptors,15.317179,66628,4279
+Batched descriptors,15.3927,75521,4309
+Batched descriptors,15.469666,76965,4080
+Batched descriptors,15.538098,68432,4934
+Batched descriptors,15.581971,43872,251
+Batched descriptors,15.647481,65510,5266
+Batched descriptors,15.729758,82276,6979
+Batched descriptors,15.817504,87746,4520
+Batched descriptors,15.862425,44920,1858
+Batched descriptors,15.963075,100650,6812
+Batched descriptors,16.043952,80876,4604
+Batched descriptors,16.120533,76581,5057
+Batched descriptors,16.153654,33121,0
+Batched descriptors,16.27388,120225,10351
+Batched descriptors,16.359338,85457,5550
+Batched descriptors,16.441397,82058,5511
+Batched descriptors,16.50676,65363,5520
+Batched descriptors,16.582788,76027,5577
+Batched descriptors,16.641245,58457,5343
+Batched descriptors,16.718664,77418,5951
+Batched descriptors,16.797649,78985,5687
+Batched descriptors,16.859104,61454,5702
+Batched descriptors,16.915977,56872,3484
+Batched descriptors,16.98857,72593,8089
+Batched descriptors,17.041747,53176,3110
+Batched descriptors,17.11019,68442,8260
+Batched descriptors,17.174102,63911,6286
+Batched descriptors,17.228176,54074,4627
+Batched descriptors,17.313751,85575,7329
+Batched descriptors,17.389668,75916,6035
+Batched descriptors,17.461177,71509,6085
+Batched descriptors,17.524408,63230,5999
+Batched descriptors,17.580674,56266,3845
+Batched descriptors,17.65647,75795,8300
+Batched descriptors,17.710285,53815,2905
+Batched descriptors,17.822098,111813,9378
+Batched descriptors,17.913256,91158,6091
+Batched descriptors,17.979648,66390,6420
+Batched descriptors,18.04363,63981,4732
+Batched descriptors,18.133434,89805,7631
+Batched descriptors,18.210724,77289,6132
+Batched descriptors,18.270099,59374,6316
+Batched descriptors,18.321616,51516,1589
+Batched descriptors,18.423475,101861,14668
+Batched descriptors,18.525602,102126,8706
+Batched descriptors,18.621641,96039,8409
+Batched descriptors,18.745062,123420,8069
+Batched descriptors,18.945553,200491,8107
+Batched descriptors,19.067757,122203,8444
+Batched descriptors,19.143624,75868,8467
+Batched descriptors,19.259221,115595,8339
+Batched descriptors,19.348208,88987,8420
+Batched descriptors,19.556056,207847,8519
+Batched descriptors,19.674318,118262,8376
+Batched descriptors,19.770084,95765,8479
+Batched descriptors,19.885009,114924,8641
+Batched descriptors,19.994873,109864,7582
+Batched descriptors,20.087039,92166,9519
+Batched descriptors,20.154477,67437,2345
+Batched descriptors,20.263621,109144,14454
+Parallel command preparation,0.06959,76757,5028
+Parallel command preparation,0.148769,79179,4949
+Parallel command preparation,0.223997,75227,4812
+Parallel command preparation,0.300294,76297,4935
+Parallel command preparation,0.361425,61131,5044
+Parallel command preparation,0.441622,80196,5826
+Parallel command preparation,0.494367,52744,1661
+Parallel command preparation,0.592199,97832,9682
+Parallel command preparation,0.662586,70386,6187
+Parallel command preparation,0.761936,99350,6819
+Parallel command preparation,0.868458,106521,6647
+Parallel command preparation,0.946865,78406,6078
+Parallel command preparation,1.025294,78428,5917
+Parallel command preparation,1.124942,99649,7431
+Parallel command preparation,1.171405,46462,0
+Parallel command preparation,1.34126,169854,14439
+Parallel command preparation,1.437431,96170,7238
+Parallel command preparation,1.530828,93397,7382
+Parallel command preparation,1.635349,104521,7443
+Parallel command preparation,1.740076,104727,8206
+Parallel command preparation,1.806509,66432,1650
+Parallel command preparation,1.922681,116171,12763
+Parallel command preparation,1.999373,76692,6493
+Parallel command preparation,2.113176,113803,7866
+Parallel command preparation,2.215678,102502,7008
+Parallel command preparation,2.316555,100875,6660
+Parallel command preparation,2.390907,74353,7551
+Parallel command preparation,2.465726,74818,5776
+Parallel command preparation,2.532366,66640,2516
+Parallel command preparation,2.632188,99821,13986
+Parallel command preparation,2.69564,63452,5780
+Parallel command preparation,2.787699,92059,8358
+Parallel command preparation,2.870916,83216,5648
+Parallel command preparation,2.958181,87264,6240
+Parallel command preparation,3.042161,83980,6578
+Parallel command preparation,3.144932,102770,5209
+Parallel command preparation,3.261613,116681,8018
+Parallel command preparation,3.450905,189292,6617
+Parallel command preparation,3.515224,64318,2715
+Parallel command preparation,3.601666,86441,10551
+Parallel command preparation,3.68388,82214,6615
+Parallel command preparation,3.763108,79227,6753
+Parallel command preparation,3.840608,77500,6503
+Parallel command preparation,3.909576,68968,659
+Parallel command preparation,4.008563,98987,12893
+Parallel command preparation,4.076095,67531,6371
+Parallel command preparation,4.141394,65299,6990
+Parallel command preparation,4.224116,82721,6682
+Parallel command preparation,4.295045,70929,6649
+Parallel command preparation,4.361129,66083,5313
+Parallel command preparation,4.458713,97584,8118
+Parallel command preparation,4.555715,97001,6705
+Parallel command preparation,4.6302,74485,6514
+Parallel command preparation,4.712016,81815,6901
+Parallel command preparation,4.774404,62387,6144
+Parallel command preparation,4.87046,96056,7270
+Parallel command preparation,4.941367,70907,6411
+Parallel command preparation,5.025452,84084,6998
+Parallel command preparation,5.103095,77643,6706
+Parallel command preparation,5.17727,74175,6707
+Parallel command preparation,5.240506,63234,6394
+Parallel command preparation,5.312453,71947,7027
+Parallel command preparation,5.380377,67923,6393
+Parallel command preparation,5.450516,70139,7037
+Parallel command preparation,5.520522,70005,6700
+Parallel command preparation,5.583508,62986,6761
+Parallel command preparation,5.655547,72039,6729
+Parallel command preparation,5.726487,70939,6730
+Parallel command preparation,5.798502,72014,6358
+Parallel command preparation,5.879935,81432,7085
+Parallel command preparation,5.929592,49657,2066
+Parallel command preparation,6.013545,83952,11349
+Parallel command preparation,6.085223,71677,6705
+Parallel command preparation,6.152812,67590,6708
+Parallel command preparation,6.227274,74461,6646
+Parallel command preparation,6.295954,68680,6771
+Parallel command preparation,6.355334,59380,5675
+Parallel command preparation,6.439864,84529,7735
+Parallel command preparation,6.515144,75279,6463
+Parallel command preparation,6.602274,87129,6949
+Parallel command preparation,6.682806,80532,6698
+Parallel command preparation,6.764538,81732,6701
+Parallel command preparation,6.848897,84358,6599
+Parallel command preparation,6.921407,72510,6790
+Parallel command preparation,7.003798,82390,6707
+Parallel command preparation,7.125555,121757,6811
+Parallel command preparation,7.215712,90156,6798
+Parallel command preparation,7.365361,149649,6837
+Parallel command preparation,7.440981,75619,5759
+Parallel command preparation,7.554841,113860,7814
+Parallel command preparation,7.659531,104689,6459
+Parallel command preparation,7.765262,105731,6461
+Parallel command preparation,7.844889,79626,5639
+Parallel command preparation,7.922988,78099,7315
+Parallel command preparation,8.001895,78906,6481
+Parallel command preparation,8.094626,92731,6483
+Parallel command preparation,8.181438,86812,7540
+Parallel command preparation,8.270291,88852,6596
+Parallel command preparation,8.348717,78426,6607
+Parallel command preparation,8.466363,117645,6655
+Parallel command preparation,8.546089,79725,5776
+Parallel command preparation,8.614661,68572,7446
+Parallel command preparation,8.683973,69312,6489
+Parallel command preparation,8.761598,77625,6941
+Parallel command preparation,8.832448,70849,6096
+Parallel command preparation,8.907921,75473,7325
+Parallel command preparation,8.971333,63411,1473
+Parallel command preparation,9.090511,119179,12946
+Parallel command preparation,9.148333,57821,3454
+Parallel command preparation,9.248085,99752,12044
+Parallel command preparation,9.329137,81052,7883
+Parallel command preparation,9.405549,76411,7588
+Parallel command preparation,9.476561,71012,7063
+Parallel command preparation,9.552675,76113,6995
+Parallel command preparation,9.647141,94466,6839
+Parallel command preparation,9.732689,85548,5790
+Parallel command preparation,9.809956,77266,5205
+Parallel command preparation,9.883984,74028,4089
+Parallel command preparation,9.953601,69616,3861
+Parallel command preparation,10.035873,82272,3889
+Parallel command preparation,10.103663,67788,3866
+Parallel command preparation,10.168626,64964,3968
+Parallel command preparation,10.240174,71547,3975
+Parallel command preparation,10.306408,66233,3977
+Parallel command preparation,10.369246,62838,3855
+Parallel command preparation,10.431798,62552,4097
+Parallel command preparation,10.485574,53775,3786
+Parallel command preparation,10.557622,72048,4244
+Parallel command preparation,10.60682,49197,3065
+Parallel command preparation,10.676763,69943,4894
+Parallel command preparation,10.755378,78614,3678
+Parallel command preparation,10.849734,94356,3680
+Parallel command preparation,10.882275,32541,0
+Parallel command preparation,11.01048,128204,7831
+Parallel command preparation,11.06931,58830,2937
+Parallel command preparation,11.162576,93266,4781
+Parallel command preparation,11.235229,72652,3743
+Parallel command preparation,11.30878,73551,4044
+Parallel command preparation,11.402761,93980,3969
+Parallel command preparation,11.479536,76775,3974
+Parallel command preparation,11.532397,52861,3711
+Parallel command preparation,11.595458,63061,4517
+Parallel command preparation,11.657204,61745,3920
+Parallel command preparation,11.741874,84670,4846
+Parallel command preparation,11.819354,77479,4403
+Parallel command preparation,11.899329,79975,4989
+Parallel command preparation,11.991404,92075,5077
+Parallel command preparation,12.077598,86193,4425
+Parallel command preparation,12.154685,77087,3275
+Parallel command preparation,12.237546,82860,2503
+Parallel command preparation,12.30897,71424,2276
+Parallel command preparation,12.383779,74809,2269
+Parallel command preparation,12.441512,57732,2757
+Parallel command preparation,12.515989,74476,2472
+Parallel command preparation,12.572915,56925,1874
+Parallel command preparation,12.658405,85490,1906
+Parallel command preparation,12.713275,54869,1815
+Parallel command preparation,12.779206,65931,1750
+Parallel command preparation,12.827235,48029,1709
+Parallel command preparation,12.89299,65754,1873
+Parallel command preparation,12.947382,54392,1896
+Parallel command preparation,12.999642,52259,1907
+Parallel command preparation,13.06277,63128,1853
+Parallel command preparation,13.126124,63354,1849
+Parallel command preparation,13.191216,65091,2131
+Parallel command preparation,13.251891,60674,2104
+Parallel command preparation,13.316828,64936,1826
+Parallel command preparation,13.415715,98888,1699
+Parallel command preparation,13.555178,139462,934
+Parallel command preparation,13.624195,69017,1265
+Parallel command preparation,13.763639,139443,826
+Parallel command preparation,13.818467,54828,882
+Parallel command preparation,13.876432,57965,1176
+Parallel command preparation,13.935092,58660,894
+Parallel command preparation,13.995486,60394,2037
+Parallel command preparation,14.073257,77770,2980
+Parallel command preparation,14.147205,73948,3990
+Parallel command preparation,14.25778,110574,5307
+Parallel command preparation,14.391792,134012,5249
+Parallel command preparation,14.484561,92768,4490
+Parallel command preparation,14.573937,89376,4642
+Parallel command preparation,14.673049,99111,4617
+Parallel command preparation,14.752384,79334,4543
+Parallel command preparation,14.836537,84153,4625
+Parallel command preparation,14.902814,66276,4099
+Parallel command preparation,15.009644,106830,5100
+Parallel command preparation,15.061891,52246,1028
+Parallel command preparation,15.151272,89381,8188
+Parallel command preparation,15.211663,60390,4168
+Parallel command preparation,15.288816,77153,5114
+Parallel command preparation,15.345213,56396,4514
+Parallel command preparation,15.446027,100814,5162
+Parallel command preparation,15.512759,66731,4477
+Parallel command preparation,15.586942,74184,4476
+Parallel command preparation,15.663121,76178,4147
+Parallel command preparation,15.733708,70587,5344
+Parallel command preparation,15.795886,62177,3787
+Parallel command preparation,15.898549,102663,5745
+Parallel command preparation,15.979075,80526,4703
+Parallel command preparation,16.061123,82048,4952
+Parallel command preparation,16.122512,61388,4970
+Parallel command preparation,16.214437,91924,5130
+Parallel command preparation,16.278906,64469,4541
+Parallel command preparation,16.356738,77832,6084
+Parallel command preparation,16.420797,64059,4710
+Parallel command preparation,16.503975,83177,6216
+Parallel command preparation,16.57946,75485,5584
+Parallel command preparation,16.647239,67778,5591
+Parallel command preparation,16.717908,70669,5604
+Parallel command preparation,16.805982,88074,5849
+Parallel command preparation,16.87544,69457,5451
+Parallel command preparation,16.963663,88222,6857
+Parallel command preparation,17.028384,64721,4926
+Parallel command preparation,17.109349,80964,7184
+Parallel command preparation,17.169098,59748,5650
+Parallel command preparation,17.262417,93319,8023
+Parallel command preparation,17.328764,66347,5044
+Parallel command preparation,17.440691,111927,7396
+Parallel command preparation,17.531771,91079,6273
+Parallel command preparation,17.622789,91017,7171
+Parallel command preparation,17.715036,92247,7348
+Parallel command preparation,17.827576,112539,7419
+Parallel command preparation,17.957109,129533,7311
+Page index and adjacent reads,0.056686,123116,9907
+Page index and adjacent reads,0.111136,54449,2130
+Page index and adjacent reads,0.22279,111654,7939
+Page index and adjacent reads,0.290718,67927,4719
+Page index and adjacent reads,0.38325,92532,5428
+Page index and adjacent reads,0.439938,56687,2043
+Page index and adjacent reads,0.495285,55346,3110
+Page index and adjacent reads,0.607088,111803,10157
+Page index and adjacent reads,0.662173,55085,3642
+Page index and adjacent reads,0.730388,68214,3173
+Page index and adjacent reads,0.797848,67460,5713
+Page index and adjacent reads,0.873158,75307,7748
+Page index and adjacent reads,0.938032,64876,2350
+Page index and adjacent reads,1.020943,82911,8101
+Page index and adjacent reads,1.090486,69542,4714
+Page index and adjacent reads,1.176053,85567,5706
+Page index and adjacent reads,1.23097,54916,4563
+Page index and adjacent reads,1.295242,64272,3455
+Page index and adjacent reads,1.361032,65789,4103
+Page index and adjacent reads,1.429298,68265,6968
+Page index and adjacent reads,1.490377,61079,2976
+Page index and adjacent reads,1.554553,64175,6983
+Page index and adjacent reads,1.614952,60398,4322
+Page index and adjacent reads,1.702816,87864,4787
+Page index and adjacent reads,1.758895,56078,2720
+Page index and adjacent reads,1.847393,88498,7267
+Page index and adjacent reads,1.914215,66822,4991
+Page index and adjacent reads,1.976659,62443,4009
+Page index and adjacent reads,2.054428,77769,5427
+Page index and adjacent reads,2.137569,83140,4732
+Page index and adjacent reads,2.190516,52947,150
+Page index and adjacent reads,2.292197,101680,5513
+Page index and adjacent reads,2.385985,93788,6966
+Page index and adjacent reads,2.483923,97937,6142
+Page index and adjacent reads,2.533927,50003,1100
+Page index and adjacent reads,2.592873,58946,3724
+Page index and adjacent reads,2.691742,98868,9322
+Page index and adjacent reads,2.750498,58756,3956
+Page index and adjacent reads,2.808859,58360,2393
+Page index and adjacent reads,2.853262,44403,3242
+Page index and adjacent reads,2.940886,87624,7035
+Page index and adjacent reads,3.030328,89441,11975
+Page index and adjacent reads,3.115839,85510,5845
+Page index and adjacent reads,5.080891,1965053,8998
+Page index and adjacent reads,5.214544,133652,6603
+Page index and adjacent reads,5.559214,344670,6542
+Page index and adjacent reads,5.797616,238401,6568
+Page index and adjacent reads,5.889318,91701,6557
+Page index and adjacent reads,6.000209,110890,6486
+Page index and adjacent reads,6.13704,136831,6667
+Page index and adjacent reads,6.256762,119721,6250
+Page index and adjacent reads,6.342917,86155,6876
+Page index and adjacent reads,6.46309,120172,6552
+Page index and adjacent reads,6.536954,73864,5849
+Page index and adjacent reads,6.643822,106868,7258
+Page index and adjacent reads,6.705063,61240,4423
+Page index and adjacent reads,6.764016,58952,2137
+Page index and adjacent reads,6.888221,124205,13199
+Page index and adjacent reads,6.955652,67430,5509
+Page index and adjacent reads,7.004735,49082,1096
+Page index and adjacent reads,7.135884,131149,13221
+Page index and adjacent reads,7.204204,68319,2563
+Page index and adjacent reads,7.282795,78590,6971
+Page index and adjacent reads,7.68103,398235,10846
+Page index and adjacent reads,7.792847,111816,6743
+Page index and adjacent reads,7.860175,67328,5522
+Page index and adjacent reads,7.964824,104649,7965
+Page index and adjacent reads,8.100026,135201,2309
+Page index and adjacent reads,8.182597,82571,8010
+Page index and adjacent reads,8.265928,83330,9854
+Page index and adjacent reads,8.373078,107150,7286
+Page index and adjacent reads,8.450002,76923,6915
+Page index and adjacent reads,8.554232,104229,6874
+Page index and adjacent reads,8.617064,62832,6581
+Page index and adjacent reads,8.682522,65457,3666
+Page index and adjacent reads,8.754592,72070,5581
+Page index and adjacent reads,8.846249,91657,10767
+Page index and adjacent reads,8.931078,84829,7487
+Page index and adjacent reads,8.970833,39754,627
+Page index and adjacent reads,9.070577,99744,9665
+Page index and adjacent reads,9.122189,51611,4258
+Page index and adjacent reads,9.276343,154153,13669
+Page index and adjacent reads,9.376322,99979,6837
+Page index and adjacent reads,9.436354,60032,6017
+Page index and adjacent reads,9.532286,95931,7521
+Page index and adjacent reads,9.601446,69160,6632
+Page index and adjacent reads,9.636295,34848,281
+Page index and adjacent reads,9.743246,106951,12261
+Page index and adjacent reads,9.803433,60186,4163
+Page index and adjacent reads,9.886916,83483,9873
+Page index and adjacent reads,9.973251,86335,7651
+Page index and adjacent reads,10.045447,72196,5152
+Page index and adjacent reads,10.121065,75617,4793
+Page index and adjacent reads,10.193425,72360,4810
+Page index and adjacent reads,10.248701,55276,559
+Page index and adjacent reads,10.318099,69397,8051
+Page index and adjacent reads,10.380627,62528,3934
+Page index and adjacent reads,10.434388,53760,3291
+Page index and adjacent reads,10.503894,69506,6258
+Page index and adjacent reads,10.554259,50365,4474
+Page index and adjacent reads,10.605474,51214,3109
+Page index and adjacent reads,10.664211,58737,5463
+Page index and adjacent reads,10.745601,81389,4966
+Page index and adjacent reads,10.79635,50748,4177
+Page index and adjacent reads,10.84171,45360,1589
+Page index and adjacent reads,10.913837,72126,7267
+Page index and adjacent reads,10.969964,56127,4421
+Page index and adjacent reads,11.018333,48369,1580
+Page index and adjacent reads,11.096557,78224,7252
+Page index and adjacent reads,11.152271,55713,4454
+Page index and adjacent reads,11.20599,53719,2346
+Page index and adjacent reads,11.265188,59197,4768
+Page index and adjacent reads,11.333652,68464,5159
+Page index and adjacent reads,11.407602,73950,6781
+Page index and adjacent reads,11.653228,245626,5873
+Page index and adjacent reads,11.729434,76205,5314
+Page index and adjacent reads,11.819964,90529,4748
+Page index and adjacent reads,11.87283,52865,3774
+Page index and adjacent reads,11.927609,54779,3640
+Page index and adjacent reads,11.993015,65406,4635
+Page index and adjacent reads,12.048512,55496,2742
+Page index and adjacent reads,12.120164,71651,7366
+Page index and adjacent reads,12.187203,67038,4304
+Page index and adjacent reads,12.268007,80804,4832
+Page index and adjacent reads,12.355599,87592,4793
+Page index and adjacent reads,12.429626,74027,3773
+Page index and adjacent reads,12.491171,61544,3775
+Page index and adjacent reads,12.542506,51335,870
+Page index and adjacent reads,12.60774,65233,3581
+Page index and adjacent reads,12.671586,63845,7007
+Page index and adjacent reads,12.734718,63131,4093
+Page index and adjacent reads,12.785424,50706,1180
+Page index and adjacent reads,12.880598,95174,6636
+Page index and adjacent reads,12.9508,70201,3849
+Page index and adjacent reads,13.01427,63470,3845
+Page index and adjacent reads,13.063418,49148,736
+Page index and adjacent reads,13.13865,75232,6870
+Page index and adjacent reads,13.189262,50611,1281
+Page index and adjacent reads,13.262429,73167,6505
+Page index and adjacent reads,13.312873,50442,1301
+Page index and adjacent reads,13.377552,64679,5717
+Page index and adjacent reads,13.460437,82885,4527
+Page index and adjacent reads,13.516415,55977,3790
+Page index and adjacent reads,13.565153,48738,625
+Page index and adjacent reads,13.636913,71759,7083
+Page index and adjacent reads,13.703854,66941,3422
+Page index and adjacent reads,13.773473,69618,4244
+Page index and adjacent reads,13.823436,49963,2084
+Page index and adjacent reads,13.897486,74049,5674
+Page index and adjacent reads,13.953198,55711,3559
+Page index and adjacent reads,14.010462,57265,3806
+Page index and adjacent reads,14.066313,55850,3929
+Page index and adjacent reads,14.131537,65224,3533
+Page index and adjacent reads,14.198513,66976,3695
+Page index and adjacent reads,14.248648,50134,1980
+Page index and adjacent reads,14.33255,83902,3766
+Page index and adjacent reads,14.384527,51976,1250
+Page index and adjacent reads,14.457126,72599,4849
+Page index and adjacent reads,14.525015,67888,3150
+Page index and adjacent reads,14.585379,60363,2177
+Page index and adjacent reads,14.636615,51236,2556
+Page index and adjacent reads,14.697981,61365,4389
+Page index and adjacent reads,14.750749,52767,2282
+Page index and adjacent reads,14.816493,65743,3811
+Page index and adjacent reads,14.88577,69277,3018
+Page index and adjacent reads,14.9505,64730,2681
+Page index and adjacent reads,14.997647,47146,1566
+Page index and adjacent reads,15.079438,81791,4024
+Page index and adjacent reads,15.132635,53197,2315
+Page index and adjacent reads,15.214804,82168,2636
+Page index and adjacent reads,15.262482,47678,1607
+Page index and adjacent reads,15.330915,68432,3088
+Page index and adjacent reads,15.40603,75114,2331
+Page index and adjacent reads,15.471004,64973,2321
+Page index and adjacent reads,15.519289,48285,2019
+Page index and adjacent reads,15.582799,63510,2602
+Page index and adjacent reads,15.640379,57579,2373
+Page index and adjacent reads,15.68516,44781,1647
+Page index and adjacent reads,15.739318,54157,3002
+Page index and adjacent reads,15.789912,50594,1997
+Page index and adjacent reads,15.852953,63041,2021
+Page index and adjacent reads,15.934585,81631,2161
+Page index and adjacent reads,15.978163,43577,516
+Page index and adjacent reads,16.040654,62491,2080
+Page index and adjacent reads,16.082871,42216,372
+Page index and adjacent reads,16.134384,51513,1338
+Page index and adjacent reads,16.179473,45088,789
+Page index and adjacent reads,16.21982,40346,530
+Page index and adjacent reads,16.278861,59042,1085
+Page index and adjacent reads,16.322972,44110,671
+Page index and adjacent reads,16.367715,44743,1966
+Page index and adjacent reads,16.420154,52438,3153
+Page index and adjacent reads,16.480178,60024,3254
+Page index and adjacent reads,16.538189,58011,4166
+Page index and adjacent reads,16.601557,63367,4958
+Page index and adjacent reads,16.65057,49012,733
+Page index and adjacent reads,16.743436,92866,8460
+Page index and adjacent reads,16.800014,56578,3453
+Page index and adjacent reads,16.873364,73349,5867
+Page index and adjacent reads,16.905967,32603,0
+Page index and adjacent reads,16.999927,93959,9182
+Page index and adjacent reads,17.059524,59597,4342
+Page index and adjacent reads,17.116045,56521,5045
+Page index and adjacent reads,17.160945,44898,437
+Page index and adjacent reads,17.264304,103359,9441
+Page index and adjacent reads,17.31984,55536,4271
+Page index and adjacent reads,17.386922,67082,4279
+Page index and adjacent reads,17.434439,47516,3093
+Page index and adjacent reads,17.523377,88938,7062
+Page index and adjacent reads,17.595715,72337,4792
+Page index and adjacent reads,17.655448,59733,4764
+Page index and adjacent reads,17.700634,45185,950
+Page index and adjacent reads,17.79387,93236,9342
+Page index and adjacent reads,17.852599,58729,4385
+Page index and adjacent reads,17.90895,56349,4606
+Page index and adjacent reads,17.959134,50185,1478
+Page index and adjacent reads,18.0285,69365,8145
+Page index and adjacent reads,18.079601,51100,2361
+Page index and adjacent reads,18.166464,86863,6672
+Page index and adjacent reads,18.199656,33191,0
+Page index and adjacent reads,18.321377,121721,9067
+Page index and adjacent reads,18.381521,60144,4715
+Page index and adjacent reads,18.434467,52945,3778
+Page index and adjacent reads,18.490705,56238,5241
+Page index and adjacent reads,18.563081,72376,5233
+Page index and adjacent reads,18.626013,62932,4796
+Page index and adjacent reads,18.68099,54976,3782
+Page index and adjacent reads,18.770778,89788,6876
+Page index and adjacent reads,18.852772,81993,5784
+Page index and adjacent reads,18.935264,82492,5441
+Page index and adjacent reads,19.024566,89301,4050
+Page index and adjacent reads,19.070825,46259,2432
+Page index and adjacent reads,19.150068,79243,6611
+Page index and adjacent reads,19.209412,59343,4077
+Page index and adjacent reads,19.271965,62553,4955
+Page index and adjacent reads,19.317725,45760,3461
+Page index and adjacent reads,19.350141,32416,2122
+Page index and adjacent reads,19.641079,290937,11677
+Page index and adjacent reads,19.718657,77578,6143
+Page index and adjacent reads,19.776017,57360,6156
+Page index and adjacent reads,19.840549,64531,7280
+Page index and adjacent reads,19.916595,76046,7375
+Page index and adjacent reads,19.984909,68313,5044
+Page index and adjacent reads,20.056919,72010,2990
+Page index and adjacent reads,20.226234,169315,12040
+Page index and adjacent reads,20.307474,81239,6435
+Page index and adjacent reads,20.395277,87803,6778
+Page index and adjacent reads,20.488266,92989,8172
+Page index and adjacent reads,20.543885,55618,1406
+Quick clean-buffer check,0.057465,123867,4961
+Quick clean-buffer check,0.144398,86932,4860
+Quick clean-buffer check,0.245322,100923,1812
+Quick clean-buffer check,0.342914,97592,8398
+Quick clean-buffer check,0.454525,111610,4914
+Quick clean-buffer check,0.555797,101272,5306
+Quick clean-buffer check,0.652563,96764,4863
+Quick clean-buffer check,0.749448,96886,5419
+Quick clean-buffer check,0.859002,109553,4810
+Quick clean-buffer check,0.926593,67591,4857
+Quick clean-buffer check,1.02462,98026,5254
+Quick clean-buffer check,1.091613,66991,5117
+Quick clean-buffer check,1.133517,41905,7
+Quick clean-buffer check,1.240384,106866,9642
+Quick clean-buffer check,1.298832,58449,4530
+Quick clean-buffer check,1.397285,98451,5337
+Quick clean-buffer check,1.488686,91400,4806
+Quick clean-buffer check,1.569944,81258,4805
+Quick clean-buffer check,1.660873,90929,5424
+Quick clean-buffer check,1.700509,39635,0
+Quick clean-buffer check,1.849982,149474,9921
+Quick clean-buffer check,1.94184,91857,4360
+Quick clean-buffer check,2.007426,65585,4280
+Quick clean-buffer check,2.105842,98417,5331
+Quick clean-buffer check,2.170707,64863,4372
+Quick clean-buffer check,2.215271,44564,246
+Quick clean-buffer check,2.397234,181963,9128
+Quick clean-buffer check,2.490511,93277,4171
+Quick clean-buffer check,2.566217,75705,4620
+Quick clean-buffer check,2.621074,54857,3605
+Quick clean-buffer check,2.728724,107650,6731
+Quick clean-buffer check,2.814965,86239,6342
+Quick clean-buffer check,2.909665,94700,8172
+Quick clean-buffer check,3.024235,114570,7808
+Quick clean-buffer check,3.126202,101966,7271
+Quick clean-buffer check,3.211088,84885,7041
+Quick clean-buffer check,3.315889,104801,7329
+Quick clean-buffer check,3.40119,85300,6503
+Quick clean-buffer check,3.490945,89756,6265
+Quick clean-buffer check,3.562188,71241,7276
+Quick clean-buffer check,3.65036,88172,6326
+Quick clean-buffer check,3.737404,87044,6547
+Quick clean-buffer check,3.845654,108249,7761
+Quick clean-buffer check,3.941625,95971,6064
+Quick clean-buffer check,4.039546,97920,7466
+Quick clean-buffer check,4.116511,76964,6528
+Quick clean-buffer check,4.231802,115291,7096
+Quick clean-buffer check,4.319299,87496,4484
+Quick clean-buffer check,4.418731,99430,9166
+Quick clean-buffer check,4.498978,80248,6276
+Quick clean-buffer check,4.593997,95019,7276
+Quick clean-buffer check,4.684991,90993,6932
+Quick clean-buffer check,4.772289,87298,6841
+Quick clean-buffer check,4.851413,79124,6449
+Quick clean-buffer check,4.956411,104998,6750
+Quick clean-buffer check,5.041882,85470,6046
+Quick clean-buffer check,5.117353,75471,7361
+Quick clean-buffer check,5.183658,66304,2531
+Quick clean-buffer check,5.291842,108184,10659
+Quick clean-buffer check,5.360048,68205,5332
+Quick clean-buffer check,5.469194,109146,7723
+Quick clean-buffer check,5.54994,80745,5899
+Quick clean-buffer check,5.62539,75450,6244
+Quick clean-buffer check,5.707459,82068,6386
+Quick clean-buffer check,5.772859,65400,5869
+Quick clean-buffer check,5.858363,85504,8288
+Quick clean-buffer check,5.941226,82862,6509
+Quick clean-buffer check,6.029553,88327,6547
+Quick clean-buffer check,6.115323,85770,6580
+Quick clean-buffer check,6.202016,86692,6551
+Quick clean-buffer check,6.281394,79378,6082
+Quick clean-buffer check,6.357164,75770,2038
+Quick clean-buffer check,6.433791,76626,11197
+Quick clean-buffer check,6.534753,100962,6953
+Quick clean-buffer check,6.633926,99172,1924
+Quick clean-buffer check,6.736763,102837,10995
+Quick clean-buffer check,6.834987,98223,6550
+Quick clean-buffer check,6.922676,87689,6844
+Quick clean-buffer check,7.008174,85498,6263
+Quick clean-buffer check,7.0908,82626,6880
+Quick clean-buffer check,7.150484,59683,1305
+Quick clean-buffer check,7.24627,95786,11257
+Quick clean-buffer check,7.413522,167252,9149
+Quick clean-buffer check,7.485786,72263,3781
+Quick clean-buffer check,7.597577,111791,9570
+Quick clean-buffer check,7.691893,94315,6551
+Quick clean-buffer check,7.791717,99823,6787
+Quick clean-buffer check,7.888156,96439,6720
+Quick clean-buffer check,7.977545,89388,6742
+Quick clean-buffer check,8.015652,38107,0
+Quick clean-buffer check,8.162395,146743,13631
+Quick clean-buffer check,8.261821,99425,4499
+Quick clean-buffer check,8.566519,304697,9239
+Quick clean-buffer check,8.652677,86157,6561
+Quick clean-buffer check,8.793863,141186,7090
+Quick clean-buffer check,8.871591,77728,7208
+Quick clean-buffer check,8.931299,59707,72
+Quick clean-buffer check,9.087783,156484,14077
+Quick clean-buffer check,9.171618,83834,3747
+Quick clean-buffer check,9.276917,105300,10491
+Quick clean-buffer check,9.318395,41477,0
+Quick clean-buffer check,9.494753,176358,14245
+Quick clean-buffer check,9.726465,231711,7081
+Quick clean-buffer check,9.860908,134444,4745
+Quick clean-buffer check,9.9766,115691,4200
+Quick clean-buffer check,10.080898,104298,4466
+Quick clean-buffer check,10.173286,92387,4554
+Quick clean-buffer check,10.27748,104194,4587
+Quick clean-buffer check,10.373317,95835,4584
+Quick clean-buffer check,10.448814,75496,4269
+Quick clean-buffer check,10.529805,80991,4691
+Quick clean-buffer check,10.62062,90815,4911
+Quick clean-buffer check,10.697725,77105,5175
+Quick clean-buffer check,10.789547,91821,5251
+Quick clean-buffer check,10.869338,79790,5502
+Quick clean-buffer check,10.95371,84373,5471
+Quick clean-buffer check,11.012862,59151,50
+Quick clean-buffer check,11.157556,144694,10356
+Quick clean-buffer check,11.249675,92119,5736
+Quick clean-buffer check,11.34275,93074,5691
+Quick clean-buffer check,11.401387,58636,1701
+Quick clean-buffer check,11.597982,196596,9348
+Quick clean-buffer check,11.699908,101926,5272
+Quick clean-buffer check,11.771947,72038,4379
+Quick clean-buffer check,11.86558,93633,3784
+Quick clean-buffer check,11.927674,62093,3655
+Quick clean-buffer check,11.983101,55427,3615
+Quick clean-buffer check,12.057183,74081,4550
+Quick clean-buffer check,12.117581,60398,4797
+Quick clean-buffer check,12.195745,78163,4299
+Quick clean-buffer check,12.268954,73209,4282
+Quick clean-buffer check,12.314159,45205,72
+Quick clean-buffer check,12.52141,207251,8831
+Quick clean-buffer check,12.587852,66441,2893
+Quick clean-buffer check,12.667481,79629,6220
+Quick clean-buffer check,12.706713,39231,0
+Quick clean-buffer check,12.859383,152670,8843
+Quick clean-buffer check,12.953117,93734,4283
+Quick clean-buffer check,13.018775,65658,4558
+Quick clean-buffer check,13.073781,55005,2571
+Quick clean-buffer check,13.17318,99398,6102
+Quick clean-buffer check,13.243749,70569,3882
+Quick clean-buffer check,13.33183,88080,4755
+Quick clean-buffer check,13.432145,100314,4257
+Quick clean-buffer check,13.523907,91763,4374
+Quick clean-buffer check,13.582183,58275,977
+Quick clean-buffer check,13.673837,91654,7637
+Quick clean-buffer check,13.766475,92638,4296
+Quick clean-buffer check,13.847014,80538,4287
+Quick clean-buffer check,13.919372,72357,3249
+Quick clean-buffer check,13.990606,71235,5129
+Quick clean-buffer check,14.087995,97388,4363
+Quick clean-buffer check,14.15626,68265,3851
+Quick clean-buffer check,14.260321,104061,5181
+Quick clean-buffer check,14.322633,62312,1464
+Quick clean-buffer check,14.408066,85432,4919
+Quick clean-buffer check,14.521141,113075,2471
+Quick clean-buffer check,14.584084,62942,2193
+Quick clean-buffer check,14.647034,62950,1846
+Quick clean-buffer check,14.708201,61166,1839
+Quick clean-buffer check,14.777862,69661,1842
+Quick clean-buffer check,14.924871,147009,1839
+Quick clean-buffer check,15.002136,77264,1842
+Quick clean-buffer check,15.060322,58185,2296
+Quick clean-buffer check,15.153022,92699,1973
+Quick clean-buffer check,15.214474,61452,1623
+Quick clean-buffer check,15.298519,84045,2031
+Quick clean-buffer check,15.361973,63454,1817
+Quick clean-buffer check,15.39565,33675,0
+Quick clean-buffer check,15.531379,135730,3678
+Quick clean-buffer check,15.628579,97200,1855
+Quick clean-buffer check,15.676835,48255,1900
+Quick clean-buffer check,15.756281,79446,2199
+Quick clean-buffer check,15.838969,82687,1695
+Quick clean-buffer check,15.928461,89491,1598
+Quick clean-buffer check,15.980197,51735,585
+Quick clean-buffer check,16.046476,66278,1505
+Quick clean-buffer check,16.116943,70467,796
+Quick clean-buffer check,16.183385,66441,1116
+Quick clean-buffer check,16.249472,66087,816
+Quick clean-buffer check,16.308622,59149,2002
+Quick clean-buffer check,16.359361,50740,2901
+Quick clean-buffer check,16.433476,74114,3832
+Quick clean-buffer check,16.494552,61075,5021
+Quick clean-buffer check,16.564954,70401,4726
+Quick clean-buffer check,16.647034,82079,4186
+Quick clean-buffer check,16.738114,91080,5511
+Quick clean-buffer check,16.79082,52706,0
+Quick clean-buffer check,16.909929,119109,9266
+Quick clean-buffer check,16.992884,82954,4664
+Quick clean-buffer check,17.076531,83647,4459
+Quick clean-buffer check,17.133536,57005,2643
+Quick clean-buffer check,17.214736,81199,6755
+Quick clean-buffer check,17.264859,50124,715
+Quick clean-buffer check,17.336612,71752,8034
+Quick clean-buffer check,17.401818,65207,5420
+Quick clean-buffer check,17.475451,73632,4752
+Quick clean-buffer check,17.543469,68017,5149
+Quick clean-buffer check,17.59693,53461,1778
+Quick clean-buffer check,17.684315,87385,8353
+Quick clean-buffer check,17.764281,79965,4839
+Quick clean-buffer check,17.846665,82384,4834
+Quick clean-buffer check,17.902181,55516,4017
+Quick clean-buffer check,18.006652,104471,5665
+Quick clean-buffer check,18.113004,106352,4665
+Quick clean-buffer check,18.168433,55428,3895
+Quick clean-buffer check,18.278883,110450,5677
+Quick clean-buffer check,18.371575,92691,4770
+Quick clean-buffer check,18.431763,60188,4984
+Quick clean-buffer check,18.489844,58080,3219
+Quick clean-buffer check,18.567588,77744,6641
+Quick clean-buffer check,18.626392,58803,1687
+Quick clean-buffer check,18.728705,102314,9237
+Quick clean-buffer check,18.790208,61501,5515
+Quick clean-buffer check,18.879013,88806,5217
+Quick clean-buffer check,18.913793,34778,0
+Quick clean-buffer check,19.047368,133575,11141
+Quick clean-buffer check,19.123964,76595,5423
+Quick clean-buffer check,19.209589,85625,6441
+Quick clean-buffer check,19.292754,83165,5937
+Quick clean-buffer check,19.390425,97670,7332
+Quick clean-buffer check,19.478854,88429,6623
+Quick clean-buffer check,19.518413,39558,0
+Quick clean-buffer check,19.640094,121680,13705
+Quick clean-buffer check,19.689659,49565,251
+Quick clean-buffer check,19.916677,227017,14406
+Quick clean-buffer check,19.988446,71769,4189
+Quick clean-buffer check,20.092306,103860,10102
+Quick clean-buffer check,20.201422,109115,8205
+Quick clean-buffer check,20.302231,100809,6966
+"Eight refresh workers, run A",0.081873,112381,4681
+"Eight refresh workers, run A",0.151466,69592,4715
+"Eight refresh workers, run A",0.250754,99287,4704
+"Eight refresh workers, run A",0.317644,66891,4582
+"Eight refresh workers, run A",0.392936,75291,4431
+"Eight refresh workers, run A",0.463027,70090,3971
+"Eight refresh workers, run A",0.54098,77953,5325
+"Eight refresh workers, run A",0.641549,100569,6667
+"Eight refresh workers, run A",0.694095,52545,58
+"Eight refresh workers, run A",0.847002,152907,11074
+"Eight refresh workers, run A",0.93822,91217,5133
+"Eight refresh workers, run A",1.028189,89969,5065
+"Eight refresh workers, run A",1.110083,81892,4512
+"Eight refresh workers, run A",1.205156,95074,5739
+"Eight refresh workers, run A",1.293898,88742,4711
+"Eight refresh workers, run A",1.372369,78470,4674
+"Eight refresh workers, run A",1.46501,92641,5130
+"Eight refresh workers, run A",1.542585,77575,4793
+"Eight refresh workers, run A",1.628843,86258,4935
+"Eight refresh workers, run A",1.702142,73299,5809
+"Eight refresh workers, run A",1.790871,88728,4961
+"Eight refresh workers, run A",1.882165,91293,5090
+"Eight refresh workers, run A",1.966992,84826,4876
+"Eight refresh workers, run A",2.033109,66117,4807
+"Eight refresh workers, run A",2.129526,96417,4825
+"Eight refresh workers, run A",2.214086,84559,4893
+"Eight refresh workers, run A",2.277549,63463,3638
+"Eight refresh workers, run A",2.377426,99876,6890
+"Eight refresh workers, run A",2.449445,72018,4801
+"Eight refresh workers, run A",2.528937,79491,4914
+"Eight refresh workers, run A",2.608291,79353,4676
+"Eight refresh workers, run A",2.693765,85475,4893
+"Eight refresh workers, run A",2.789711,95946,4975
+"Eight refresh workers, run A",2.87785,88138,5097
+"Eight refresh workers, run A",2.952173,74322,5637
+"Eight refresh workers, run A",3.060739,108565,6892
+"Eight refresh workers, run A",3.136265,75526,6461
+"Eight refresh workers, run A",3.228595,92330,7100
+"Eight refresh workers, run A",3.318789,90194,6600
+"Eight refresh workers, run A",3.408903,90113,6731
+"Eight refresh workers, run A",3.539858,130955,7006
+"Eight refresh workers, run A",3.670455,130596,6967
+"Eight refresh workers, run A",3.79987,129415,7275
+"Eight refresh workers, run A",3.906826,106955,7318
+"Eight refresh workers, run A",3.982955,76129,3032
+"Eight refresh workers, run A",4.070267,87311,9028
+"Eight refresh workers, run A",4.176991,106723,9449
+"Eight refresh workers, run A",4.264948,87957,6999
+"Eight refresh workers, run A",4.358177,93228,6652
+"Eight refresh workers, run A",4.4535,95323,7161
+"Eight refresh workers, run A",4.531551,78050,3684
+"Eight refresh workers, run A",4.689533,157981,9421
+"Eight refresh workers, run A",4.776999,87465,6095
+"Eight refresh workers, run A",4.917162,140162,2778
+"Eight refresh workers, run A",5.106132,188970,9475
+"Eight refresh workers, run A",5.221562,115430,6173
+"Eight refresh workers, run A",5.310934,89371,7144
+"Eight refresh workers, run A",5.40153,90596,6693
+"Eight refresh workers, run A",5.492148,90617,5940
+"Eight refresh workers, run A",5.569897,77749,6846
+"Eight refresh workers, run A",5.666808,96912,6600
+"Eight refresh workers, run A",5.830087,163278,6782
+"Eight refresh workers, run A",5.949669,119582,6788
+"Eight refresh workers, run A",6.049241,99571,6797
+"Eight refresh workers, run A",6.144582,95342,6797
+"Eight refresh workers, run A",6.231102,86519,2394
+"Eight refresh workers, run A",6.356627,125525,11215
+"Eight refresh workers, run A",6.429991,73364,6446
+"Eight refresh workers, run A",6.512305,82313,7191
+"Eight refresh workers, run A",6.579524,67219,5732
+"Eight refresh workers, run A",6.673596,94071,7940
+"Eight refresh workers, run A",6.741961,68365,5405
+"Eight refresh workers, run A",6.837324,95362,8308
+"Eight refresh workers, run A",6.926736,89412,6860
+"Eight refresh workers, run A",7.021062,94325,6860
+"Eight refresh workers, run A",7.118344,97282,6858
+"Eight refresh workers, run A",7.228543,110198,6863
+"Eight refresh workers, run A",7.337684,109141,6867
+"Eight refresh workers, run A",7.522095,184411,5991
+"Eight refresh workers, run A",7.657866,135770,7740
+"Eight refresh workers, run A",7.707055,49188,0
+"Eight refresh workers, run A",7.862912,155858,13715
+"Eight refresh workers, run A",7.977768,114855,6854
+"Eight refresh workers, run A",8.061427,83658,6269
+"Eight refresh workers, run A",8.156527,95100,7659
+"Eight refresh workers, run A",8.234728,78200,6837
+"Eight refresh workers, run A",8.309496,74768,4200
+"Eight refresh workers, run A",8.402618,93122,9798
+"Eight refresh workers, run A",8.474917,72299,1412
+"Eight refresh workers, run A",8.614478,139560,12583
+"Eight refresh workers, run A",8.719012,104534,6964
+"Eight refresh workers, run A",8.804523,85510,7037
+"Eight refresh workers, run A",8.896256,91732,6104
+"Eight refresh workers, run A",8.990536,94281,7909
+"Eight refresh workers, run A",9.064119,73582,5580
+"Eight refresh workers, run A",9.149821,85702,8400
+"Eight refresh workers, run A",9.243175,93354,6682
+"Eight refresh workers, run A",9.326892,83716,6541
+"Eight refresh workers, run A",9.402018,75126,6655
+"Eight refresh workers, run A",9.481418,79399,6642
+"Eight refresh workers, run A",9.572233,90815,6567
+"Eight refresh workers, run A",9.679546,107313,6550
+"Eight refresh workers, run A",9.763973,84426,6179
+"Eight refresh workers, run A",9.84578,81807,7006
+"Eight refresh workers, run A",9.935733,89953,6554
+"Eight refresh workers, run A",10.023687,87952,6407
+"Eight refresh workers, run A",10.095581,71894,5620
+"Eight refresh workers, run A",10.185363,89781,6998
+"Eight refresh workers, run A",10.260839,75476,6324
+"Eight refresh workers, run A",10.341373,80534,6485
+"Eight refresh workers, run A",10.423828,82455,6729
+"Eight refresh workers, run A",10.5053,81472,6433
+"Eight refresh workers, run A",10.604192,98892,5428
+"Eight refresh workers, run A",10.699266,95073,7515
+"Eight refresh workers, run A",10.786155,86889,6036
+"Eight refresh workers, run A",10.882217,96061,5973
+"Eight refresh workers, run A",10.97511,92892,4913
+"Eight refresh workers, run A",11.041002,65892,3460
+"Eight refresh workers, run A",11.131495,90493,6192
+"Eight refresh workers, run A",11.198945,67449,4653
+"Eight refresh workers, run A",11.290252,91306,4715
+"Eight refresh workers, run A",11.372522,82270,4683
+"Eight refresh workers, run A",11.443749,71226,4878
+"Eight refresh workers, run A",11.531071,87322,5019
+"Eight refresh workers, run A",11.60719,76119,4968
+"Eight refresh workers, run A",11.688696,81505,4919
+"Eight refresh workers, run A",11.762099,73402,4907
+"Eight refresh workers, run A",11.840355,78256,5016
+"Eight refresh workers, run A",11.92341,83055,5041
+"Eight refresh workers, run A",11.998946,75535,5127
+"Eight refresh workers, run A",12.072048,73103,4724
+"Eight refresh workers, run A",12.157164,85115,5278
+"Eight refresh workers, run A",12.24191,84745,4936
+"Eight refresh workers, run A",12.317271,75361,4949
+"Eight refresh workers, run A",12.397886,80614,4782
+"Eight refresh workers, run A",12.474933,77047,4780
+"Eight refresh workers, run A",12.571433,96499,4777
+"Eight refresh workers, run A",12.65506,83628,4799
+"Eight refresh workers, run A",12.733261,78200,4603
+"Eight refresh workers, run A",12.812565,79304,4044
+"Eight refresh workers, run A",12.886088,73521,3739
+"Eight refresh workers, run A",12.973002,86914,3460
+"Eight refresh workers, run A",13.038163,65161,3477
+"Eight refresh workers, run A",13.13543,97266,3564
+"Eight refresh workers, run A",13.234885,99455,3413
+"Eight refresh workers, run A",13.329973,95087,3412
+"Eight refresh workers, run A",13.411994,82021,3421
+"Eight refresh workers, run A",13.491753,79759,3422
+"Eight refresh workers, run A",13.573067,81313,3425
+"Eight refresh workers, run A",13.670307,97239,3639
+"Eight refresh workers, run A",13.750073,79766,3637
+"Eight refresh workers, run A",13.837209,87135,3640
+"Eight refresh workers, run A",13.920025,82816,3640
+"Eight refresh workers, run A",14.004725,84700,3639
+"Eight refresh workers, run A",14.090172,85445,3639
+"Eight refresh workers, run A",14.165456,75285,3639
+"Eight refresh workers, run A",14.242598,77141,3637
+"Eight refresh workers, run A",14.33708,94482,3636
+"Eight refresh workers, run A",14.411724,74643,3640
+"Eight refresh workers, run A",14.495029,83305,3637
+"Eight refresh workers, run A",14.597502,102472,3640
+"Eight refresh workers, run A",14.69315,95648,3637
+"Eight refresh workers, run A",14.749433,56283,975
+"Eight refresh workers, run A",14.848209,98776,6277
+"Eight refresh workers, run A",14.921975,73765,3671
+"Eight refresh workers, run A",15.006749,84773,4477
+"Eight refresh workers, run A",15.091319,84569,4741
+"Eight refresh workers, run A",15.174072,82753,4435
+"Eight refresh workers, run A",15.265735,91663,3691
+"Eight refresh workers, run A",15.3446,78864,3878
+"Eight refresh workers, run A",15.422017,77416,1875
+"Eight refresh workers, run A",15.481833,59816,1831
+"Eight refresh workers, run A",15.544595,62762,1832
+"Eight refresh workers, run A",15.603986,59391,1521
+"Eight refresh workers, run A",15.681336,77349,2143
+"Eight refresh workers, run A",15.741026,59690,1831
+"Eight refresh workers, run A",15.820952,79925,1834
+"Eight refresh workers, run A",15.888065,67112,1835
+"Eight refresh workers, run A",15.957896,69831,1833
+"Eight refresh workers, run A",16.057363,99466,1833
+"Eight refresh workers, run A",16.130425,73062,1833
+"Eight refresh workers, run A",16.201854,71428,1833
+"Eight refresh workers, run A",16.264772,62918,1830
+"Eight refresh workers, run A",16.327262,62489,1827
+"Eight refresh workers, run A",16.408944,81681,1837
+"Eight refresh workers, run A",16.477457,68512,1833
+"Eight refresh workers, run A",16.540838,63381,1713
+"Eight refresh workers, run A",16.600253,59415,1951
+"Eight refresh workers, run A",16.671266,71011,1831
+"Eight refresh workers, run A",16.745351,74084,1830
+"Eight refresh workers, run A",16.824147,78797,1834
+"Eight refresh workers, run A",16.897818,73670,1833
+"Eight refresh workers, run A",16.965716,67898,1532
+"Eight refresh workers, run A",17.048794,83078,2134
+"Eight refresh workers, run A",17.109202,60407,1834
+"Eight refresh workers, run A",17.176528,67325,1835
+"Eight refresh workers, run A",17.239297,62768,1835
+"Eight refresh workers, run A",17.298743,59446,1863
+"Eight refresh workers, run A",17.361582,62838,1841
+"Eight refresh workers, run A",17.427352,65770,2032
+"Eight refresh workers, run A",17.503837,76485,2532
+"Eight refresh workers, run A",17.570184,66346,1932
+"Eight refresh workers, run A",17.635068,64884,1889
+"Eight refresh workers, run A",17.703193,68124,818
+"Eight refresh workers, run A",17.760341,57148,801
+"Eight refresh workers, run A",17.816978,56637,1084
+"Eight refresh workers, run A",17.887767,70789,802
+"Eight refresh workers, run A",17.938666,50898,802
+"Eight refresh workers, run A",18.001676,63010,802
+"Eight refresh workers, run A",18.067955,66278,802
+"Eight refresh workers, run A",18.118956,51001,805
+"Eight refresh workers, run A",18.17166,52703,805
+"Eight refresh workers, run A",18.224452,52791,805
+"Eight refresh workers, run A",18.269316,44864,805
+"Eight refresh workers, run A",18.326519,57202,805
+"Eight refresh workers, run A",18.378315,51796,805
+"Eight refresh workers, run A",18.449363,71045,805
+"Eight refresh workers, run A",18.499089,49726,809
+"Eight refresh workers, run A",18.543078,43989,710
+"Eight refresh workers, run A",18.605757,62679,918
+"Eight refresh workers, run A",18.659771,54014,813
+"Eight refresh workers, run A",18.734793,75022,813
+"Eight refresh workers, run A",18.791036,56242,812
+"Eight refresh workers, run A",18.84539,54354,812
+"Eight refresh workers, run A",18.909471,64080,812
+"Eight refresh workers, run A",18.968881,59409,812
+"Eight refresh workers, run A",19.015692,46811,813
+"Eight refresh workers, run A",19.066618,50926,813
+"Eight refresh workers, run A",19.120407,53788,813
+"Eight refresh workers, run A",19.174989,54582,813
+"Eight refresh workers, run A",19.232172,57183,813
+"Eight refresh workers, run A",19.285532,53359,813
+"Eight refresh workers, run A",19.34751,61978,813
+"Eight refresh workers, run A",19.397889,50379,814
+"Eight refresh workers, run A",19.45427,56380,815
+"Eight refresh workers, run A",19.501863,47593,815
+"Eight refresh workers, run A",19.553623,51759,815
+"Eight refresh workers, run A",19.605464,51841,815
+"Eight refresh workers, run A",19.665252,59787,816
+"Eight refresh workers, run A",19.715787,50535,814
+"Eight refresh workers, run A",19.767558,51770,815
+"Eight refresh workers, run A",19.822615,55057,815
+"Eight refresh workers, run A",19.870628,48012,815
+"Eight refresh workers, run A",19.918423,47795,815
+"Eight refresh workers, run A",19.967794,49371,815
+"Eight refresh workers, run A",20.023179,55384,816
+"Eight refresh workers, run A",20.069507,46327,817
+"Eight refresh workers, run A",20.115089,45582,817
+"Eight refresh workers, run A",20.168825,53736,817
+"Eight refresh workers, run A",20.222657,53831,816
+"Eight refresh workers, run A",20.277877,55219,816
+"Eight refresh workers, run A",20.331102,53224,815
+"Eight refresh workers, run A",20.380171,49069,814
+"Eight refresh workers, run A",20.424,43828,734
+"Eight refresh workers, run A",20.482143,58143,896
+"Eight refresh workers, run A",20.52669,44547,816
+"Eight refresh workers, run A",20.58412,57429,816
+"Eight refresh workers, run A",20.632545,48425,816
+"Eight refresh workers, run A",20.679821,47275,816
+"Eight refresh workers, run A",20.729969,50147,816
+"Eight refresh workers, run A",20.776372,46404,817
+"Eight refresh workers, run A",20.828368,51996,817
+"Eight refresh workers, run A",20.872857,44488,719
+"Eight refresh workers, run A",20.919744,46886,915
+"Eight refresh workers, run A",20.984317,64573,817
+"Eight refresh workers, run A",21.034245,49928,817
+"Eight refresh workers, run A",21.089505,55259,817
+"Eight refresh workers, run A",21.137965,48460,817
+"Eight refresh workers, run A",21.184222,46256,817
+"Eight refresh workers, run A",21.239595,55372,817
+"Eight refresh workers, run A",21.292478,52883,817
+"Eight refresh workers, run A",21.338193,45714,691
+"Eight refresh workers, run A",21.402907,64713,944
+"Eight refresh workers, run A",21.461027,58121,818
+"Eight refresh workers, run A",21.524548,63520,818
+"Eight refresh workers, run A",21.582209,57661,818
+"Eight refresh workers, run A",21.651387,69176,818
+"Eight refresh workers, run A",21.707776,56389,818
+"Eight refresh workers, run A",21.766891,59114,818
+"Eight refresh workers, run A",21.827922,61031,817
+"Eight refresh workers, run A",21.891262,63340,817
+"Eight refresh workers, run A",21.949796,58533,817
+"Eight refresh workers, run A",21.996911,47115,817
+"Eight refresh workers, run A",22.056369,59458,817
+"Eight refresh workers, run A",22.11022,53851,817
+"Eight refresh workers, run A",22.161938,51717,817
+"Eight refresh workers, run A",22.214859,52921,817
+"Eight refresh workers, run A",22.264707,49848,817
+"Eight refresh workers, run A",22.321078,56370,816
+"Eight refresh workers, run A",22.366963,45884,816
+"Eight refresh workers, run A",22.410036,43073,816
+"Eight refresh workers, run A",22.458706,48669,816
+"Eight refresh workers, run A",22.507997,49291,816
+"Eight refresh workers, run A",22.5627,54703,816
+"Eight refresh workers, run A",22.613252,50550,817
+"Eight refresh workers, run A",22.665336,52085,817
+"Eight refresh workers, run A",22.723476,58139,817
+"Eight refresh workers, run A",22.776838,53362,816
+"Eight refresh workers, run A",22.825601,48762,815
+"Eight refresh workers, run A",22.873413,47812,814
+"Eight refresh workers, run A",22.915268,41855,762
+"Eight refresh workers, run A",22.967137,51869,866
+"Eight refresh workers, run A",23.012088,44950,814
+"Eight refresh workers, run A",23.059706,47618,814
+"Eight refresh workers, run A",23.109961,50255,814
+"Eight refresh workers, run A",23.156525,46563,814
+"Eight refresh workers, run A",23.182647,26122,54
+"Eight refresh workers, run A",23.246339,63691,1574
+"Eight refresh workers, run A",23.284399,38059,775
+"Eight refresh workers, run A",23.333028,48629,853
+"Eight refresh workers, run A",23.374596,41567,719
+"Eight refresh workers, run A",23.42018,45584,911
+"Eight refresh workers, run A",23.462853,42672,649
+"Eight refresh workers, run A",23.51755,54697,984
+"Eight refresh workers, run A",23.565036,47486,817
+"Eight refresh workers, run A",23.61354,48503,817
+"Eight refresh workers, run A",23.656515,42975,788
+"Eight refresh workers, run A",23.710317,53802,846
+"Eight refresh workers, run A",23.755707,45390,817
+"Eight refresh workers, run A",23.803835,48127,802
+"Eight refresh workers, run A",23.858598,54762,803
+"Eight refresh workers, run A",23.908928,50331,802
+"Eight refresh workers, run A",23.948918,39989,668
+"Eight refresh workers, run A",24.007658,58739,936
+"Eight refresh workers, run A",24.047708,40050,681
+"Eight refresh workers, run A",24.111885,64176,920
+"Eight refresh workers, run A",24.15899,47105,800
+"Eight refresh workers, run A",24.204834,45844,800
+"Eight refresh workers, run A",24.261491,56656,800
+"Eight refresh workers, run A",24.315428,53937,819
+"Eight refresh workers, run A",24.363223,47793,819
+"Eight refresh workers, run A",24.420959,57737,815
+"Eight refresh workers, run A",24.473116,52156,814
+"Eight refresh workers, run A",24.522161,49045,1321
+"Eight refresh workers, run A",24.585469,63307,1002
+"Eight refresh workers, run A",24.640869,55400,833
+"Eight refresh workers, run A",24.688458,47588,773
+"Eight refresh workers, run A",24.742835,54377,888
+"Eight refresh workers, run A",24.796126,53291,879
+"Eight refresh workers, run A",24.84742,51293,902
+"Eight refresh workers, run A",24.897856,50435,903
+"Eight refresh workers, run A",24.950534,52677,906
+"Eight refresh workers, run A",25.005557,55024,894
+"Eight refresh workers, run A",25.054316,48759,893
+"Eight refresh workers, run A",25.111916,57599,846
+"Eight refresh workers, run A",25.161232,49315,840
+"Eight refresh workers, run A",25.209558,48326,840
+"Eight refresh workers, run A",25.256301,46742,838
+"Eight refresh workers, run A",25.298338,42037,746
+"Eight refresh workers, run A",25.347369,49031,915
+"Eight refresh workers, run A",25.395332,47962,822
+"Eight refresh workers, run A",25.448853,53521,826
+"Eight refresh workers, run A",25.490853,42000,607
+"Eight refresh workers, run A",25.547789,56935,2063
+"Eight refresh workers, run A",25.612254,64465,1061
+"Eight refresh workers, run A",25.671962,59707,1130
+"Eight refresh workers, run A",25.721112,49149,2288
+"Eight refresh workers, run A",25.792554,71441,3182
+"Eight refresh workers, run A",25.85243,59876,2771
+"Eight refresh workers, run A",25.940903,88473,3077
+"Eight refresh workers, run A",26.003445,62541,3136
+"Eight refresh workers, run A",26.076854,73409,3350
+"Eight refresh workers, run A",26.137054,60200,2948
+"Eight refresh workers, run A",26.222388,85333,4391
+"Eight refresh workers, run A",26.304026,81638,3852
+"Eight refresh workers, run A",26.387414,83387,4921
+"Eight refresh workers, run A",26.459183,71769,4030
+"Eight refresh workers, run A",26.524545,65362,4149
+"Eight refresh workers, run A",26.596336,71790,4379
+"Eight refresh workers, run A",26.713048,116712,4385
+"Eight refresh workers, run A",26.792469,79420,4660
+"Eight refresh workers, run A",26.875233,82763,4845
+"Eight refresh workers, run A",26.958966,83733,5213
+"Eight refresh workers, run A",27.047591,88625,5145
+"Eight refresh workers, run A",27.133095,85502,5196
+"Eight refresh workers, run A",27.205208,72114,5478
+"Eight refresh workers, run A",27.295272,90063,5381
+"Eight refresh workers, run A",27.374095,78822,5334
+"Eight refresh workers, run A",27.44591,71815,5495
+"Eight refresh workers, run A",27.516797,70886,5486
+"Eight refresh workers, run A",27.590012,73215,5388
+"Eight refresh workers, run A",27.67925,89238,5372
+"Eight refresh workers, run A",27.750885,71634,5339
+"Eight refresh workers, run A",27.824885,73999,5331
+"Eight refresh workers, run A",27.911178,86293,5401
+"Eight refresh workers, run A",27.980438,69260,5380
+"Eight refresh workers, run A",28.050357,69919,5366
+"Eight refresh workers, run A",28.122363,72005,5353
+"Eight refresh workers, run A",28.213936,91573,5527
+"Eight refresh workers, run A",28.271703,57767,4487
+"Eight refresh workers, run A",28.351572,79868,6692
+"Eight refresh workers, run A",28.421824,70252,5886
+"Eight refresh workers, run A",28.505855,84030,5403
+"Eight refresh workers, run A",28.576145,70289,5431
+"Eight refresh workers, run A",28.649646,73501,5455
+"Eight refresh workers, run A",28.725433,75787,5583
+"Eight refresh workers, run A",28.798002,72568,5382
+"Eight refresh workers, run A",28.859552,61549,5412
+"Eight refresh workers, run A",28.922309,62757,6076
+"Eight refresh workers, run A",28.988677,66367,6775
+"Eight refresh workers, run A",29.060212,71535,6460
+"Eight refresh workers, run A",29.157095,96883,7812
+"Eight refresh workers, run A",29.23159,74495,7575
+"Eight refresh workers, run A",29.310953,79362,9067
+"Eight refresh workers, run A",29.392803,81851,8770
+"Eight refresh workers, run A",29.437884,45080,0
+"Eight refresh workers, run B",0.018328,65666,3899
+"Eight refresh workers, run B",0.132057,113729,5793
+"Eight refresh workers, run B",0.193379,61321,0
+"Eight refresh workers, run B",0.29774,104360,9692
+"Eight refresh workers, run B",0.375111,77370,5003
+"Eight refresh workers, run B",0.442495,67384,5077
+"Eight refresh workers, run B",0.525024,82529,5939
+"Eight refresh workers, run B",0.614349,89324,5463
+"Eight refresh workers, run B",0.687258,72909,5114
+"Eight refresh workers, run B",0.76012,72862,827
+"Eight refresh workers, run B",0.867731,107610,9724
+"Eight refresh workers, run B",0.970551,102820,5290
+"Eight refresh workers, run B",1.060673,90122,6852
+"Eight refresh workers, run B",1.559317,498644,6989
+"Eight refresh workers, run B",1.734638,175321,7004
+"Eight refresh workers, run B",2.202541,467901,7128
+"Eight refresh workers, run B",2.356537,153997,6370
+"Eight refresh workers, run B",2.87777,521232,6743
+"Eight refresh workers, run B",3.022599,144829,6664
+"Eight refresh workers, run B",3.428757,406157,7226
+"Eight refresh workers, run B",3.511694,82936,5284
+"Eight refresh workers, run B",3.618851,107157,8181
+"Eight refresh workers, run B",3.733268,114417,6546
+"Eight refresh workers, run B",3.846373,113104,7660
+"Eight refresh workers, run B",3.963782,117408,6812
+"Eight refresh workers, run B",4.086937,123156,6246
+"Eight refresh workers, run B",4.185038,98099,7207
+"Eight refresh workers, run B",4.281532,96494,221
+"Eight refresh workers, run B",4.419857,138325,13193
+"Eight refresh workers, run B",4.506076,86218,3222
+"Eight refresh workers, run B",4.630619,124542,9800
+"Eight refresh workers, run B",4.708799,78180,1754
+"Eight refresh workers, run B",4.814429,105629,11492
+"Eight refresh workers, run B",4.913388,98959,7453
+"Eight refresh workers, run B",5.04439,131002,7397
+"Eight refresh workers, run B",5.093763,49372,0
+"Eight refresh workers, run B",5.247388,153625,13525
+"Eight refresh workers, run B",5.297812,50424,443
+"Eight refresh workers, run B",5.422724,124911,13183
+"Eight refresh workers, run B",5.468377,45653,0
+"Eight refresh workers, run B",5.588459,120081,11419
+"Eight refresh workers, run B",5.671777,83317,7140
+"Eight refresh workers, run B",5.767456,95679,6180
+"Eight refresh workers, run B",5.85303,85573,5966
+"Eight refresh workers, run B",5.935977,82946,5854
+"Eight refresh workers, run B",6.00368,67703,5814
+"Eight refresh workers, run B",6.084584,80903,5218
+"Eight refresh workers, run B",6.17687,92285,6728
+"Eight refresh workers, run B",6.249357,72488,6188
+"Eight refresh workers, run B",6.329364,80006,5858
+"Eight refresh workers, run B",6.405985,76620,6061
+"Eight refresh workers, run B",6.454494,48509,214
+"Eight refresh workers, run B",6.591647,137153,11928
+"Eight refresh workers, run B",6.635938,44289,0
+"Eight refresh workers, run B",6.759629,123691,11954
+"Eight refresh workers, run B",6.847705,88076,5029
+"Eight refresh workers, run B",6.967358,119653,7093
+"Eight refresh workers, run B",7.045357,77999,5753
+"Eight refresh workers, run B",7.120029,74672,6176
+"Eight refresh workers, run B",7.221047,101018,6336
+"Eight refresh workers, run B",7.301422,80374,6251
+"Eight refresh workers, run B",7.447858,146435,7112
+"Eight refresh workers, run B",7.580657,132799,6863
+"Eight refresh workers, run B",7.650329,69672,5534
+"Eight refresh workers, run B",7.742423,92093,7980
+"Eight refresh workers, run B",7.792732,50309,7
+"Eight refresh workers, run B",7.899007,106274,12717
+"Eight refresh workers, run B",7.976765,77757,6273
+"Eight refresh workers, run B",8.062484,85719,8153
+"Eight refresh workers, run B",8.154533,92049,6540
+"Eight refresh workers, run B",8.274315,119782,7027
+"Eight refresh workers, run B",8.336137,61821,5193
+"Eight refresh workers, run B",8.421317,85180,8281
+"Eight refresh workers, run B",8.495479,74161,4867
+"Eight refresh workers, run B",8.576601,81122,8598
+"Eight refresh workers, run B",8.689056,112455,7522
+"Eight refresh workers, run B",8.76716,78103,6594
+"Eight refresh workers, run B",8.840224,73063,6911
+"Eight refresh workers, run B",8.929703,89479,7018
+"Eight refresh workers, run B",9.050783,121080,7110
+"Eight refresh workers, run B",9.137067,86283,6935
+"Eight refresh workers, run B",9.228125,91058,6938
+"Eight refresh workers, run B",9.314894,86768,6927
+"Eight refresh workers, run B",9.390537,75644,6517
+"Eight refresh workers, run B",9.461187,70649,7073
+"Eight refresh workers, run B",9.5667,105512,7066
+"Eight refresh workers, run B",9.6604,93701,6566
+"Eight refresh workers, run B",9.782642,122242,7220
+"Eight refresh workers, run B",9.839901,57258,1753
+"Eight refresh workers, run B",9.925659,85757,11731
+"Eight refresh workers, run B",10.028666,103006,6875
+"Eight refresh workers, run B",10.12064,91973,6727
+"Eight refresh workers, run B",10.201796,81156,6593
+"Eight refresh workers, run B",10.297731,95934,6544
+"Eight refresh workers, run B",10.370026,72295,3670
+"Eight refresh workers, run B",10.448276,78250,8720
+"Eight refresh workers, run B",10.527802,79526,6730
+"Eight refresh workers, run B",10.595035,67233,5280
+"Eight refresh workers, run B",10.691426,96390,7379
+"Eight refresh workers, run B",10.787562,96136,6139
+"Eight refresh workers, run B",10.86508,77516,6089
+"Eight refresh workers, run B",10.921133,56054,1087
+"Eight refresh workers, run B",11.029484,108350,11003
+"Eight refresh workers, run B",11.098503,69019,4870
+"Eight refresh workers, run B",11.175429,76925,7329
+"Eight refresh workers, run B",11.239362,63933,4056
+"Eight refresh workers, run B",11.358219,118856,8146
+"Eight refresh workers, run B",11.493121,134901,6069
+"Eight refresh workers, run B",11.581545,88424,6029
+"Eight refresh workers, run B",11.65211,70564,3464
+"Eight refresh workers, run B",11.77876,126650,8543
+"Eight refresh workers, run B",11.844516,65755,5338
+"Eight refresh workers, run B",11.93005,85533,6669
+"Eight refresh workers, run B",12.015435,85385,5983
+"Eight refresh workers, run B",12.092272,76837,5989
+"Eight refresh workers, run B",12.166149,73877,5501
+"Eight refresh workers, run B",12.260206,94056,6377
+"Eight refresh workers, run B",12.336928,76721,5384
+"Eight refresh workers, run B",12.421224,84296,6701
+"Eight refresh workers, run B",12.517942,96718,5914
+"Eight refresh workers, run B",12.59628,78338,6058
+"Eight refresh workers, run B",12.658042,61761,4487
+"Eight refresh workers, run B",12.74537,87328,7480
+"Eight refresh workers, run B",12.803702,58332,1536
+"Eight refresh workers, run B",12.902684,98981,10087
+"Eight refresh workers, run B",12.964829,62145,3296
+"Eight refresh workers, run B",13.039376,74546,8811
+"Eight refresh workers, run B",13.117408,78032,6446
+"Eight refresh workers, run B",13.198071,80663,5317
+"Eight refresh workers, run B",13.294848,96776,5518
+"Eight refresh workers, run B",13.350303,55455,2116
+"Eight refresh workers, run B",13.489191,138887,8596
+"Eight refresh workers, run B",13.579053,89862,5356
+"Eight refresh workers, run B",13.665724,86671,5356
+"Eight refresh workers, run B",13.732241,66517,3042
+"Eight refresh workers, run B",13.81369,81448,7618
+"Eight refresh workers, run B",13.883794,70104,5140
+"Eight refresh workers, run B",13.96708,83285,5636
+"Eight refresh workers, run B",14.030487,63407,2822
+"Eight refresh workers, run B",14.174886,144398,7926
+"Eight refresh workers, run B",14.253564,78678,5201
+"Eight refresh workers, run B",14.325241,71676,5530
+"Eight refresh workers, run B",14.391408,66167,3537
+"Eight refresh workers, run B",14.467526,76118,7129
+"Eight refresh workers, run B",14.534387,66860,5107
+"Eight refresh workers, run B",14.616811,82424,5392
+"Eight refresh workers, run B",14.685529,68717,5623
+"Eight refresh workers, run B",14.775467,89938,5426
+"Eight refresh workers, run B",14.848615,73147,4879
+"Eight refresh workers, run B",14.922352,73736,5805
+"Eight refresh workers, run B",14.992585,70233,5446
+"Eight refresh workers, run B",15.062942,70357,4110
+"Eight refresh workers, run B",15.131025,68083,6455
+"Eight refresh workers, run B",15.202627,71602,5541
+"Eight refresh workers, run B",15.27791,75282,7163
+"Eight refresh workers, run B",15.359127,81217,5236
+"Eight refresh workers, run B",15.427872,68745,4720
+"Eight refresh workers, run B",15.512993,85120,4738
+"Eight refresh workers, run B",15.598605,85611,3879
+"Eight refresh workers, run B",15.679535,80930,3547
+"Eight refresh workers, run B",15.805346,125811,4037
+"Eight refresh workers, run B",15.84375,38404,0
+"Eight refresh workers, run B",15.954975,111224,7520
+"Eight refresh workers, run B",15.990767,35791,0
+"Eight refresh workers, run B",16.150316,159549,7475
+"Eight refresh workers, run B",16.196318,46002,198
+"Eight refresh workers, run B",16.284586,88268,7199
+"Eight refresh workers, run B",16.390733,106146,3742
+"Eight refresh workers, run B",16.446802,56069,2831
+"Eight refresh workers, run B",16.524237,77433,4704
+"Eight refresh workers, run B",16.601597,77361,3766
+"Eight refresh workers, run B",16.731596,129999,4011
+"Eight refresh workers, run B",16.805542,73946,3975
+"Eight refresh workers, run B",16.919183,113640,4019
+"Eight refresh workers, run B",16.974933,55750,1289
+"Eight refresh workers, run B",17.068854,93921,6794
+"Eight refresh workers, run B",17.134808,65953,3384
+"Eight refresh workers, run B",17.224278,89469,4503
+"Eight refresh workers, run B",17.295322,71045,3610
+"Eight refresh workers, run B",17.378943,83620,4115
+"Eight refresh workers, run B",17.441974,63031,3863
+"Eight refresh workers, run B",17.501559,59584,3502
+"Eight refresh workers, run B",17.555202,53644,2973
+"Eight refresh workers, run B",17.62753,72327,4143
+"Eight refresh workers, run B",17.695793,68262,3601
+"Eight refresh workers, run B",17.780803,85010,5832
+"Eight refresh workers, run B",17.850024,69220,3905
+"Eight refresh workers, run B",17.967647,117622,4237
+"Eight refresh workers, run B",18.041648,74001,4064
+"Eight refresh workers, run B",18.119168,77519,2629
+"Eight refresh workers, run B",18.21981,100642,4155
+"Eight refresh workers, run B",18.368407,148596,3390
+"Eight refresh workers, run B",18.423212,54804,0
+"Eight refresh workers, run B",18.563971,140759,6778
+"Eight refresh workers, run B",18.675118,111146,3383
+"Eight refresh workers, run B",18.78618,111062,3388
+"Eight refresh workers, run B",18.857005,70824,3387
+"Eight refresh workers, run B",18.961475,104469,3387
+"Eight refresh workers, run B",19.037902,76427,3143
+"Eight refresh workers, run B",19.143985,106083,3623
+"Eight refresh workers, run B",19.186788,42803,0
+"Eight refresh workers, run B",19.4262,239411,6768
+"Eight refresh workers, run B",19.535708,109508,3384
+"Eight refresh workers, run B",19.666578,130870,3384
+"Eight refresh workers, run B",19.736596,70018,3135
+"Eight refresh workers, run B",19.830497,93900,3691
+"Eight refresh workers, run B",19.901283,70785,1881
+"Eight refresh workers, run B",19.939219,37936,0
+"Eight refresh workers, run B",20.026256,87037,3259
+"Eight refresh workers, run B",20.085905,59649,2472
+"Eight refresh workers, run B",20.152242,66335,2061
+"Eight refresh workers, run B",20.227602,75360,2083
+"Eight refresh workers, run B",20.30375,76147,1162
+"Eight refresh workers, run B",20.352846,49095,529
+"Eight refresh workers, run B",20.425457,72610,1430
+"Eight refresh workers, run B",20.473082,47626,560
+"Eight refresh workers, run B",21.078721,605637,1117
+"Eight refresh workers, run B",21.16853,89809,839
+"Eight refresh workers, run B",21.211512,42981,569
+"Eight refresh workers, run B",21.252951,41438,273
+"Eight refresh workers, run B",21.365031,112080,1679
+"Eight refresh workers, run B",21.405261,40230,512
+"Eight refresh workers, run B",21.483017,77756,1166
+"Eight refresh workers, run B",21.53144,48422,771
+"Eight refresh workers, run B",21.569626,38185,68
+"Eight refresh workers, run B",21.64789,78264,1258
+"Eight refresh workers, run B",21.69616,48270,420
+"Eight refresh workers, run B",21.783779,87619,1648
+"Eight refresh workers, run B",21.842975,59196,748
+"Eight refresh workers, run B",21.930526,87550,963
+"Eight refresh workers, run B",21.979914,49387,838
+"Eight refresh workers, run B",22.023008,43094,294
+"Eight refresh workers, run B",22.104265,81257,1367
+"Eight refresh workers, run B",22.15812,53855,815
+"Eight refresh workers, run B",22.200354,42233,524
+"Eight refresh workers, run B",22.264735,64381,2602
+"Eight refresh workers, run B",22.344628,79892,4269
+"Eight refresh workers, run B",22.464568,119937,3871
+"Eight refresh workers, run B",22.538851,74285,2829
+"Eight refresh workers, run B",22.639175,100323,7142
+"Eight refresh workers, run B",22.74129,102114,4638
+"Eight refresh workers, run B",22.812277,70988,4371
+"Eight refresh workers, run B",22.887395,75117,975
+"Eight refresh workers, run B",22.986228,98833,7849
+"Eight refresh workers, run B",23.044881,58653,229
+"Eight refresh workers, run B",23.136596,91715,8080
+"Eight refresh workers, run B",23.224085,87487,4437
+"Eight refresh workers, run B",23.293291,69206,4156
+"Eight refresh workers, run B",23.34648,53189,1059
+"Eight refresh workers, run B",23.436313,89833,6848
+"Eight refresh workers, run B",23.508977,72663,4365
+"Eight refresh workers, run B",23.590966,81989,4286
+"Eight refresh workers, run B",23.650533,59567,4331
+"Eight refresh workers, run B",23.748454,97921,4314
+"Eight refresh workers, run B",23.826587,78132,4174
+"Eight refresh workers, run B",23.892369,65782,3935
+"Eight refresh workers, run B",23.965289,72920,4548
+"Eight refresh workers, run B",24.027219,61929,4257
+"Eight refresh workers, run B",24.084733,57515,3878
+"Eight refresh workers, run B",24.162961,78227,4581
+"Eight refresh workers, run B",24.238876,75915,4460
+"Eight refresh workers, run B",24.296258,57381,4038
+"Eight refresh workers, run B",24.373508,77251,5065
+"Eight refresh workers, run B",24.430353,56844,3456
+"Eight refresh workers, run B",24.546496,116142,5983
+"Eight refresh workers, run B",24.608299,61802,3909
+"Eight refresh workers, run B",24.66816,59861,4643
+"Eight refresh workers, run B",24.751552,83392,5049
+"Eight refresh workers, run B",24.809006,57454,4221
+"Eight refresh workers, run B",24.876258,67252,5170
+"Eight refresh workers, run B",24.954326,78043,4711
+"Eight refresh workers, run B",25.044138,89836,4747
+"Eight refresh workers, run B",25.130961,86822,4576
+"Eight refresh workers, run B",25.211898,80937,4303
+"Eight refresh workers, run B",25.297364,85465,4908
+"Eight refresh workers, run B",25.363784,66420,4248
+"Eight refresh workers, run B",25.478235,114450,5167
+"Eight refresh workers, run B",25.565298,87063,4997
+"Eight refresh workers, run B",25.626114,60815,5019
+"Eight refresh workers, run B",25.703171,77057,5210
+"Eight refresh workers, run B",25.762111,58939,2842
+"Eight refresh workers, run B",25.857176,95065,7286
+"Eight refresh workers, run B",25.916991,59814,3761
+"Eight refresh workers, run B",26.000647,83656,5831
+"Eight refresh workers, run B",26.069239,68592,4747
+"Eight refresh workers, run B",26.140021,70781,4723
+"Eight refresh workers, run B",26.209082,69061,5114
+"Eight refresh workers, run B",26.265117,56035,4395
+"Eight refresh workers, run B",26.368139,103022,5645
+"Eight refresh workers, run B",26.43094,62800,3845
+"Eight refresh workers, run B",26.516148,85208,6199
+"Eight refresh workers, run B",26.612826,96678,4998
+"Eight refresh workers, run B",26.692519,79692,4917
+"Eight refresh workers, run B",26.743738,51219,770
+"Eight refresh workers, run B",26.822459,78721,8934
+"Eight refresh workers, run B",26.910834,88374,5721
+"Eight refresh workers, run B",26.976658,65824,4830
+"Eight refresh workers, run B",27.065309,88651,5622
+"Eight refresh workers, run B",27.131001,65691,3552
+"Eight refresh workers, run B",27.206656,75654,2918
+"Eight refresh workers, run B",27.266319,59663,2911
+"Eight refresh workers, run B",27.378843,112524,6024
+"Eight refresh workers, run B",27.441747,62904,4199
+"Eight refresh workers, run B",27.566087,124339,5601
+"Eight refresh workers, run B",27.619962,53874,1224
+"Eight refresh workers, run B",27.707788,87823,8567
+"Eight refresh workers, run B",27.742502,34716,0
+"Eight refresh workers, run B",27.850047,107544,10876
+"Eight refresh workers, run B",27.938308,88261,6716
+"Eight refresh workers, run B",28.001629,63320,3224
+"Eight refresh workers, run B",28.073575,71945,9511
+"Eight refresh workers, run B",28.156389,82814,8402
+"Eight refresh workers, run B",28.22566,69270,4992
+"Eight refresh workers, run B",28.342866,117206,11372
+"Eight refresh workers, run B",28.424396,81529,3174
+"Eight refresh workers, run B",28.551259,126863,12941
+"Eight refresh workers, run B",28.633452,82193,6954
+"Eight refresh workers, run B",28.731051,97599,8643
+"Eight refresh workers, run B",28.885534,154482,7760

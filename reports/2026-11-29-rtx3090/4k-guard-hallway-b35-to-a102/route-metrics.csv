@@ -1,0 +1,7 @@
+build,seconds,presents,fps,worst_complete_5s_fps,best_complete_5s_fps,p95_frame_ms,five_second_windows,windows_at_25
+Batched descriptors,20.288,260,12.815,10.6,15.4,120.564,4,0
+Parallel command preparation,18.083,223,12.332,11.4,13.2,116.681,3,0
+Page index and adjacent reads,20.607,249,12.083,8.6,15.2,124.205,4,0
+Quick clean-buffer check,20.398,230,11.276,10.0,13.0,147.009,4,0
+"Eight refresh workers, run A",30.776,406,13.192,10.2,19.4,108.565,6,0
+"Eight refresh workers, run B",29.006,319,10.998,6.8,12.6,140.759,5,0
