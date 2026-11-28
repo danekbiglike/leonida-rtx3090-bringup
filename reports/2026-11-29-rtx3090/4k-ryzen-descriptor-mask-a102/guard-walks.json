@@ -1,0 +1,50 @@
+[
+  {
+    "build": "Batched descriptors",
+    "start_image": "1795895797411.jpg",
+    "end_image": "1795895817699.jpg",
+    "seconds": 20.288,
+    "presents": 260,
+    "fps": 12.815457413249211,
+    "p95_ms": 120.564,
+    "five_second_fps": [
+      13.2,
+      10.6,
+      15.4,
+      12.2
+    ]
+  },
+  {
+    "build": "Page index and adjacent reads",
+    "start_image": "1795901581456.jpg",
+    "end_image": "1795901602063.jpg",
+    "seconds": 20.607,
+    "presents": 249,
+    "fps": 12.083272674333964,
+    "p95_ms": 124.205,
+    "five_second_fps": [
+      8.6,
+      9.6,
+      15.2,
+      15.2
+    ]
+  },
+  {
+    "build": "With the 16-way mask",
+    "start_image": "1795906058774.jpg",
+    "end_image": "1795906098308.jpg",
+    "seconds": 39.534,
+    "presents": 540,
+    "fps": 13.659128851115495,
+    "p95_ms": 111.898,
+    "five_second_fps": [
+      13.8,
+      14.0,
+      14.6,
+      17.6,
+      15.0,
+      11.4,
+      13.0
+    ]
+  }
+]
