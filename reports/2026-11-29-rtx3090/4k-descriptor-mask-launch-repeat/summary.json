@@ -1,0 +1,17 @@
+{
+  "renderer_sha256": "e138aecd9caa5fe4f67182dffac0d33df89f11a2345dd7935a6e6e5233196433",
+  "first_launch_stop": "available physical memory falling rapidly below 3.25 GiB",
+  "completed_run": {
+    "b35_to_a102_fps": 13.659128851115495,
+    "a102_following_120s_fps": 16.375,
+    "a102_five_second_windows_at_25": 0,
+    "working_set_ceiling_bytes": 12884901888
+  },
+  "repeat": {
+    "reached_b35": false,
+    "physical_available_bytes_last_sample": 5383741440,
+    "reached_a102": false,
+    "error": "unhandled 0xc0000005",
+    "fps": null
+  }
+}

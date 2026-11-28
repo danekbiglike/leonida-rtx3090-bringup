@@ -1,0 +1,5 @@
+# Startup repeat of the RTX 3090 descriptor-mask build
+
+The renderer completed one measured 4K walk and reached the interview desk. The walking stretch from the cells to A-102 averaged 13.66 FPS. Over the following 120 seconds it averaged 16.38 FPS. The next launch logged an unhandled Windows access violation (0xc0000005) before reaching the cells. That attempt has no corridor FPS. The final memory sample in the failed repeat showed about 5.0 GiB physically available. The log does not establish the cause of the access violation. [First measured run, code and pictures](https://github.com/danekbiglike/leonida-rtx3090-bringup/tree/dcd81c6ced722d920d3c9148928f5d755bdad0cf/reports/2026-11-29-rtx3090/4k-ryzen-descriptor-mask-a102)
+
+An earlier launch using an adaptive working-set ceiling stopped when available physical memory fell rapidly below 3.25 GiB. Both subsequent launches used the fixed 12 GiB resident ceiling. The batched-descriptor renderer remains the default on this machine. [Build hash and outcomes](summary.json)
