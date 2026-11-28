@@ -1,0 +1,49 @@
+{
+  "release_sha256": "ddf1f60d37b2d765ee4cf67ced54bb7d8170ccea818073b920b0f3fe6d4791ae",
+  "tests": [
+    {
+      "test": "resource::tests::a_depth_planes_twin_is_drawn_into_the_plane",
+      "readback_messages": [
+        "Verified exact R8 lighting values: publish_early=true, pixels=[0, 255, 0, 255, 255, 0, 255, 0, 0, 0, 255, 0, 255, 0, 0, 255]"
+      ]
+    },
+    {
+      "test": "descriptor::tests::batched_constant_slots_preserve_gpu_values_across_heaps",
+      "readback_messages": [
+        "Verified three GPU values across two heaps after repeated and missing slots"
+      ]
+    },
+    {
+      "test": "host::upcheck::tests::each_submission_reads_its_own_copy_in_pc_memory",
+      "readback_messages": []
+    },
+    {
+      "test": "host::upcheck::tests::each_submission_reads_its_own_copy_on_the_card",
+      "readback_messages": []
+    },
+    {
+      "test": "host::card_steps::tests::joined_and_compact_spans_preserve_d3d12_bytes",
+      "readback_messages": [
+        "Verified 40 logical reads via 40 staging copies including destination gaps",
+        "Verified 40 logical reads via 1 staging copies including destination gaps",
+        "Verified 1200 logical reads via 1200 staging copies including destination gaps"
+      ]
+    },
+    {
+      "test": "shadow::relay_tests::outside_sorted_into_matches_outside",
+      "readback_messages": []
+    },
+    {
+      "test": "shadow::relay_tests::push_dirty_runs_coalesces_adjacent_and_overlapping_ranges",
+      "readback_messages": []
+    },
+    {
+      "test": "host::upcheck::tests::two_public_copies_in_the_same_list",
+      "readback_messages": []
+    },
+    {
+      "test": "host::prelude_tests::unique_ptr_check_guards_parallel_prelude_recording",
+      "readback_messages": []
+    }
+  ]
+}
