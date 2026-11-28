@@ -1,0 +1,21 @@
+{
+  "route_presents": 2000,
+  "cpu_sample_presents": 1985,
+  "cpu_ms_per_present_by_thread": {
+    "victory-list-0": 21.875,
+    "victory-list-1": 21.859,
+    "victory-list-2": 18.073,
+    "victory-list-3": 18.309,
+    "victory-list-4": 21.111,
+    "victory-list-5": 20.875,
+    "victory-submit": 37.941,
+    "victory-under-1": 0.653,
+    "victory-under-2": 0.653,
+    "victory-under-3": 0.85,
+    "victory-under-4": 0.764,
+    "victory-under-5": 1.047
+  },
+  "sampled_batches": 69,
+  "overlapping_batches": 62,
+  "longest_intersection_us_summed_over_sampled_batches": 6708
+}
