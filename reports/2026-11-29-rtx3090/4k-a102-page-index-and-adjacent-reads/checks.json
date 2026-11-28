@@ -1,0 +1,66 @@
+{
+  "release_sha256": "cb49feaa816036c88da8a925a95b3a52b74b54ece6b7e7d4261b4b469a71f89e",
+  "tests": [
+    {
+      "test": "resource::tests::a_depth_planes_twin_is_drawn_into_the_plane",
+      "readback_messages": [
+        "Verified exact R8 lighting values: publish_early=true, pixels=[0, 255, 0, 255, 255, 0, 255, 0, 0, 0, 255, 0, 255, 0, 0, 255]"
+      ]
+    },
+    {
+      "test": "descriptor::tests::batched_constant_slots_preserve_gpu_values_across_heaps",
+      "readback_messages": [
+        "Verified three GPU values across two heaps after repeated and missing slots"
+      ]
+    },
+    {
+      "test": "shadow::shared_journal_tests::busy_shadow_state_is_kept_for_an_exact_refresh",
+      "readback_messages": []
+    },
+    {
+      "test": "host::card_steps::tests::compact_neighbours_only_join_matching_sources_levels_and_aligned_slots",
+      "readback_messages": []
+    },
+    {
+      "test": "host::upcheck::tests::each_submission_reads_its_own_copy_in_pc_memory",
+      "readback_messages": []
+    },
+    {
+      "test": "host::upcheck::tests::each_submission_reads_its_own_copy_on_the_card",
+      "readback_messages": []
+    },
+    {
+      "test": "watch::written_tests::indexed_lookups_match_unordered_and_nested_asked_ranges",
+      "readback_messages": []
+    },
+    {
+      "test": "host::card_steps::tests::joined_and_compact_spans_preserve_d3d12_bytes",
+      "readback_messages": [
+        "Verified 40 logical reads via 40 staging copies including destination gaps",
+        "Verified 40 logical reads via 1 staging copies including destination gaps",
+        "Verified 1200 logical reads via 1200 staging copies including destination gaps",
+        "Verified 40 logical reads via 1 staging copies including destination gaps"
+      ]
+    },
+    {
+      "test": "watch::written_tests::the_asked_ahead_ranges_are_looked_up_in_order",
+      "readback_messages": []
+    },
+    {
+      "test": "watch::written_tests::the_pieces_hold_what_the_tree_held",
+      "readback_messages": []
+    },
+    {
+      "test": "host::upcheck::tests::two_public_copies_in_the_same_list",
+      "readback_messages": []
+    },
+    {
+      "test": "host::refresh_tests::unchanged_ranges_are_known",
+      "readback_messages": []
+    },
+    {
+      "test": "watch::tests::written_pages_are_reported_to_every_asker",
+      "readback_messages": []
+    }
+  ]
+}
