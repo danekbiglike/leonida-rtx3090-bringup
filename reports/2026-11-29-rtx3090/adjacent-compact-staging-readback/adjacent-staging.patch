@@ -1,0 +1,102 @@
+--- a/crates/victory-gpu/src/host/card_steps.rs
++++ b/crates/victory-gpu/src/host/card_steps.rs
+@@ -299,11 +299,42 @@
+     spans
+ }
+ 
++/// Keep input order for compact staging. A neighbouring read can share the
++/// last transfer when its bytes already overlap or touch that transfer.
++/// Slot consumers still receive a 256-byte-aligned GPU address.
++fn compact_spans(places: &mut [Place]) -> Vec<Span> {
++    let mut spans: Vec<Span> = Vec::with_capacity(places.len());
++    let mut end = 0u64;
++    let mut last_from = None;
++    for (index, place) in places.iter_mut().enumerate() {
++        if let Some(last) = spans.last_mut()
++            && last_from == Some(place.from)
++            && last.level == place.level
++            && let Some(offset) = place.src.checked_sub(last.src)
++            && offset <= last.len
++        {
++            let at = last.at + offset as u64;
++            if !place.slot || at.is_multiple_of(256) {
++                place.at = at;
++                last.len = last.len.max(offset + place.len);
++                end = last.at + last.len as u64;
++                continue;
++            }
++        }
++        let at = end.next_multiple_of(256);
++        place.at = at;
++        spans.push(Span { first: index, src: place.src, len: place.len, level: place.level, at });
++        last_from = Some(place.from);
++        end = at + place.len as u64;
++    }
++    spans
++}
++
+ /// Nearby source bytes can be read in one command when the gaps also fit.
+ /// Retain the individual reads if those extra bytes would exhaust staging.
+ fn staging_layout(places: &mut [Place], mut gap: usize, capacity: u64) -> Option<(Vec<Span>, u64)> {
+     loop {
+-        let spans = lay_out(places, gap);
++        let spans = if gap == 0 { compact_spans(places) } else { lay_out(places, gap) };
+         // Spans are appended in staging order and only the last can grow.
+         let end = spans.last().map_or(0, |s| s.at + s.len as u64);
+         if end <= capacity {
+@@ -1364,6 +1395,21 @@
+     }
+ 
+     #[test]
++    fn compact_neighbours_only_join_matching_sources_levels_and_aligned_slots() {
++        let mut places = [
++            place(1, 17, 304, 0, true), place(1, 273, 256, 0, true),
++            place(1, 529, 25, 0, false), place(1, 540, 28, 0, true),
++            place(2, 540, 28, 0, true), place(2, 540, 28, 1, true),
++            place(2, 569, 28, 1, false),
++        ];
++        let spans = compact_spans(&mut places);
++        assert_eq!(spans.iter().map(|s| s.first).collect::<Vec<_>>(), [0, 3, 4, 5, 6]);
++        assert_eq!((places[0].at, places[1].at, places[2].at), (0, 256, 512));
++        assert_eq!(spans[0].len, 537);
++        laid_out_right(&places, &spans);
++    }
++
++    #[test]
+     fn largest_join_gap_does_not_wrap() {
+         let mut places = vec![place(7, 0x1000, 0x100, 0, true), place(7, 0x4000, 0x100, 0, true)];
+         let spans = lay_out(&mut places, usize::MAX);
+@@ -1715,13 +1761,14 @@
+     #[ignore = "requires a D3D12 device"]
+     fn joined_and_compact_spans_preserve_d3d12_bytes() {
+         let host = host().expect("hardware D3D12 device");
+-        for (count, stride, gap, expected_reads) in [
+-            (40usize, 512usize, 0usize, 40usize),
+-            (40, 512, 4096, 1),
+-            (1200, 4096, 4096, 1200),
++        for (count, stride, gap, expected_reads, ordered, source_offset) in [
++            (40usize, 512usize, 0usize, 40usize, false, 0usize),
++            (40, 512, 4096, 1, false, 0),
++            (1200, 4096, 4096, 1200, false, 0),
++            (40, 256, 0, 1, true, 17),
+         ] {
+             let len = 256usize;
+-            let source_size = stride * count;
++            let source_size = source_offset + stride * count;
+             let output_size = (len + 16) * count + 32;
+             let (source, input) = host.shared_buffer(source_size as u64).unwrap();
+             let (destination, output) = host.shared_buffer(output_size as u64).unwrap();
+@@ -1733,9 +1780,10 @@
+                 }
+                 std::ptr::write_bytes(output, 0xee, output_size);
+             }
+-            let mut places: Vec<_> = (0..count).rev()
+-                .map(|i| place(1, i * stride, len, 0, true))
+-                .collect();
++            let mut places: Vec<_> = (0..count).map(|index| {
++                let i = if ordered { index } else { count - 1 - index };
++                place(1, source_offset + i * stride, len, 0, true)
++            }).collect();
+             let (spans, _) = staging_layout(&mut places, gap, BETWEEN).unwrap();
+             assert_eq!(spans.len(), expected_reads);
+             let reads: Vec<_> = spans.iter().map(|s| (&source, s.src as u64, s.at, s.len as u64)).collect();

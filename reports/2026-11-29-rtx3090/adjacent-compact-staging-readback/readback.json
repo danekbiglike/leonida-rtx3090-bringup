@@ -1,0 +1,31 @@
+{
+  "adapter": "NVIDIA GeForce RTX 3090",
+  "mode": "D3D12 release readback",
+  "rendered_fps_measured_by_this_test": false,
+  "cases": [
+    {
+      "layout": "compact, separate reads",
+      "reads": 40,
+      "gpu_staging_copies": 40,
+      "destination_data_and_unwritten_gaps_matched": true
+    },
+    {
+      "layout": "allowed 4 KiB gaps",
+      "reads": 40,
+      "gpu_staging_copies": 1,
+      "destination_data_and_unwritten_gaps_matched": true
+    },
+    {
+      "layout": "staging-cap fallback",
+      "reads": 1200,
+      "gpu_staging_copies": 1200,
+      "destination_data_and_unwritten_gaps_matched": true
+    },
+    {
+      "layout": "zero gaps, ordered, source offset 17",
+      "reads": 40,
+      "gpu_staging_copies": 1,
+      "destination_data_and_unwritten_gaps_matched": true
+    }
+  ]
+}
