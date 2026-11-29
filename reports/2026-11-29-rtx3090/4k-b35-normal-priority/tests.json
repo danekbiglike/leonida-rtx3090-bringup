@@ -1,0 +1,34 @@
+{
+  "candidate_renderer_sha256": "a1795537e5e74e344a379acaa6ba4ac691d90a27c31fdbeab1e0ed559016e8d3",
+  "tests": {
+    "copy_history_keeps_partial_pages_and_overlapping_ranges_distinct": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 532 filtered out; finished in 0.00s"
+    ],
+    "a_depth_planes_twin_is_drawn_into_the_plane": [
+      "test resource::tests::a_depth_planes_twin_is_drawn_into_the_plane ... Verified exact R8 lighting values: publish_early=true, pixels=[0, 255, 0, 255, 255, 0, 255, 0, 0, 0, 255, 0, 255, 0, 0, 255]",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 532 filtered out; finished in 0.29s"
+    ],
+    "joined_and_compact_spans_preserve_d3d12_bytes": [
+      "Verified 40 logical reads via 40 staging copies including destination gaps",
+      "Verified 40 logical reads via 1 staging copies including destination gaps",
+      "Verified 1200 logical reads via 1200 staging copies including destination gaps",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 532 filtered out; finished in 0.33s"
+    ],
+    "unchanged_ranges_are_known": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 532 filtered out; finished in 0.00s"
+    ],
+    "no_write_is_lost_between_askers": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 532 filtered out; finished in 0.27s"
+    ],
+    "the_rest_of_the_one_asking_has_a_number_of_its_own": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 532 filtered out; finished in 0.00s"
+    ],
+    "batched_constant_slots_preserve_gpu_values_across_heaps": [
+      "Verified three GPU values across two heaps after repeated and missing slots",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 532 filtered out; finished in 0.35s"
+    ],
+    "indexed_and_appended_answers_match_single_range_containment": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 532 filtered out; finished in 0.00s"
+    ]
+  }
+}

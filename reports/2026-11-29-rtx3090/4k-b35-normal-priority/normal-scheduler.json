@@ -1,0 +1,5 @@
+{
+  "default_refresh_workers": true,
+  "process_priority": "Normal",
+  "cpu_affinity": 65535
+}
