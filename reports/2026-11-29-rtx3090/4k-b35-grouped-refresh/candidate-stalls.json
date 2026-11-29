@@ -1,0 +1,98 @@
+[
+  {
+    "end_relative_s": 28.755476,
+    "gap_ms": 1806.115,
+    "inside_process_samples": 2,
+    "inside_disk_samples": 2,
+    "slow_copy_reports": 1,
+    "hard_fault_delta_between_inner_samples": 2,
+    "hard_fault_sample_span_s": 1.000015,
+    "system_pages_in_per_s_median": 579.504194,
+    "paging_disk_read_mib_per_s_median": 0.06640651562595368,
+    "longest_reported_copy": {
+      "windows_thread": 20348,
+      "elapsed_us": 1676123,
+      "span_bytes": 4128368,
+      "copied_bytes": 720896,
+      "run_count": 2,
+      "lock_us": 0,
+      "scan_us": 1,
+      "plan_us": 0,
+      "transfer_us": 1676122,
+      "finish_us": 0
+    },
+    "process_logical_processors_median": 3.79,
+    "busiest_thread_logical_processors_median": 0.75,
+    "gpu_utilization_percent_samples": [
+      2.0
+    ]
+  },
+  {
+    "end_relative_s": 38.299323,
+    "gap_ms": 1549.206,
+    "inside_process_samples": 1,
+    "inside_disk_samples": 2,
+    "slow_copy_reports": 1,
+    "system_pages_in_per_s_median": 30.9964045,
+    "paging_disk_read_mib_per_s_median": 0.0,
+    "longest_reported_copy": {
+      "windows_thread": 26860,
+      "elapsed_us": 1450843,
+      "span_bytes": 3162112,
+      "copied_bytes": 1376256,
+      "run_count": 1,
+      "lock_us": 0,
+      "scan_us": 2,
+      "plan_us": 1,
+      "transfer_us": 1450840,
+      "finish_us": 0
+    },
+    "process_logical_processors_median": 2.28,
+    "busiest_thread_logical_processors_median": 0.97
+  },
+  {
+    "end_relative_s": 48.83635,
+    "gap_ms": 691.425,
+    "inside_process_samples": 1,
+    "inside_disk_samples": 0,
+    "slow_copy_reports": 1,
+    "longest_reported_copy": {
+      "windows_thread": 6000,
+      "elapsed_us": 570366,
+      "span_bytes": 4194304,
+      "copied_bytes": 720896,
+      "run_count": 1,
+      "lock_us": 0,
+      "scan_us": 1,
+      "plan_us": 1,
+      "transfer_us": 570364,
+      "finish_us": 0
+    },
+    "process_logical_processors_median": 8.37,
+    "busiest_thread_logical_processors_median": 0.52,
+    "gpu_utilization_percent_samples": [
+      99.0
+    ]
+  },
+  {
+    "end_relative_s": 39.493315,
+    "gap_ms": 475.991,
+    "inside_process_samples": 0,
+    "inside_disk_samples": 1,
+    "slow_copy_reports": 1,
+    "system_pages_in_per_s_median": 1204.779766,
+    "paging_disk_read_mib_per_s_median": 0.0,
+    "longest_reported_copy": {
+      "windows_thread": 20348,
+      "elapsed_us": 432387,
+      "span_bytes": 3760128,
+      "copied_bytes": 1376256,
+      "run_count": 1,
+      "lock_us": 0,
+      "scan_us": 1,
+      "plan_us": 1,
+      "transfer_us": 432385,
+      "finish_us": 0
+    }
+  }
+]
