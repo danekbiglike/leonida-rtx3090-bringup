@@ -1,0 +1,51 @@
+{
+  "stale": {
+    "samples": 46,
+    "medians": {
+      "samples": 317.5,
+      "covered_percent": 98.19999999999999,
+      "pages": 48.328,
+      "journal_entries": 48.328,
+      "lock_us": 0.0,
+      "scan_us": 0.2895,
+      "subpage_plan_us": 1.4300000000000002,
+      "transfer_us": 14.6155,
+      "finish_us": 0.08
+    }
+  },
+  "watched": {
+    "samples": 46,
+    "medians": {
+      "samples": 317.5,
+      "write_query_us": 49.0135,
+      "guard_state_us": 0.083,
+      "stale_copy_us": 18.137500000000003
+    }
+  },
+  "transfer": {
+    "samples": 46,
+    "medians": {
+      "mib": 28.05,
+      "ordinary_runs": 565.5,
+      "scatter_words": 88354.5,
+      "snapshot_ms": 3.755
+    }
+  },
+  "passes": {
+    "samples": 46,
+    "medians": {
+      "rehash_dispatches": 188.0,
+      "pieces_rehashed": 321.0,
+      "compare_dispatches": 340.5
+    }
+  },
+  "staging": {
+    "samples": 46,
+    "medians": {
+      "fills": 4426.4,
+      "copies": 0.0,
+      "kib_read": 2060.95,
+      "intermediate_reads": 981.4000000000001
+    }
+  }
+}

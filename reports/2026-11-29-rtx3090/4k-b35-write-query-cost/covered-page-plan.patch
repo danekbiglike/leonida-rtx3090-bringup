@@ -1,0 +1,271 @@
+--- a/crates/victory-gpu/src/shadow.rs
++++ b/crates/victory-gpu/src/shadow.rs
+@@ -40,6 +40,96 @@
+         self.ranges[0] = (from, to, stamp);
+         if to - from >= self.ranges[1].1 - self.ranges[1].0 {
+             self.ranges[1] = self.ranges[0];
++        }
++    }
++}
++
++/// The whole byte range was copied at `covered`. Only newer writes can make
++/// any of its pages stale. The watch gives at most one entry per page in order.
++fn plan_after_cover(
++    buffer: std::ops::Range<usize>, range: std::ops::Range<usize>,
++    stamps: &mut [u64], covered: u64, now: u64, written: &[(usize, u64)],
++) -> (Vec<(usize, usize, bool)>, Vec<(usize, u64)>) {
++    debug_assert!(covered > 0);
++    let base = buffer.start / PAGE;
++    let mut runs: Vec<(usize, usize, bool)> = Vec::new();
++    let mut previous = Vec::new();
++    for &(page, write) in written {
++        if write <= covered { continue; }
++        let at = &mut stamps[page - base];
++        let taken = (*at).max(covered);
++        if write <= taken { continue; }
++        let lo = page * PAGE;
++        let hi = lo + PAGE;
++        if lo.max(buffer.start) >= range.start && hi.min(buffer.end) <= range.end {
++            *at = now;
++        }
++        previous.push((page, taken));
++        let (from, to) = (lo.max(range.start), hi.min(range.end));
++        if let Some(last) = runs.last_mut() && last.1 == from {
++            last.1 = to;
++        } else {
++            runs.push((from, to, true));
++        }
++    }
++    (runs, previous)
++}
++
++thread_local! {
++    static STALE_SAMPLE_INDEX: std::cell::Cell<u32> = const { std::cell::Cell::new(0) };
++    static UPDATE_SAMPLE_INDEX: std::cell::Cell<u32> = const { std::cell::Cell::new(0) };
++}
++static STALE_WORK: [AtomicU64; 9] = [const { AtomicU64::new(0) }; 9];
++static WATCHED_WORK: [AtomicU64; 4] = [const { AtomicU64::new(0) }; 4];
++
++pub(crate) fn take_stale_work() -> [u64; 9] {
++    std::array::from_fn(|i| STALE_WORK[i].swap(0, Ordering::Relaxed))
++}
++
++pub(crate) fn take_watched_work() -> [u64; 4] {
++    std::array::from_fn(|i| WATCHED_WORK[i].swap(0, Ordering::Relaxed))
++}
++
++#[cfg(test)]
++mod covered_plan_tests {
++    use super::{plan_after_cover, PAGE};
++
++    #[test]
++    fn covered_copy_matches_dense_page_and_byte_history() {
++        for n in [1, 2, 17, 65] {
++            let base = 7;
++            let buffer = base * PAGE + 32..(base + n) * PAGE - 32;
++            for trim in [0, 1, 31, 105] {
++                for step in [1, 2, 13, 66] {
++                    for covered in [1, 5, 17] {
++                        let range = buffer.start + trim..buffer.end - trim;
++                        let writes: Vec<_> = (0..n).filter(|i| i % step == 0)
++                            .map(|i| (base + i, 1 + (i * 7 % 23) as u64)).collect();
++                        let mut expected: Vec<u64> = (0..n).map(|i| (i * 3 % 19) as u64).collect();
++                        let mut actual = expected.clone();
++                        let mut bytes = Vec::new();
++                        let mut history = Vec::new();
++                        for (i, stamp) in expected.iter_mut().enumerate() {
++                            let page = base + i;
++                            let write = writes.iter().find(|w| w.0 == page).map_or(0, |w| w.1);
++                            let taken = (*stamp).max(covered);
++                            if write <= taken { continue; }
++                            let lo = page * PAGE;
++                            let hi = lo + PAGE;
++                            bytes.extend(lo.max(range.start)..hi.min(range.end));
++                            history.push((page, taken));
++                            if lo.max(buffer.start) >= range.start && hi.min(buffer.end) <= range.end {
++                                *stamp = 42;
++                            }
++                        }
++                        let (runs, seen) = plan_after_cover(buffer.clone(), range, &mut actual, covered, 42, &writes);
++                        assert!(runs.iter().all(|r| r.2));
++                        assert!(runs.windows(2).all(|r| r[0].1 < r[1].0));
++                        assert_eq!(runs.iter().flat_map(|r| r.0..r.1).collect::<Vec<_>>(), bytes);
++                        assert_eq!((actual, seen), (expected, history));
++                    }
++                }
++            }
+         }
+     }
+ }
+@@ -4595,13 +4685,23 @@
+     fn update_free(&self, from: usize, to: usize) -> usize {
+         if self.watched.load(Ordering::Relaxed) != NOT_WATCHED {
+             let began = std::time::Instant::now();
++            let sample = UPDATE_SAMPLE_INDEX.with(|index| {
++                let n = index.get().wrapping_add(1);
++                index.set(n);
++                n % 32 == 0
++            });
+             if let Some((now, written)) = crate::watch::writes(from, to, true) {
++                let queried = sample.then(|| began.elapsed());
+                 // (A range whose blocks rest after a write has no guard now.)
+                 let guarded = crate::watch::guarded(from, to) || self.watched.load(Ordering::Relaxed) == GUARDED;
+                 self.watched.store(if guarded { GUARDED } else { 1 }, Ordering::Relaxed);
+                 let before_copy = began.elapsed();
+                 let copied = self.copy_stale(from, to, now, &written);
+                 let elapsed = began.elapsed();
++                if let Some(queried) = queried {
++                    let work = [1, queried.as_nanos() as u64, (before_copy - queried).as_nanos() as u64, (elapsed - before_copy).as_nanos() as u64];
++                    for (counter, value) in WATCHED_WORK.iter().zip(work) { counter.fetch_add(value, Ordering::Relaxed); }
++                }
+                 if elapsed.as_millis() >= 100 {
+                     tracing::info!(target: "victory_gpu::host::slow_refresh", windows_thread = crate::host::thread_id(),
+                         span_bytes = to - from, written_pages = written.len(), copied_bytes = copied,
+@@ -4690,59 +4790,70 @@
+     /// (`written`: last writes by page, in page order; `now`: this
+     /// asking), whole pages within the buffer.
+     fn copy_stale(&self, from: usize, to: usize, now: u64, written: &[(usize, u64)]) -> usize {
+-        let started = (to - from >= 1 << 20).then(std::time::Instant::now);
++        let sample = STALE_SAMPLE_INDEX.with(|i| {
++            let n = i.get().wrapping_add(1);
++            i.set(n);
++            n % 32 == 0
++        });
++        let started = (sample || to - from >= 1 << 20).then(std::time::Instant::now);
+         let stamp = || started.map_or(0, |t| t.elapsed().as_micros() as u64);
+         let base = self.start as usize / PAGE;
+         let mut copied = self.copied.lock().unwrap_or_else(|e| e.into_inner());
+         let locked = stamp();
+-        let mut writes = written.iter().peekable();
+         // Pages the range holds in part are never noted in `copied`, and
+         // were copied again at every refresh of the range, written or not:
+         // of the heap's buffer views alone two ends for each of 4,400
+         // copies, every frame. A range that was taken whole, and not written
+         // since, is as it was.
+         let ranged = if crate::watch::light() { copied.covering_stamp(from, to) } else { 0 };
+-        let (mut runs, mut run) = (Vec::new(), None::<(usize, bool)>);
+-        // Pages taken before and written since: in the order of their runs.
+-        let mut again_at: Vec<(usize, u64)> = Vec::new();
+-        let last = (to - 1) / PAGE;
+-        for page in from / PAGE..=last {
+-            let write = match writes.peek() {
+-                Some(&&(p, w)) if p == page => {
+-                    writes.next();
+-                    w
++        let (runs, again_at) = if ranged != 0 {
++            plan_after_cover(self.start as usize..(self.start + self.len) as usize, from..to,
++                &mut copied.pages, ranged, now, written)
++        } else {
++            let mut writes = written.iter().peekable();
++            let (mut runs, mut run) = (Vec::new(), None::<(usize, bool)>);
++            // Pages taken before and written since: in the order of their runs.
++            let mut again_at: Vec<(usize, u64)> = Vec::new();
++            let last = (to - 1) / PAGE;
++            for page in from / PAGE..=last {
++                let write = match writes.peek() {
++                    Some(&&(p, w)) if p == page => {
++                        writes.next();
++                        w
++                    }
++                    _ => 0,
++                };
++                let at = &mut copied.pages[page - base];
++                let taken = (*at).max(ranged);
++                if taken == 0 || write > taken {
++                    // A page only partly in the range is copied in part: it
++                    // stays stale for the rest.
++                    let (start, end) = (self.start as usize, (self.start + self.len) as usize);
++                    if (page * PAGE).max(start) >= from && ((page + 1) * PAGE).min(end) <= to {
++                        *at = now;
++                    }
++                    // Cut where pages taken before meet pages never taken.
++                    let again = taken != 0;
++                    if again {
++                        again_at.push((page, taken));
++                    }
++                    if let Some((first, known)) = run
++                        && known != again
++                    {
++                        runs.push(((first * PAGE).max(from), (page * PAGE).min(to), known));
++                        run = None;
++                    }
++                    run.get_or_insert((page, again));
++                } else if let Some((first, known)) = run.take() {
++                    runs.push(((first * PAGE).max(from), (page * PAGE).min(to), known));
+                 }
+-                _ => 0,
+-            };
+-            let at = &mut copied.pages[page - base];
+-            let taken = (*at).max(ranged);
+-            if taken == 0 || write > taken {
+-                // A page only partly in the range is copied in part: it
+-                // stays stale for the rest.
+-                let (start, end) = (self.start as usize, (self.start + self.len) as usize);
+-                if (page * PAGE).max(start) >= from && ((page + 1) * PAGE).min(end) <= to {
+-                    *at = now;
+-                }
+-                // Cut where pages taken before meet pages never taken.
+-                let again = taken != 0;
+-                if again {
+-                    again_at.push((page, taken));
+-                }
+-                if let Some((first, known)) = run
+-                    && known != again
+-                {
+-                    runs.push(((first * PAGE).max(from), (page * PAGE).min(to), known));
+-                    run = None;
+-                }
+-                run.get_or_insert((page, again));
+-            } else if let Some((first, known)) = run.take() {
+-                runs.push(((first * PAGE).max(from), (page * PAGE).min(to), known));
+-            }
+-        }
+-        // Cut to the range: next to it shaders may be writing the copy.
+-        if let Some((first, known)) = run {
+-            runs.push(((first * PAGE).max(from), ((last + 1) * PAGE).min(to), known));
+-        }
++            }
++            // Cut to the range: next to it shaders may be writing the copy.
++            if let Some((first, known)) = run {
++                runs.push(((first * PAGE).max(from), ((last + 1) * PAGE).min(to), known));
++            }
++            (runs, again_at)
++        };
+         let scanned = stamp();
+         let runs = by_parts(runs, &again_at, &crate::watch::parts_written(&again_at));
+         let planned = stamp();
+@@ -4754,6 +4865,14 @@
+             copied.record_range(from, to, now);
+         }
+         let elapsed = stamp();
++        if sample {
++            let pages = (to - 1) / PAGE - from / PAGE + 1;
++            let work = [1, u64::from(ranged != 0), pages as u64, written.len() as u64, locked,
++                scanned - locked, planned - scanned, copied_at - planned, elapsed - copied_at];
++            for (counter, value) in STALE_WORK.iter().zip(work) {
++                counter.fetch_add(value, Ordering::Relaxed);
++            }
++        }
+         if elapsed >= 100_000 {
+             tracing::info!(target: "victory_gpu::host::slow_refresh", windows_thread = crate::host::thread_id(),
+                 elapsed_us = elapsed, span_bytes = to - from, copied_bytes = bytes, run_count,
+--- a/crates/victory-gpu/src/host.rs
++++ b/crates/victory-gpu/src/host.rs
+@@ -10188,6 +10188,17 @@
+         split_line(frames);
+         {
+             let [passes, pieces, compares] = [0, 1, 2].map(|i| CARD_PASSES[i].swap(0, Ordering::Relaxed) as f64 / frames);
++            let [samples, covered, pages, written, locks, scan, plan, transfer, finish] = crate::shadow::take_stale_work();
++            let [w, query, guard, copy] = crate::shadow::take_watched_work();
++            if w > 0 {
++                let us = |n: u64| n as f64 / (1000.0 * w as f64);
++                tracing::info!("sampled watched update: {} samples; mean us write query {:.3}, guard state {:.3}, stale copy {:.3}", w, us(query), us(guard), us(copy));
++            }
++            if samples > 0 {
++                let avg = |x: u64| x as f64 / samples as f64;
++                tracing::info!("sampled buffer copy: {} samples, {:.1} percent covered, {:.3} pages and {:.3} journal entries per update; mean us lock {:.3}, scan {:.3}, plan {:.3}, transfer {:.3}, finish {:.3}",
++                    samples, 100.0*avg(covered), avg(pages), avg(written), avg(locks), avg(scan), avg(plan), avg(transfer), avg(finish));
++            }
+             let wc_left = crate::shadow::WC_LEFT.swap(0, Ordering::Relaxed) as f64 / 1e6 / frames;
+             let gpu_ro_left = crate::shadow::GPU_RO_LEFT.swap(0, Ordering::Relaxed) as f64 / 1e6 / frames;
+             if crate::shadow::gpu_ro_check() {

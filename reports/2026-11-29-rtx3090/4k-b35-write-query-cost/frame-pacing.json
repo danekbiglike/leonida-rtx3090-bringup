@@ -1,0 +1,18 @@
+{
+  "upload-control": {
+    "presents": 476,
+    "seconds": 32.737,
+    "sliding_five_second_min_fps": 11.6,
+    "worst_window_start_seconds": 18.475593,
+    "complete_intervals": 475,
+    "complete_intervals_at_or_below_40ms_percent": 3.79
+  },
+  "sparse": {
+    "presents": 601,
+    "seconds": 48.788,
+    "sliding_five_second_min_fps": 7.8,
+    "worst_window_start_seconds": 36.606014,
+    "complete_intervals": 600,
+    "complete_intervals_at_or_below_40ms_percent": 1.33
+  }
+}
