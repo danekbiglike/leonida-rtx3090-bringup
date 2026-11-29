@@ -1,0 +1,38 @@
+{
+  "stable_renderer_sha256": "6fc19620037c90bffaae57ff9718d2f4d8c687c6ce8667db875479adcd633f9c",
+  "candidate_renderer_sha256": "eacaeef2280cfdd05e451576e6d79c9739d864e2a75085379e709860a0fba40b",
+  "sources_compared": 251,
+  "changed_sources": [
+    "crates/victory-gpu/src/host.rs",
+    "crates/victory-gpu/src/shadow.rs",
+    "crates/victory-gpu/src/watch.rs"
+  ],
+  "tests": {
+    "a_depth_planes_twin_is_drawn_into_the_plane": [
+      "test resource::tests::a_depth_planes_twin_is_drawn_into_the_plane ... Verified exact R8 lighting values: publish_early=true, pixels=[0, 255, 0, 255, 255, 0, 255, 0, 0, 0, 255, 0, 255, 0, 0, 255]",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 531 filtered out; finished in 0.30s"
+    ],
+    "batched_constant_slots_preserve_gpu_values_across_heaps": [
+      "Verified three GPU values across two heaps after repeated and missing slots",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 531 filtered out; finished in 0.35s"
+    ],
+    "copy_history_keeps_partial_pages_and_overlapping_ranges_distinct": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 531 filtered out; finished in 0.00s"
+    ],
+    "joined_and_compact_spans_preserve_d3d12_bytes": [
+      "Verified 40 logical reads via 40 staging copies including destination gaps",
+      "Verified 40 logical reads via 1 staging copies including destination gaps",
+      "Verified 1200 logical reads via 1200 staging copies including destination gaps",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 531 filtered out; finished in 0.31s"
+    ],
+    "no_write_is_lost_between_askers": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 531 filtered out; finished in 0.27s"
+    ],
+    "the_rest_of_the_one_asking_has_a_number_of_its_own": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 531 filtered out; finished in 0.00s"
+    ],
+    "unchanged_ranges_are_known": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 531 filtered out; finished in 0.00s"
+    ]
+  }
+}

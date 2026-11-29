@@ -1,0 +1,259 @@
+--- a/crates/victory-gpu/src/host.rs
++++ b/crates/victory-gpu/src/host.rs
+@@ -9297,8 +9297,7 @@
+         }
+         let ahead = spans.len() > 1;
+         if ahead {
+-            let ranges: Vec<(usize, usize)> = spans.iter().filter(|r| r.0.asked_ahead()).map(|r| (r.1, r.2)).collect();
+-            crate::watch::ask_ahead(&ranges);
++            crate::watch::ask_ahead(spans.iter().filter(|r| r.0.asked_ahead()).map(|r| (r.1, r.2)));
+         }
+         FLUSHES[3].fetch_add(spans.len() as u64, Ordering::Relaxed);
+         crate::shadow::wide_each(spans.len() + due.len(), move |i| {
+@@ -9448,13 +9447,7 @@
+         let ahead = self.refreshes.len() > 1;
+         if ahead {
+             let started = std::time::Instant::now();
+-            let ranges: Vec<(usize, usize)> = self
+-                .refreshes
+-                .iter()
+-                .filter(|r| r.0.asked_ahead())
+-                .map(|r| (r.1, r.2))
+-                .collect();
+-            crate::watch::ask_ahead(&ranges);
++            crate::watch::ask_ahead(self.refreshes.iter().filter(|r| r.0.asked_ahead()).map(|r| (r.1, r.2)));
+             write_watch = started.elapsed();
+             PREPARING[0].fetch_add(write_watch.as_micros() as u64, Ordering::Relaxed);
+         }
+--- a/crates/victory-gpu/src/shadow.rs
++++ b/crates/victory-gpu/src/shadow.rs
+@@ -24,6 +24,26 @@
+ use crate::host::{HostList, host};
+ use crate::watch::PAGE;
+ 
++struct CopyHistory {
++    /// Write-watch generation of each fully copied page, or zero until copied.
++    pages: Vec<u64>,
++    /// Most recent and longest ranges copied in full, including partial pages.
++    ranges: [(usize, usize, u64); 2],
++}
++
++impl CopyHistory {
++    fn covering_stamp(&self, from: usize, to: usize) -> u64 {
++        self.ranges.iter().filter(|r| r.0 <= from && to <= r.1).map(|r| r.2).max().unwrap_or(0)
++    }
++
++    fn record_range(&mut self, from: usize, to: usize, stamp: u64) {
++        self.ranges[0] = (from, to, stamp);
++        if to - from >= self.ranges[1].1 - self.ranges[1].0 {
++            self.ranges[1] = self.ranges[0];
++        }
++    }
++}
++
+ /// A title buffer's host copy.
+ pub(crate) struct Shadow {
+     /// Title memory's pages of 4 KiB (from the one `start` lies in on), a bit
+@@ -40,14 +60,8 @@
+     /// Where the title buffer starts and how long it is.
+     start: u64,
+     len: u64,
+-    /// Per page of title memory from `start`'s on: the write-watch asking
+-    /// after which it was last copied (0: never).
+-    copied: Mutex<Vec<u64>>,
+-    /// Two ranges of title memory taken whole, the last one and the longest,
+-    /// and the asking after which each was ([`Shadow::copy_stale`]). A page
+-    /// a range holds in part cannot say so in `copied`. Locked inside
+-    /// `copied`'s lock.
+-    ranged: Mutex<[(usize, usize, u64); 2]>,
++    /// Full-page and partial-range copy stamps are updated under one lock.
++    copied: Mutex<CopyHistory>,
+     /// Whether the memory is write-watched: unknown, yes, no.
+     watched: AtomicU8,
+     /// Ranges shaders of a submission not yet copied back may be writing:
+@@ -733,7 +747,7 @@
+             continue;
+         };
+         let written: std::collections::HashMap<usize, u64> = written.into_iter().collect();
+-        let copied = shadow.copied.lock().unwrap_or_else(|e| e.into_inner()).clone();
++        let copied = shadow.copied.lock().unwrap_or_else(|e| e.into_inner()).pages.clone();
+         for (i, &at) in copied.iter().enumerate() {
+             let page = start / PAGE + i;
+             if at == 0 || written.get(&page).is_some_and(|&w| w > at) {
+@@ -3515,7 +3529,7 @@
+     let loose = LOOSE.write().unwrap_or_else(|e| e.into_inner());
+     for s in loose.values() {
+         let copied = s.copied.lock().unwrap_or_else(|e| e.into_inner());
+-        let pages = copied.iter().filter(|&&at| at != 0).count() as u64;
++        let pages = copied.pages.iter().filter(|&&at| at != 0).count() as u64;
+         out[0] += (pages * PAGE as u64).min(s.len);
+         if crate::host::references(&s.buffer) > 1 {
+             out[1] += 1;
+@@ -3713,8 +3727,7 @@
+             gpu,
+             start,
+             len,
+-            copied: Mutex::new(vec![0; pages as usize]),
+-            ranged: Mutex::default(),
++            copied: Mutex::new(CopyHistory { pages: vec![0; pages as usize], ranges: [(0, 0, 0); 2] }),
+             watched: AtomicU8::new(0),
+             pending: Mutex::default(),
+             flights: Mutex::default(),
+@@ -4299,7 +4312,7 @@
+         let base = start / PAGE;
+         let copied = self.copied.lock().unwrap_or_else(|e| e.into_inner());
+         busy.into_iter().any(|(a, e)| match crate::watch::asked(a, e) {
+-            Some((_, written)) => !stale_pages_in(base, &copied, a, e, &written).is_empty(),
++            Some((_, written)) => !stale_pages_in(base, &copied.pages, a, e, &written).is_empty(),
+             None => true,
+         })
+     }
+@@ -4360,7 +4373,7 @@
+             };
+             let stale: Vec<usize> = {
+                 let copied = self.copied.lock().unwrap_or_else(|e| e.into_inner());
+-                stale_pages_in(base, &copied, a, e, &written)
++                stale_pages_in(base, &copied.pages, a, e, &written)
+             };
+             if stale.is_empty() {
+                 continue;
+@@ -4435,7 +4448,7 @@
+             {
+                 let mut copied = self.copied.lock().unwrap_or_else(|e| e.into_inner());
+                 for page in taken {
+-                    if let Some(at) = copied.get_mut(page - base) {
++                    if let Some(at) = copied.pages.get_mut(page - base) {
+                         *at = now;
+                     }
+                 }
+@@ -4567,7 +4580,7 @@
+             return false;
+         }
+         let copied = self.copied.lock().unwrap_or_else(|e| e.into_inner());
+-        let same = crate::watch::nothing_new(from, to, start / PAGE, &copied, self.ranged(from, to));
++        let same = crate::watch::nothing_new(from, to, start / PAGE, &copied.pages, copied.covering_stamp(from, to));
+         #[cfg(feature = "diagnostics")]
+         if same {
+             use crate::copystat::{C, add};
+@@ -4575,13 +4588,6 @@
+             add(C::Unchanged, (to - from) as u64);
+         }
+         same
+-    }
+-
+-    /// The latest asking after which a range that holds `[from, to)` was
+-    /// taken whole (0: none is known). The caller holds `copied`'s lock.
+-    fn ranged(&self, from: usize, to: usize) -> u64 {
+-        let ranged = self.ranged.lock().unwrap_or_else(|e| e.into_inner());
+-        ranged.iter().filter(|r| r.0 <= from && to <= r.1).map(|r| r.2).max().unwrap_or(0)
+     }
+ 
+     /// [`Shadow::update`] of `[from, to)` (inside the buffer) where no
+@@ -4695,7 +4701,7 @@
+         // of the heap's buffer views alone two ends for each of 4,400
+         // copies, every frame. A range that was taken whole, and not written
+         // since, is as it was.
+-        let ranged = if crate::watch::light() { self.ranged(from, to) } else { 0 };
++        let ranged = if crate::watch::light() { copied.covering_stamp(from, to) } else { 0 };
+         let (mut runs, mut run) = (Vec::new(), None::<(usize, bool)>);
+         // Pages taken before and written since: in the order of their runs.
+         let mut again_at: Vec<(usize, u64)> = Vec::new();
+@@ -4708,7 +4714,7 @@
+                 }
+                 _ => 0,
+             };
+-            let at = &mut copied[page - base];
++            let at = &mut copied.pages[page - base];
+             let taken = (*at).max(ranged);
+             if taken == 0 || write > taken {
+                 // A page only partly in the range is copied in part: it
+@@ -4745,11 +4751,7 @@
+         let copied_at = stamp();
+         if crate::watch::light() {
+             // All of the range is in the copy as of this asking.
+-            let mut ranged = self.ranged.lock().unwrap_or_else(|e| e.into_inner());
+-            ranged[0] = (from, to, now);
+-            if to - from >= ranged[1].1 - ranged[1].0 {
+-                ranged[1] = (from, to, now);
+-            }
++            copied.record_range(from, to, now);
+         }
+         let elapsed = stamp();
+         if elapsed >= 100_000 {
+@@ -5430,7 +5432,7 @@
+             return false;
+         };
+         let mut copied = self.copied.lock().unwrap_or_else(|e| e.into_inner());
+-        let Some(at) = copied.get_mut(page) else {
++        let Some(at) = copied.pages.get_mut(page) else {
+             return false;
+         };
+         let held = *at != 0 && *at >= before && crate::watch::block_published(block);
+@@ -5443,6 +5445,20 @@
+ 
+ #[cfg(test)]
+ mod land_tests {
++    #[test]
++    fn copy_history_keeps_partial_pages_and_overlapping_ranges_distinct() {
++        let mut history = super::CopyHistory { pages: vec![0, 7, 0], ranges: [(0, 0, 0); 2] };
++        history.record_range(17, 9000, 8);
++        history.record_range(4097, 4144, 11);
++        assert_eq!(history.covering_stamp(4098, 4144), 11);
++        assert_eq!(history.covering_stamp(17, 4145), 8);
++        assert_eq!(history.covering_stamp(16, 4145), 0);
++        history.record_range(10000, 10020, 12);
++        assert_eq!(history.covering_stamp(4098, 4144), 8);
++        assert_eq!(history.covering_stamp(10002, 10019), 12);
++        assert_eq!(history.pages, [0, 7, 0]);
++    }
++
+     use super::{Card, PIECE, Shadow};
+     use std::sync::Mutex;
+     use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
+--- a/crates/victory-gpu/src/watch.rs
++++ b/crates/victory-gpu/src/watch.rs
+@@ -325,13 +325,18 @@
+ /// submissions refresh thousands of host copies (6,664 askings a frame,
+ /// 456 ms, in run 14). Ranges that are not write-watched, or lie alone, are
+ /// left to `writes`.
+-pub(crate) fn ask_ahead(ranges: &[(usize, usize)]) {
++pub(crate) fn ask_ahead(ranges: impl IntoIterator<Item = (usize, usize)>) {
++    // A submission-wide query already owns the journal. Leave even building
++    // the per-flush range list to the path that will actually query it.
++    if journal().kept {
++        return;
++    }
+     let mut pieces: Vec<(usize, usize)> = ranges
+-        .iter()
++        .into_iter()
+         // Not view memory known by its bits: the kernel would refuse the
+         // asking (and, asked together with others, theirs).
+         .filter(|r| r.0 < r.1 && !published(r.0, r.1))
+-        .map(|&(start, end)| (start / PAGE, end.div_ceil(PAGE)))
++        .map(|(start, end)| (start / PAGE, end.div_ceil(PAGE)))
+         .collect();
+     if pieces.len() < 2 {
+         return;
+@@ -545,7 +550,7 @@
+         return;
+     }
+     ask_once_end();
+-    ask_ahead(ranges);
++    ask_ahead(ranges.iter().copied());
+     ask_rest(ranges);
+ }
+ 
+@@ -3657,11 +3662,12 @@
+         assert_ne!(p, 0);
+         // One range: `ask_ahead` leaves it.
+         let ranges = [(p, p + 4 * PAGE)];
+-        ask_ahead(&ranges);
++        ask_ahead(ranges.iter().copied());
+         let (copied, _) = writes(p, p + 4 * PAGE, false).expect("watched");
+         // SAFETY: committed pages of ours.
+         unsafe { ((p + PAGE) as *mut u8).write_volatile(1) };
+         ask_rest(&ranges);
++        ask_ahead(std::iter::once_with(|| panic!("a retained query must not enumerate the flush")));
+         let last = journal().written.get(&(p / PAGE + 1)).copied();
+         ask_once_end();
+         assert!(last.is_some_and(|last| last > copied), "{last:?} is not after {copied}");
