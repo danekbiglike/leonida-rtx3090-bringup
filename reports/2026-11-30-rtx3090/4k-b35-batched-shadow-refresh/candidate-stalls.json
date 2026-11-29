@@ -1,0 +1,92 @@
+[
+  {
+    "end_relative_s": 49.244965,
+    "gap_ms": 23741.539,
+    "inside_process_samples": 24,
+    "inside_disk_samples": 24,
+    "slow_copy_reports": 1,
+    "hard_fault_delta_between_inner_samples": 11,
+    "hard_fault_sample_span_s": 22.99931,
+    "system_pages_in_per_s_median": 1338.2467725,
+    "paging_disk_read_mib_per_s_median": 4.444837294712544,
+    "longest_reported_copy": {
+      "windows_thread": 2232,
+      "elapsed_us": 23610148,
+      "span_bytes": 4010576,
+      "copied_bytes": 983040,
+      "run_count": 1,
+      "lock_us": 0,
+      "scan_us": 0,
+      "plan_us": 0,
+      "transfer_us": 23610148,
+      "finish_us": 0
+    },
+    "process_logical_processors_median": 1.35,
+    "busiest_thread_logical_processors_median": 0.99,
+    "gpu_utilization_percent_samples": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "end_relative_s": 61.964492,
+    "gap_ms": 2265.306,
+    "inside_process_samples": 2,
+    "inside_disk_samples": 2,
+    "slow_copy_reports": 4,
+    "hard_fault_delta_between_inner_samples": 4,
+    "hard_fault_sample_span_s": 1.000035,
+    "system_pages_in_per_s_median": 1507.8123839999998,
+    "paging_disk_read_mib_per_s_median": 5.557781891654015,
+    "longest_reported_copy": {
+      "windows_thread": 17984,
+      "elapsed_us": 1421458,
+      "span_bytes": 4194304,
+      "copied_bytes": 720896,
+      "run_count": 1,
+      "lock_us": 0,
+      "scan_us": 4,
+      "plan_us": 2,
+      "transfer_us": 1421451,
+      "finish_us": 1
+    },
+    "process_logical_processors_median": 3.91,
+    "busiest_thread_logical_processors_median": 0.96,
+    "gpu_utilization_percent_samples": [
+      1.0
+    ]
+  },
+  {
+    "end_relative_s": 50.832191,
+    "gap_ms": 1426.598,
+    "inside_process_samples": 1,
+    "inside_disk_samples": 2,
+    "slow_copy_reports": 1,
+    "system_pages_in_per_s_median": 58.0138075,
+    "paging_disk_read_mib_per_s_median": 0.12503021980428697,
+    "longest_reported_copy": {
+      "windows_thread": 17984,
+      "elapsed_us": 1241366,
+      "span_bytes": 2686944,
+      "copied_bytes": 524288,
+      "run_count": 1,
+      "lock_us": 0,
+      "scan_us": 1,
+      "plan_us": 2,
+      "transfer_us": 1241362,
+      "finish_us": 1
+    },
+    "process_logical_processors_median": 4.57,
+    "busiest_thread_logical_processors_median": 0.89
+  }
+]

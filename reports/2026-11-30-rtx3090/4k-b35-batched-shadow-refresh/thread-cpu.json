@@ -1,0 +1,76 @@
+{
+  "warmused": {
+    "all_threads": {
+      "cpu_seconds": 300.4663,
+      "mean_logical_cpus": 9.2757,
+      "cpu_ms_per_present": 718.819
+    },
+    "driver_background": {
+      "cpu_seconds": 32.9982,
+      "mean_logical_cpus": 1.0187,
+      "cpu_ms_per_present": 78.943
+    },
+    "list_recorders": {
+      "cpu_seconds": 64.6546,
+      "mean_logical_cpus": 1.9959,
+      "cpu_ms_per_present": 154.676
+    },
+    "others": {
+      "cpu_seconds": 138.8543,
+      "mean_logical_cpus": 4.2866,
+      "cpu_ms_per_present": 332.187
+    },
+    "pipeline_compilers": {
+      "cpu_seconds": 33.3778,
+      "mean_logical_cpus": 1.0304,
+      "cpu_ms_per_present": 79.851
+    },
+    "refresh_helpers": {
+      "cpu_seconds": 11.6608,
+      "mean_logical_cpus": 0.36,
+      "cpu_ms_per_present": 27.897
+    },
+    "submitter": {
+      "cpu_seconds": 18.9205,
+      "mean_logical_cpus": 0.5841,
+      "cpu_ms_per_present": 45.264
+    }
+  },
+  "batchlands": {
+    "all_threads": {
+      "cpu_seconds": 462.7457,
+      "mean_logical_cpus": 6.2099,
+      "cpu_ms_per_present": 734.517
+    },
+    "driver_background": {
+      "cpu_seconds": 12.5388,
+      "mean_logical_cpus": 0.1683,
+      "cpu_ms_per_present": 19.903
+    },
+    "list_recorders": {
+      "cpu_seconds": 98.4621,
+      "mean_logical_cpus": 1.3213,
+      "cpu_ms_per_present": 156.289
+    },
+    "others": {
+      "cpu_seconds": 254.8844,
+      "mean_logical_cpus": 3.4204,
+      "cpu_ms_per_present": 404.578
+    },
+    "pipeline_compilers": {
+      "cpu_seconds": 48.9343,
+      "mean_logical_cpus": 0.6567,
+      "cpu_ms_per_present": 77.674
+    },
+    "refresh_helpers": {
+      "cpu_seconds": 21.199,
+      "mean_logical_cpus": 0.2845,
+      "cpu_ms_per_present": 33.649
+    },
+    "submitter": {
+      "cpu_seconds": 26.7271,
+      "mean_logical_cpus": 0.3587,
+      "cpu_ms_per_present": 42.424
+    }
+  }
+}

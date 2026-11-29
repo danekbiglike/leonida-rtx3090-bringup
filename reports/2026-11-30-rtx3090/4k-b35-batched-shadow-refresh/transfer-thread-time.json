@@ -1,0 +1,36 @@
+[
+  {
+    "segment": "photographed",
+    "end_relative_s": 49.168,
+    "wall_s": 23.6101,
+    "transfer_s": 23.6101,
+    "copied_bytes": 983040,
+    "complete_sampler_intervals": 22,
+    "covered_seconds": 22.7326,
+    "intervals_reporting_worker_cpu": 0,
+    "reported_user_cpu_s": 0.0,
+    "reported_kernel_cpu_s": 0.0,
+    "worker_name": "victory-submit",
+    "observed_thread_states": {
+      "Wait / Executive": 30
+    },
+    "busiest_threads": [
+      {
+        "name": "(unnamed)",
+        "cpu_s": 22.5156
+      },
+      {
+        "name": "(unnamed)",
+        "cpu_s": 5.4531
+      },
+      {
+        "name": "(unnamed)",
+        "cpu_s": 1.1875
+      },
+      {
+        "name": "victory-pipelines-7",
+        "cpu_s": 1.1875
+      }
+    ]
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "warmused": {
+    "intervals": 15,
+    "seconds": 30.016,
+    "presents": 383,
+    "measured_fps": 12.76,
+    "engine_busy_percent": 78.8,
+    "estimated_3d_active_ms_per_present": 61.76
+  },
+  "batchlands": {
+    "intervals": 36,
+    "seconds": 72.036,
+    "presents": 602,
+    "measured_fps": 8.36,
+    "engine_busy_percent": 50.36,
+    "estimated_3d_active_ms_per_present": 60.26
+  }
+}
