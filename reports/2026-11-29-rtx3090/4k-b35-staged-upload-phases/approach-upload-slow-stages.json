@@ -1,0 +1,86 @@
+[
+  {
+    "end_s": 32.179263,
+    "bytes": 65536,
+    "scratch_us": 0,
+    "source_us": 1352771,
+    "store_us": 6
+  },
+  {
+    "end_s": 32.179713,
+    "bytes": 524288,
+    "scratch_us": 0,
+    "source_us": 1351201,
+    "store_us": 241
+  },
+  {
+    "end_s": 48.855411,
+    "bytes": 262144,
+    "scratch_us": 0,
+    "source_us": 3014584,
+    "store_us": 24
+  },
+  {
+    "end_s": 51.082761,
+    "bytes": 196608,
+    "scratch_us": 0,
+    "source_us": 5241709,
+    "store_us": 16
+  },
+  {
+    "end_s": 52.280078,
+    "bytes": 720896,
+    "scratch_us": 0,
+    "source_us": 1063728,
+    "store_us": 66
+  },
+  {
+    "end_s": 52.281866,
+    "bytes": 196608,
+    "scratch_us": 0,
+    "source_us": 1066457,
+    "store_us": 21
+  },
+  {
+    "end_s": 52.55696,
+    "bytes": 720896,
+    "scratch_us": 0,
+    "source_us": 1348722,
+    "store_us": 72
+  },
+  {
+    "end_s": 68.039409,
+    "bytes": 196608,
+    "scratch_us": 0,
+    "source_us": 308914,
+    "store_us": 16
+  },
+  {
+    "end_s": 70.993242,
+    "bytes": 524288,
+    "scratch_us": 0,
+    "source_us": 515515,
+    "store_us": 56
+  },
+  {
+    "end_s": 71.844891,
+    "bytes": 196608,
+    "scratch_us": 0,
+    "source_us": 327371,
+    "store_us": 24
+  },
+  {
+    "end_s": 73.282075,
+    "bytes": 262144,
+    "scratch_us": 0,
+    "source_us": 785975,
+    "store_us": 25
+  },
+  {
+    "end_s": 73.285607,
+    "bytes": 524288,
+    "scratch_us": 0,
+    "source_us": 787870,
+    "store_us": 40
+  }
+]

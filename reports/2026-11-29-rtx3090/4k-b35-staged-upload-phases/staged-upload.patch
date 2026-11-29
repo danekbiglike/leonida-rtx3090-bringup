@@ -1,0 +1,117 @@
+--- a/crates/victory-gpu/src/host.rs
++++ b/crates/victory-gpu/src/host.rs
+@@ -10502,6 +10502,8 @@
+                 );
+             }
+             let [raw_srv, raw_uav] = crate::descriptor::host::raw_view_counts();
++            let [copies, bytes, scratch_us, source_us, store_us] = crate::shadow::staged_upload_totals();
++            tracing::info!(copies, bytes, scratch_us, source_us, store_us, "staged GPU upload totals");
+             tracing::info!(
+                 "{fps:.1} fps, {ms:.1} ms/frame ({cpu:.1} preparing: copies {copy_ms:.1} ms \
+                  {copy_mb:.1} MB, textures {texture_ms:.1} ms {texture_mb:.1} MB; {gpu:.1} on the \
+--- a/crates/victory-gpu/src/shadow.rs
++++ b/crates/victory-gpu/src/shadow.rs
+@@ -23,6 +23,11 @@
+ 
+ use crate::host::{HostList, host};
+ use crate::watch::PAGE;
++
++mod staged_copy;
++pub(crate) fn staged_upload_totals() -> [u64; 5] {
++    staged_copy::totals()
++}
+ 
+ struct CopyHistory {
+     /// Write-watch generation of each fully copied page, or zero until copied.
+@@ -4955,7 +4960,7 @@
+                 crate::host::copy_mapped(unsafe { self.data.add(a) }, (start + a) as *const u8, b - a, false);
+                 crate::host::upcheck::note(self.id, a, &was, &self.card_held(a, b - a));
+             });
+-        } else {
++        } else if !unsafe { staged_copy::try_copy(at, from as *const u8, to - from) } {
+             crate::host::copy_mapped(at, from as *const u8, to - from, false);
+         }
+         // After the bytes are in: a snapshot taken meanwhile is not current.
+--- /dev/null
++++ b/crates/victory-gpu/src/shadow/staged_copy.rs
+@@ -0,0 +1,80 @@
++//! Reuse a CPU buffer on each worker for medium writes to a mapped GPU upload.
++use std::cell::RefCell;
++use std::sync::atomic::{AtomicU64, Ordering::Relaxed};
++use std::time::Instant;
++
++thread_local! {
++    static SCRATCH: RefCell<Vec<u8>> = const { RefCell::new(Vec::new()) };
++}
++static COPIES: AtomicU64 = AtomicU64::new(0);
++static BYTES: AtomicU64 = AtomicU64::new(0);
++static TIMES_US: [AtomicU64; 3] = [const { AtomicU64::new(0) }; 3];
++
++pub(super) fn totals() -> [u64; 5] {
++    [COPIES.load(Relaxed), BYTES.load(Relaxed), TIMES_US[0].load(Relaxed),
++     TIMES_US[1].load(Relaxed), TIMES_US[2].load(Relaxed)]
++}
++
++/// The owner guarantees exclusive write access to this live mapping for `len` bytes.
++/// Reading the source uses the same sparse and remapping semantics as a direct upload.
++pub(super) unsafe fn try_copy(dst: *mut u8, src: *const u8, len: usize) -> bool {
++    if !(64 << 10..=1 << 20).contains(&len) {
++        return false;
++    }
++    SCRATCH.with(|slot| {
++        let Ok(mut scratch) = slot.try_borrow_mut() else { return false };
++        let start = Instant::now();
++        if scratch.len() < len {
++            scratch.resize(len, 0);
++        }
++        let ready = Instant::now();
++        crate::host::copy_mapped(scratch.as_mut_ptr(), src, len, false);
++        let read = Instant::now();
++        // SAFETY: the per-worker allocation is separate from the mapped upload.
++        unsafe { std::ptr::copy_nonoverlapping(scratch.as_ptr(), dst, len) };
++        let written = Instant::now();
++        let times = [ready-start, read-ready, written-read].map(|t| t.as_micros() as u64);
++        for (counter, time) in TIMES_US.iter().zip(times) {
++            counter.fetch_add(time, Relaxed);
++        }
++        COPIES.fetch_add(1, Relaxed);
++        BYTES.fetch_add(len as u64, Relaxed);
++        if (written-start).as_millis() >= 80 {
++            // These timings are for this one transfer, even when workers overlap.
++            let tid = unsafe { windows_sys::Win32::System::Threading::GetCurrentThreadId() };
++            tracing::info!(target:"victory_gpu::host::slow_refresh", windows_thread=tid, bytes=len,
++                scratch_us=times[0], source_us=times[1], store_us=times[2],
++                "slow staged GPU upload");
++        }
++        true
++    })
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn staged_upload_preserves_bytes_and_sentinels_on_reuse() {
++        let mut output = vec![0xa5; (1 << 20) + 7];
++        for (size, salt) in [(1 << 20, 11usize), (64 << 10, 7), (704 << 10, 41), (65_539, 97)] {
++            let source = (0..size).map(|i| ((i * 19 + salt) >> 3) as u8).collect::<Vec<_>>();
++            output.fill(0xa5);
++            assert!(unsafe { try_copy(output.as_mut_ptr().add(3), source.as_ptr(), size) });
++            assert_eq!(&output[3..3+size], source.as_slice());
++            assert!(output[..3].iter().chain(&output[3+size..]).all(|&v| v == 0xa5));
++        }
++    }
++
++    #[test]
++    fn staged_upload_leaves_direct_path_for_reentry_and_outside_sizes() {
++        let src = vec![11; 1 << 20];
++        let mut dst = vec![92; 1 << 20];
++        let ptr = dst.as_mut_ptr();
++        for size in [0, (64 << 10)-1, (1 << 20)+1] {
++            assert!(!unsafe { try_copy(ptr, src.as_ptr(), size) });
++        }
++        SCRATCH.with_borrow_mut(|_| assert!(!unsafe { try_copy(ptr, src.as_ptr(), 64 << 10) }));
++        assert!(dst.iter().all(|&b| b == 92));
++    }
++}

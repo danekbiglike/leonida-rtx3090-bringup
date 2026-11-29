@@ -1,0 +1,15 @@
+{
+  "native_presents": 557,
+  "route_seconds": 44.733,
+  "reports": 8,
+  "sample_seconds": 36.561452,
+  "sample_presents": 445,
+  "sample_deltas": {
+    "copies": 144058,
+    "bytes": 11951971220,
+    "scratch_us": 190,
+    "source_us": 2556572,
+    "store_us": 1804223
+  },
+  "slow_events_in_entire_route": 0
+}

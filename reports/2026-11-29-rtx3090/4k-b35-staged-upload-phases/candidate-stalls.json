@@ -1,0 +1,20 @@
+[
+  {
+    "end_relative_s": 10.182196,
+    "gap_ms": 517.417,
+    "inside_process_samples": 0,
+    "inside_disk_samples": 0,
+    "slow_copy_reports": 0,
+    "process_logical_processors_median": 8.84,
+    "busiest_thread_logical_processors_median": 0.58
+  },
+  {
+    "end_relative_s": 11.185544,
+    "gap_ms": 476.108,
+    "inside_process_samples": 0,
+    "inside_disk_samples": 0,
+    "slow_copy_reports": 0,
+    "process_logical_processors_median": 8.27,
+    "busiest_thread_logical_processors_median": 0.84
+  }
+]
