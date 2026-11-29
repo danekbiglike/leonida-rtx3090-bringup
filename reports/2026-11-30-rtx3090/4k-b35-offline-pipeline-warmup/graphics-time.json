@@ -1,0 +1,18 @@
+{
+  "rangework": {
+    "intervals": 13,
+    "seconds": 26.015,
+    "presents": 347,
+    "measured_fps": 13.34,
+    "engine_busy_percent": 78.71,
+    "estimated_3d_active_ms_per_present": 59.01
+  },
+  "warmused": {
+    "intervals": 15,
+    "seconds": 30.016,
+    "presents": 383,
+    "measured_fps": 12.76,
+    "engine_busy_percent": 78.8,
+    "estimated_3d_active_ms_per_present": 61.76
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "batches": {
+    "first16": {
+      "successful": 16,
+      "sum_ms": 19869.15,
+      "median_ms": 1004.15,
+      "renderer_sha256": "068c3f5932b4e98fe2b83a4fc6d621f06f9b06e4cbae4d3c2078f0315f3581b6"
+    },
+    "repeat16": {
+      "successful": 16,
+      "sum_ms": 19656.71,
+      "median_ms": 994.89,
+      "renderer_sha256": "068c3f5932b4e98fe2b83a4fc6d621f06f9b06e4cbae4d3c2078f0315f3581b6"
+    },
+    "store16": {
+      "successful": 16,
+      "sum_ms": 18724.42,
+      "median_ms": 815.89,
+      "renderer_sha256": "19901c355235f38b3fcbcfa33cd7cdc0c3929df731a45179c45784aa25f1e060"
+    },
+    "verify16": {
+      "successful": 16,
+      "sum_ms": 18735.3,
+      "median_ms": 804.82,
+      "renderer_sha256": "19901c355235f38b3fcbcfa33cd7cdc0c3929df731a45179c45784aa25f1e060"
+    }
+  },
+  "library_bytes_before": 23927198,
+  "library_bytes_after": 23927198,
+  "same_library_sha256": true
+}

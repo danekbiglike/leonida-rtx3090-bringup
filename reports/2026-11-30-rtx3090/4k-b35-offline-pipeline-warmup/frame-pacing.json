@@ -1,0 +1,18 @@
+{
+  "rangework": {
+    "presents": 356,
+    "seconds": 27.561,
+    "sliding_five_second_min_fps": 8.8,
+    "worst_window_start_seconds": 0.0,
+    "complete_intervals": 355,
+    "complete_intervals_at_or_below_40ms_percent": 0.85
+  },
+  "warmused": {
+    "presents": 418,
+    "seconds": 32.393,
+    "sliding_five_second_min_fps": 9.8,
+    "worst_window_start_seconds": 23.214974,
+    "complete_intervals": 417,
+    "complete_intervals_at_or_below_40ms_percent": 1.44
+  }
+}

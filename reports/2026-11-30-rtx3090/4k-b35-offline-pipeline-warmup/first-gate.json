@@ -1,0 +1,31 @@
+{
+  "rangework": {
+    "start_image": "1795988735280.jpg",
+    "end_image": "1795988758344.jpg",
+    "seconds": 23.064,
+    "presents": 285,
+    "fps": 12.356919875130073,
+    "p95_ms": 114.283,
+    "five_second_fps": [
+      8.8,
+      12.2,
+      12.8,
+      15.6
+    ]
+  },
+  "warmused": {
+    "start_image": "1795989952316.jpg",
+    "end_image": "1795989977825.jpg",
+    "seconds": 25.509,
+    "presents": 346,
+    "fps": 13.563840213258066,
+    "p95_ms": 122.209,
+    "five_second_fps": [
+      15.6,
+      13.6,
+      14.0,
+      14.2,
+      10.8
+    ]
+  }
+}
