@@ -1,0 +1,62 @@
+{
+  "slower": {
+    "walk": {
+      "presents": 447,
+      "draws": 1590581,
+      "microseconds": 36709000,
+      "draws_per_second": 43329,
+      "mean_draws_per_present": 3558.3
+    },
+    "panel": {
+      "presents": 41,
+      "draws": 98104,
+      "microseconds": 2297000,
+      "draws_per_second": 42710,
+      "mean_draws_per_present": 2392.8
+    },
+    "best_five": {
+      "presents": 84,
+      "draws": 204057,
+      "microseconds": 5000000,
+      "draws_per_second": 40811,
+      "mean_draws_per_present": 2429.2
+    },
+    "outside_panel": {
+      "presents": 406,
+      "draws": 1492477,
+      "microseconds": 34412000,
+      "draws_per_second": 43371,
+      "mean_draws_per_present": 3676.1
+    }
+  },
+  "faster": {
+    "walk": {
+      "presents": 502,
+      "draws": 1529986,
+      "microseconds": 29892000,
+      "draws_per_second": 51184,
+      "mean_draws_per_present": 3047.8
+    },
+    "panel": {
+      "presents": 54,
+      "draws": 47857,
+      "microseconds": 2235000,
+      "draws_per_second": 21413,
+      "mean_draws_per_present": 886.2
+    },
+    "best_five": {
+      "presents": 119,
+      "draws": 104703,
+      "microseconds": 5000000,
+      "draws_per_second": 20941,
+      "mean_draws_per_present": 879.9
+    },
+    "outside_panel": {
+      "presents": 448,
+      "draws": 1482129,
+      "microseconds": 27657000,
+      "draws_per_second": 53590,
+      "mean_draws_per_present": 3308.3
+    }
+  }
+}
