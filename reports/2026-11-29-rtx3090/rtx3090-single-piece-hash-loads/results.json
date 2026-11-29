@@ -1,0 +1,856 @@
+{
+  "run-a.csv": [
+    {
+      "pieces": 1,
+      "skew": 0,
+      "ratio": 0.92727,
+      "faster": 12,
+      "rounds": 12,
+      "reference_us": [
+        19.456,
+        20.48,
+        17.408
+      ],
+      "compact_us": [
+        18.432,
+        18.432,
+        15.36
+      ]
+    },
+    {
+      "pieces": 1,
+      "skew": 16,
+      "ratio": 0.92727,
+      "faster": 12,
+      "rounds": 12,
+      "reference_us": [
+        19.456,
+        20.48,
+        16.384
+      ],
+      "compact_us": [
+        18.432,
+        18.432,
+        15.36
+      ]
+    },
+    {
+      "pieces": 1,
+      "skew": 4096,
+      "ratio": 0.92727,
+      "faster": 12,
+      "rounds": 12,
+      "reference_us": [
+        19.456,
+        20.48,
+        16.896
+      ],
+      "compact_us": [
+        18.432,
+        18.432,
+        15.36
+      ]
+    },
+    {
+      "pieces": 1,
+      "skew": 32784,
+      "ratio": 0.90909,
+      "faster": 12,
+      "rounds": 12,
+      "reference_us": [
+        19.456,
+        21.504,
+        16.896
+      ],
+      "compact_us": [
+        18.432,
+        19.456,
+        15.36
+      ]
+    },
+    {
+      "pieces": 1,
+      "skew": 60000,
+      "ratio": 0.90273,
+      "faster": 12,
+      "rounds": 12,
+      "reference_us": [
+        19.456,
+        20.48,
+        17.408
+      ],
+      "compact_us": [
+        17.408,
+        18.432,
+        15.36
+      ]
+    },
+    {
+      "pieces": 2,
+      "skew": 0,
+      "ratio": 1.01259,
+      "faster": 2,
+      "rounds": 12,
+      "reference_us": [
+        25.6,
+        26.624,
+        26.624
+      ],
+      "compact_us": [
+        26.624,
+        26.624,
+        27.648
+      ]
+    },
+    {
+      "pieces": 2,
+      "skew": 16,
+      "ratio": 1.0,
+      "faster": 3,
+      "rounds": 12,
+      "reference_us": [
+        26.112,
+        26.112,
+        26.624
+      ],
+      "compact_us": [
+        26.624,
+        26.624,
+        26.624
+      ]
+    },
+    {
+      "pieces": 2,
+      "skew": 4096,
+      "ratio": 1.0,
+      "faster": 5,
+      "rounds": 12,
+      "reference_us": [
+        26.112,
+        26.624,
+        26.624
+      ],
+      "compact_us": [
+        26.624,
+        26.624,
+        26.624
+      ]
+    },
+    {
+      "pieces": 2,
+      "skew": 32784,
+      "ratio": 1.0,
+      "faster": 3,
+      "rounds": 12,
+      "reference_us": [
+        25.6,
+        26.624,
+        26.624
+      ],
+      "compact_us": [
+        26.624,
+        26.624,
+        26.624
+      ]
+    },
+    {
+      "pieces": 2,
+      "skew": 60000,
+      "ratio": 1.0,
+      "faster": 2,
+      "rounds": 12,
+      "reference_us": [
+        25.6,
+        25.6,
+        26.624
+      ],
+      "compact_us": [
+        25.6,
+        26.624,
+        26.624
+      ]
+    },
+    {
+      "pieces": 4,
+      "skew": 0,
+      "ratio": 1.0,
+      "faster": 2,
+      "rounds": 12,
+      "reference_us": [
+        43.008,
+        43.008,
+        43.008
+      ],
+      "compact_us": [
+        43.008,
+        43.008,
+        43.52
+      ]
+    },
+    {
+      "pieces": 4,
+      "skew": 16,
+      "ratio": 1.008,
+      "faster": 0,
+      "rounds": 12,
+      "reference_us": [
+        41.984,
+        43.008,
+        43.008
+      ],
+      "compact_us": [
+        43.008,
+        43.008,
+        43.008
+      ]
+    },
+    {
+      "pieces": 4,
+      "skew": 4096,
+      "ratio": 1.0,
+      "faster": 3,
+      "rounds": 12,
+      "reference_us": [
+        43.008,
+        43.008,
+        43.008
+      ],
+      "compact_us": [
+        43.008,
+        43.008,
+        43.008
+      ]
+    },
+    {
+      "pieces": 4,
+      "skew": 32784,
+      "ratio": 0.99603,
+      "faster": 6,
+      "rounds": 12,
+      "reference_us": [
+        43.008,
+        43.008,
+        43.008
+      ],
+      "compact_us": [
+        42.496,
+        43.008,
+        43.008
+      ]
+    },
+    {
+      "pieces": 4,
+      "skew": 60000,
+      "ratio": 1.0,
+      "faster": 4,
+      "rounds": 12,
+      "reference_us": [
+        43.008,
+        43.008,
+        44.032
+      ],
+      "compact_us": [
+        43.008,
+        43.008,
+        43.52
+      ]
+    },
+    {
+      "pieces": 8,
+      "skew": 0,
+      "ratio": 1.0,
+      "faster": 1,
+      "rounds": 12,
+      "reference_us": [
+        78.848,
+        79.872,
+        79.872
+      ],
+      "compact_us": [
+        79.872,
+        78.848,
+        79.872
+      ]
+    },
+    {
+      "pieces": 8,
+      "skew": 16,
+      "ratio": 1.00427,
+      "faster": 1,
+      "rounds": 12,
+      "reference_us": [
+        79.872,
+        79.872,
+        79.872
+      ],
+      "compact_us": [
+        80.896,
+        79.36,
+        80.896
+      ]
+    },
+    {
+      "pieces": 8,
+      "skew": 4096,
+      "ratio": 1.00216,
+      "faster": 1,
+      "rounds": 12,
+      "reference_us": [
+        78.848,
+        78.848,
+        79.872
+      ],
+      "compact_us": [
+        79.872,
+        78.848,
+        79.872
+      ]
+    },
+    {
+      "pieces": 8,
+      "skew": 32784,
+      "ratio": 1.00213,
+      "faster": 2,
+      "rounds": 12,
+      "reference_us": [
+        79.872,
+        79.36,
+        80.896
+      ],
+      "compact_us": [
+        80.896,
+        79.872,
+        80.896
+      ]
+    },
+    {
+      "pieces": 8,
+      "skew": 60000,
+      "ratio": 1.00855,
+      "faster": 1,
+      "rounds": 12,
+      "reference_us": [
+        79.872,
+        79.872,
+        79.872
+      ],
+      "compact_us": [
+        80.896,
+        79.872,
+        80.896
+      ]
+    },
+    {
+      "pieces": 16,
+      "skew": 0,
+      "ratio": 1.00223,
+      "faster": 3,
+      "rounds": 12,
+      "reference_us": [
+        152.576,
+        152.576,
+        153.6
+      ],
+      "compact_us": [
+        153.6,
+        153.088,
+        152.576
+      ]
+    },
+    {
+      "pieces": 16,
+      "skew": 16,
+      "ratio": 1.0,
+      "faster": 5,
+      "rounds": 12,
+      "reference_us": [
+        154.624,
+        154.624,
+        154.624
+      ],
+      "compact_us": [
+        154.624,
+        154.624,
+        155.136
+      ]
+    },
+    {
+      "pieces": 16,
+      "skew": 4096,
+      "ratio": 1.00111,
+      "faster": 5,
+      "rounds": 12,
+      "reference_us": [
+        153.088,
+        152.576,
+        153.6
+      ],
+      "compact_us": [
+        153.6,
+        152.576,
+        153.6
+      ]
+    },
+    {
+      "pieces": 16,
+      "skew": 32784,
+      "ratio": 1.0,
+      "faster": 5,
+      "rounds": 12,
+      "reference_us": [
+        154.624,
+        154.624,
+        154.624
+      ],
+      "compact_us": [
+        154.624,
+        154.112,
+        154.624
+      ]
+    },
+    {
+      "pieces": 16,
+      "skew": 60000,
+      "ratio": 1.0,
+      "faster": 5,
+      "rounds": 12,
+      "reference_us": [
+        153.6,
+        153.6,
+        154.624
+      ],
+      "compact_us": [
+        153.6,
+        153.6,
+        153.6
+      ]
+    }
+  ],
+  "run-b.csv": [
+    {
+      "pieces": 1,
+      "skew": 0,
+      "ratio": 0.91071,
+      "faster": 12,
+      "rounds": 12,
+      "reference_us": [
+        19.456,
+        19.456,
+        17.408
+      ],
+      "compact_us": [
+        18.432,
+        18.432,
+        15.36
+      ]
+    },
+    {
+      "pieces": 1,
+      "skew": 16,
+      "ratio": 0.92727,
+      "faster": 12,
+      "rounds": 12,
+      "reference_us": [
+        19.456,
+        20.48,
+        16.384
+      ],
+      "compact_us": [
+        18.432,
+        18.432,
+        15.36
+      ]
+    },
+    {
+      "pieces": 1,
+      "skew": 4096,
+      "ratio": 0.93586,
+      "faster": 12,
+      "rounds": 12,
+      "reference_us": [
+        19.456,
+        19.456,
+        16.896
+      ],
+      "compact_us": [
+        18.432,
+        18.432,
+        15.36
+      ]
+    },
+    {
+      "pieces": 1,
+      "skew": 32784,
+      "ratio": 0.9266,
+      "faster": 12,
+      "rounds": 12,
+      "reference_us": [
+        19.456,
+        20.48,
+        16.384
+      ],
+      "compact_us": [
+        17.92,
+        18.432,
+        15.36
+      ]
+    },
+    {
+      "pieces": 1,
+      "skew": 60000,
+      "ratio": 0.91071,
+      "faster": 12,
+      "rounds": 12,
+      "reference_us": [
+        19.456,
+        19.968,
+        17.408
+      ],
+      "compact_us": [
+        17.408,
+        18.432,
+        15.36
+      ]
+    },
+    {
+      "pieces": 2,
+      "skew": 0,
+      "ratio": 1.00649,
+      "faster": 0,
+      "rounds": 12,
+      "reference_us": [
+        25.6,
+        26.624,
+        26.624
+      ],
+      "compact_us": [
+        26.624,
+        26.624,
+        26.624
+      ]
+    },
+    {
+      "pieces": 2,
+      "skew": 16,
+      "ratio": 1.00649,
+      "faster": 0,
+      "rounds": 12,
+      "reference_us": [
+        25.6,
+        26.624,
+        26.624
+      ],
+      "compact_us": [
+        26.112,
+        26.624,
+        26.624
+      ]
+    },
+    {
+      "pieces": 2,
+      "skew": 4096,
+      "ratio": 1.0,
+      "faster": 3,
+      "rounds": 12,
+      "reference_us": [
+        26.624,
+        26.112,
+        26.624
+      ],
+      "compact_us": [
+        25.6,
+        26.624,
+        26.624
+      ]
+    },
+    {
+      "pieces": 2,
+      "skew": 32784,
+      "ratio": 1.01299,
+      "faster": 0,
+      "rounds": 12,
+      "reference_us": [
+        25.6,
+        26.112,
+        26.624
+      ],
+      "compact_us": [
+        26.112,
+        26.624,
+        26.624
+      ]
+    },
+    {
+      "pieces": 2,
+      "skew": 60000,
+      "ratio": 1.0,
+      "faster": 0,
+      "rounds": 12,
+      "reference_us": [
+        25.6,
+        25.6,
+        26.624
+      ],
+      "compact_us": [
+        26.112,
+        25.6,
+        26.624
+      ]
+    },
+    {
+      "pieces": 4,
+      "skew": 0,
+      "ratio": 1.0,
+      "faster": 2,
+      "rounds": 12,
+      "reference_us": [
+        43.008,
+        43.008,
+        43.008
+      ],
+      "compact_us": [
+        43.008,
+        42.496,
+        44.032
+      ]
+    },
+    {
+      "pieces": 4,
+      "skew": 16,
+      "ratio": 1.0,
+      "faster": 1,
+      "rounds": 12,
+      "reference_us": [
+        43.008,
+        43.008,
+        43.008
+      ],
+      "compact_us": [
+        43.008,
+        43.008,
+        43.008
+      ]
+    },
+    {
+      "pieces": 4,
+      "skew": 4096,
+      "ratio": 1.0,
+      "faster": 0,
+      "rounds": 12,
+      "reference_us": [
+        43.008,
+        43.008,
+        43.52
+      ],
+      "compact_us": [
+        43.008,
+        43.008,
+        44.032
+      ]
+    },
+    {
+      "pieces": 4,
+      "skew": 32784,
+      "ratio": 1.008,
+      "faster": 0,
+      "rounds": 12,
+      "reference_us": [
+        41.984,
+        43.008,
+        43.008
+      ],
+      "compact_us": [
+        43.008,
+        43.008,
+        43.008
+      ]
+    },
+    {
+      "pieces": 4,
+      "skew": 60000,
+      "ratio": 1.0,
+      "faster": 2,
+      "rounds": 12,
+      "reference_us": [
+        43.008,
+        43.008,
+        44.032
+      ],
+      "compact_us": [
+        43.008,
+        43.008,
+        44.032
+      ]
+    },
+    {
+      "pieces": 8,
+      "skew": 0,
+      "ratio": 1.00429,
+      "faster": 0,
+      "rounds": 12,
+      "reference_us": [
+        78.848,
+        79.872,
+        79.872
+      ],
+      "compact_us": [
+        79.872,
+        78.848,
+        79.872
+      ]
+    },
+    {
+      "pieces": 8,
+      "skew": 16,
+      "ratio": 1.00214,
+      "faster": 1,
+      "rounds": 12,
+      "reference_us": [
+        79.872,
+        79.872,
+        79.872
+      ],
+      "compact_us": [
+        80.896,
+        79.872,
+        79.872
+      ]
+    },
+    {
+      "pieces": 8,
+      "skew": 4096,
+      "ratio": 1.0043,
+      "faster": 1,
+      "rounds": 12,
+      "reference_us": [
+        78.848,
+        78.848,
+        79.872
+      ],
+      "compact_us": [
+        79.872,
+        78.848,
+        79.872
+      ]
+    },
+    {
+      "pieces": 8,
+      "skew": 32784,
+      "ratio": 1.0,
+      "faster": 2,
+      "rounds": 12,
+      "reference_us": [
+        79.872,
+        79.872,
+        80.384
+      ],
+      "compact_us": [
+        80.384,
+        79.872,
+        80.896
+      ]
+    },
+    {
+      "pieces": 8,
+      "skew": 60000,
+      "ratio": 1.00426,
+      "faster": 1,
+      "rounds": 12,
+      "reference_us": [
+        79.872,
+        79.872,
+        79.872
+      ],
+      "compact_us": [
+        79.872,
+        79.872,
+        79.872
+      ]
+    },
+    {
+      "pieces": 16,
+      "skew": 0,
+      "ratio": 1.0,
+      "faster": 5,
+      "rounds": 12,
+      "reference_us": [
+        153.088,
+        152.576,
+        153.6
+      ],
+      "compact_us": [
+        153.6,
+        152.576,
+        153.6
+      ]
+    },
+    {
+      "pieces": 16,
+      "skew": 16,
+      "ratio": 0.9989,
+      "faster": 6,
+      "rounds": 12,
+      "reference_us": [
+        154.624,
+        154.624,
+        154.624
+      ],
+      "compact_us": [
+        154.624,
+        153.6,
+        154.624
+      ]
+    },
+    {
+      "pieces": 16,
+      "skew": 4096,
+      "ratio": 1.0,
+      "faster": 4,
+      "rounds": 12,
+      "reference_us": [
+        153.6,
+        153.088,
+        153.6
+      ],
+      "compact_us": [
+        153.6,
+        152.576,
+        153.6
+      ]
+    },
+    {
+      "pieces": 16,
+      "skew": 32784,
+      "ratio": 1.0,
+      "faster": 4,
+      "rounds": 12,
+      "reference_us": [
+        154.624,
+        154.112,
+        154.624
+      ],
+      "compact_us": [
+        154.624,
+        154.112,
+        154.624
+      ]
+    },
+    {
+      "pieces": 16,
+      "skew": 60000,
+      "ratio": 1.00111,
+      "faster": 2,
+      "rounds": 12,
+      "reference_us": [
+        153.6,
+        153.6,
+        153.6
+      ],
+      "compact_us": [
+        153.6,
+        153.6,
+        153.6
+      ]
+    }
+  ]
+}

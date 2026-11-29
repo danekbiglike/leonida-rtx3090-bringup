@@ -1,0 +1,14 @@
+[
+  {
+    "shader": "compact.dxbc",
+    "sha256": "020f244076829beb6fae2190fe7c3300029bfcc1d5f62030e66b36454fd4cf15"
+  },
+  {
+    "shader": "eight.dxbc",
+    "sha256": "30fd5d5062e7781a6b733265f3c1bfeed0f1d775e1bb90b7810a08769c0343c8"
+  },
+  {
+    "shader": "single32.dxbc",
+    "sha256": "020f244076829beb6fae2190fe7c3300029bfcc1d5f62030e66b36454fd4cf15"
+  }
+]
