@@ -1,0 +1,132 @@
+--- a/crates/victory-gpu/src/shadow.rs
++++ b/crates/victory-gpu/src/shadow.rs
+@@ -23,6 +23,12 @@
+ 
+ use crate::host::{HostList, host};
+ use crate::watch::PAGE;
++
++mod source_prefetch;
++
++pub(crate) fn source_prefetch_counts() -> [u64; 5] {
++    std::array::from_fn(|i| source_prefetch::COUNTS[i].load(Ordering::Relaxed))
++}
+ 
+ struct CopyHistory {
+     /// Write-watch generation of each fully copied page, or zero until copied.
+@@ -4903,6 +4909,7 @@
+             if known && self.card.is_some() && self.landing.load(Ordering::Acquire) && land_echo() && !crate::host::upcheck::on() {
+                 return self.take_landed(from, to);
+             }
++            source_prefetch::before_copy(from, to - from);
+             return self.copy(from, to);
+         };
+         let whole = !known && card.before.lock().unwrap_or_else(|e| e.into_inner()).is_none();
+--- a/crates/victory-gpu/src/host.rs
++++ b/crates/victory-gpu/src/host.rs
+@@ -10502,6 +10502,8 @@
+                 );
+             }
+             let [raw_srv, raw_uav] = crate::descriptor::host::raw_view_counts();
++            let [probes, queries, cold, accepted, hint_us] = crate::shadow::source_prefetch_counts();
++            tracing::info!(probes, queries, cold, accepted, hint_us, "bounded source page read-ahead");
+             tracing::info!(
+                 "{fps:.1} fps, {ms:.1} ms/frame ({cpu:.1} preparing: copies {copy_ms:.1} ms \
+                  {copy_mb:.1} MB, textures {texture_ms:.1} ms {texture_mb:.1} MB; {gpu:.1} on the \
+--- /dev/null
++++ b/crates/victory-gpu/src/shadow/source_prefetch.rs
+@@ -0,0 +1,95 @@
++//! Advisory read-ahead for a bounded number of actual large source copies.
++use std::mem::{size_of, size_of_val};
++use std::sync::Mutex;
++use std::sync::atomic::{AtomicU64, Ordering::Relaxed};
++use windows_sys::Win32::System::Memory::{
++    MEM_COMMIT, MEMORY_BASIC_INFORMATION, PAGE_GUARD, PAGE_NOACCESS, PrefetchVirtualMemory,
++    VirtualQuery, WIN32_MEMORY_RANGE_ENTRY,
++};
++use windows_sys::Win32::System::ProcessStatus::K32QueryWorkingSetEx;
++use windows_sys::Win32::System::Threading::GetCurrentProcess;
++
++#[derive(Default)]
++struct Budget { frame: u64, count: usize, bytes: usize }
++
++impl Budget {
++    fn reserve(&mut self, frame: u64, bytes: usize) -> bool {
++        if !(128 << 10..=512 << 10).contains(&bytes) { return false; }
++        if frame != self.frame { *self = Self { frame, ..Self::default() }; }
++        if self.count >= 8 || self.bytes + bytes > 2 << 20 { return false; }
++        self.count += 1;
++        self.bytes += bytes;
++        true
++    }
++}
++
++static BUDGET: Mutex<Budget> = Mutex::new(Budget { frame: 0, count: 0, bytes: 0 });
++pub(super) static COUNTS: [AtomicU64; 5] = [const { AtomicU64::new(0) }; 5];
++
++fn hint(start: usize, bytes: usize) -> bool {
++    let span = WIN32_MEMORY_RANGE_ENTRY { VirtualAddress: start as *mut _, NumberOfBytes: bytes };
++    // The OS receives one range owned by the current process. No protection is changed.
++    unsafe { PrefetchVirtualMemory(GetCurrentProcess(), 1, &span, 0) != 0 }
++}
++
++pub(super) fn before_copy(start: usize, bytes: usize) {
++    if !(128 << 10..=512 << 10).contains(&bytes) { return; }
++    let Some(end) = start.checked_add(bytes) else { return };
++    if !BUDGET.lock().unwrap_or_else(|e| e.into_inner()).reserve(crate::frame::current(), bytes) { return; }
++    COUNTS[0].fetch_add(1, Relaxed);
++    // Query metadata before contacting the memory manager about any guarded or lazy view.
++    let mut info = MEMORY_BASIC_INFORMATION::default();
++    let valid = unsafe { VirtualQuery(start as *const _, &mut info, size_of::<MEMORY_BASIC_INFORMATION>()) };
++    if valid == 0 || info.State != MEM_COMMIT || info.Protect == 0 || info.Protect & (PAGE_GUARD | PAGE_NOACCESS) != 0
++        || end > (info.BaseAddress as usize).saturating_add(info.RegionSize) { return; }
++    let mut sample = [[start,0usize], [start+bytes/2,0], [end-1,0]];
++    // PSAPI_WORKING_SET_EX_INFORMATION is two machine words, as in list_memory.
++    let queried = unsafe { K32QueryWorkingSetEx(GetCurrentProcess(), sample.as_mut_ptr().cast(), size_of_val(&sample) as u32) };
++    if queried == 0 { return; }
++    COUNTS[1].fetch_add(1, Relaxed);
++    if sample.iter().all(|p| p[1] & 1 != 0) { return; }
++    let began = std::time::Instant::now();
++    let accepted = hint(start, bytes);
++    COUNTS[2].fetch_add(1, Relaxed);
++    COUNTS[3].fetch_add(u64::from(accepted), Relaxed);
++    COUNTS[4].fetch_add(began.elapsed().as_micros() as u64, Relaxed);
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn source_hints_obey_per_frame_byte_and_call_limits() {
++        let mut budget = Budget::default();
++        assert!(!budget.reserve(9, 1));
++        for _ in 0..4 { assert!(budget.reserve(9, 512 << 10)); }
++        assert!(!budget.reserve(9, 128 << 10));
++        for _ in 0..8 { assert!(budget.reserve(10, 128 << 10)); }
++        assert!(!budget.reserve(10, 128 << 10));
++        assert!(!budget.reserve(11, (512 << 10)+1));
++    }
++
++    #[test]
++    fn source_hint_keeps_bytes_and_write_watch_clean() {
++        use windows_sys::Win32::System::Memory::*;
++        const MEM_WRITE_WATCH: u32 = 0x20_0000;
++        let bytes = 256 << 10;
++        // Private test allocation, touched and released entirely by this test.
++        unsafe {
++            let ptr = VirtualAlloc(std::ptr::null(), bytes, MEM_COMMIT | MEM_RESERVE | MEM_WRITE_WATCH, PAGE_READWRITE);
++            assert!(!ptr.is_null());
++            let data = std::slice::from_raw_parts_mut(ptr.cast::<u8>(), bytes);
++            for (i, b) in data.iter_mut().enumerate() { *b = (i ^ (i >> 12)) as u8; }
++            assert_eq!(ResetWriteWatch(ptr, bytes), 0);
++            assert!(hint(ptr as usize, bytes));
++            assert!(data.iter().enumerate().all(|(i, &b)| b == (i ^ (i >> 12)) as u8));
++            let mut pages = [std::ptr::null_mut(); 64];
++            let mut count = pages.len();
++            let mut unit = 0;
++            assert_eq!(GetWriteWatch(0, ptr, bytes, pages.as_mut_ptr(), &mut count, &mut unit), 0);
++            assert_eq!(count, 0);
++            assert_ne!(VirtualFree(ptr, 0, MEM_RELEASE), 0);
++        }
++    }
++}

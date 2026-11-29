@@ -1,0 +1,10 @@
+{
+  "reports": 7,
+  "sample_seconds": 31.0318,
+  "presents_between_samples": 377,
+  "probes": 2977,
+  "queries": 1494,
+  "cold": 0,
+  "accepted": 0,
+  "hint_us": 0
+}

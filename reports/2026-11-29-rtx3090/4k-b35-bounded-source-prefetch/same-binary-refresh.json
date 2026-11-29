@@ -1,0 +1,26 @@
+{
+  "slower": {
+    "reports": 34,
+    "means_of_frame_normalized_reports": {
+      "checked": 6694.706,
+      "clean": 5761.647,
+      "flushes": 36.118,
+      "refresh_in_steps": 29.053,
+      "wait_flights": 7.915,
+      "total": 78.459
+    },
+    "reports_above_35ms_refresh": 5
+  },
+  "faster": {
+    "reports": 29,
+    "means_of_frame_normalized_reports": {
+      "checked": 6407.966,
+      "clean": 5526.207,
+      "flushes": 37.103,
+      "refresh_in_steps": 18.603,
+      "wait_flights": 3.69,
+      "total": 55.031
+    },
+    "reports_above_35ms_refresh": 1
+  }
+}

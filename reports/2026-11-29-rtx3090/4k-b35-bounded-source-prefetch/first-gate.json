@@ -1,0 +1,33 @@
+{
+  "upload-control": {
+    "start_image": "1795959168902.jpg",
+    "end_image": "1795959199388.jpg",
+    "seconds": 30.486,
+    "presents": 430,
+    "fps": 14.104835006232369,
+    "p95_ms": 107.793,
+    "five_second_fps": [
+      14.0,
+      13.4,
+      14.6,
+      15.2,
+      12.6,
+      14.4
+    ]
+  },
+  "prefetch": {
+    "start_image": "1795969270033.jpg",
+    "end_image": "1795969299679.jpg",
+    "seconds": 29.646,
+    "presents": 353,
+    "fps": 11.907171287863456,
+    "p95_ms": 130.617,
+    "five_second_fps": [
+      10.4,
+      11.2,
+      13.0,
+      11.6,
+      11.6
+    ]
+  }
+}
