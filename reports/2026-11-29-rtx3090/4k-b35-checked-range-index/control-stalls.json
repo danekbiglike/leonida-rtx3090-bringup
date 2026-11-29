@@ -1,0 +1,84 @@
+[
+  {
+    "end_relative_s": 42.366856,
+    "gap_ms": 11887.897,
+    "inside_process_samples": 11,
+    "inside_disk_samples": 12,
+    "slow_copy_reports": 0,
+    "hard_fault_delta_between_inner_samples": 8,
+    "hard_fault_sample_span_s": 9.999596,
+    "system_pages_in_per_s_median": 76.5183375,
+    "paging_disk_read_mib_per_s_median": 0.16408176749801637,
+    "process_logical_processors_median": 1.39,
+    "busiest_thread_logical_processors_median": 0.99,
+    "gpu_utilization_percent_samples": [
+      99.0,
+      2.0,
+      1.0,
+      3.0,
+      4.0,
+      6.0
+    ]
+  },
+  {
+    "end_relative_s": 29.4791,
+    "gap_ms": 4973.796,
+    "inside_process_samples": 5,
+    "inside_disk_samples": 5,
+    "slow_copy_reports": 0,
+    "hard_fault_delta_between_inner_samples": 1,
+    "hard_fault_sample_span_s": 4.00165,
+    "system_pages_in_per_s_median": 265.044368,
+    "paging_disk_read_mib_per_s_median": 0.06250943267345428,
+    "process_logical_processors_median": 1.41,
+    "busiest_thread_logical_processors_median": 1.0,
+    "gpu_utilization_percent_samples": [
+      93.0,
+      2.0,
+      3.0
+    ]
+  },
+  {
+    "end_relative_s": 47.108811,
+    "gap_ms": 4410.186,
+    "inside_process_samples": 4,
+    "inside_disk_samples": 5,
+    "slow_copy_reports": 1,
+    "hard_fault_delta_between_inner_samples": 0,
+    "hard_fault_sample_span_s": 3.000467,
+    "system_pages_in_per_s_median": 110.011243,
+    "paging_disk_read_mib_per_s_median": 0.06249298203849792,
+    "longest_reported_copy": {
+      "windows_thread": 20164,
+      "elapsed_us": 4285647,
+      "span_bytes": 3742272,
+      "copied_bytes": 2949120,
+      "run_count": 1,
+      "lock_us": 0,
+      "scan_us": 3,
+      "plan_us": 1,
+      "transfer_us": 4285642,
+      "finish_us": 1
+    },
+    "process_logical_processors_median": 1.41,
+    "busiest_thread_logical_processors_median": 0.98,
+    "gpu_utilization_percent_samples": [
+      2.0,
+      9.0
+    ]
+  },
+  {
+    "end_relative_s": 29.855208,
+    "gap_ms": 376.107,
+    "inside_process_samples": 0,
+    "inside_disk_samples": 0,
+    "slow_copy_reports": 0
+  },
+  {
+    "end_relative_s": 42.631445,
+    "gap_ms": 264.588,
+    "inside_process_samples": 1,
+    "inside_disk_samples": 0,
+    "slow_copy_reports": 0
+  }
+]

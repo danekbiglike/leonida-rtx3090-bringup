@@ -1,0 +1,117 @@
+{
+  "bands": [
+    {
+      "min_draws": 0,
+      "max_draws": 499,
+      "control_frames": 25,
+      "candidate_frames": 17,
+      "weight": 17,
+      "control_mean_ms": 36.00684,
+      "candidate_mean_ms": 40.074705882352944
+    },
+    {
+      "min_draws": 1500,
+      "max_draws": 1999,
+      "control_frames": 18,
+      "candidate_frames": 25,
+      "weight": 18,
+      "control_mean_ms": 53.24433333333333,
+      "candidate_mean_ms": 60.63812
+    },
+    {
+      "min_draws": 2000,
+      "max_draws": 2499,
+      "control_frames": 23,
+      "candidate_frames": 73,
+      "weight": 23,
+      "control_mean_ms": 63.194434782608695,
+      "candidate_mean_ms": 71.18993150684932
+    },
+    {
+      "min_draws": 2500,
+      "max_draws": 2999,
+      "control_frames": 22,
+      "candidate_frames": 37,
+      "weight": 22,
+      "control_mean_ms": 62.294000000000004,
+      "candidate_mean_ms": 69.73772972972974
+    },
+    {
+      "min_draws": 3000,
+      "max_draws": 3499,
+      "control_frames": 28,
+      "candidate_frames": 34,
+      "weight": 28,
+      "control_mean_ms": 65.74460714285715,
+      "candidate_mean_ms": 74.26076470588235
+    },
+    {
+      "min_draws": 3500,
+      "max_draws": 3999,
+      "control_frames": 25,
+      "candidate_frames": 33,
+      "weight": 25,
+      "control_mean_ms": 74.55072,
+      "candidate_mean_ms": 94.33933333333333
+    },
+    {
+      "min_draws": 4000,
+      "max_draws": 4499,
+      "control_frames": 27,
+      "candidate_frames": 26,
+      "weight": 26,
+      "control_mean_ms": 96.14137037037037,
+      "candidate_mean_ms": 86.65611538461539
+    },
+    {
+      "min_draws": 4500,
+      "max_draws": 4999,
+      "control_frames": 29,
+      "candidate_frames": 30,
+      "weight": 29,
+      "control_mean_ms": 75.87213793103449,
+      "candidate_mean_ms": 86.24293333333333
+    },
+    {
+      "min_draws": 5000,
+      "max_draws": 5499,
+      "control_frames": 36,
+      "candidate_frames": 15,
+      "weight": 15,
+      "control_mean_ms": 413.8115833333334,
+      "candidate_mean_ms": 82.89506666666666
+    },
+    {
+      "min_draws": 5500,
+      "max_draws": 5999,
+      "control_frames": 41,
+      "candidate_frames": 14,
+      "weight": 14,
+      "control_mean_ms": 80.59819512195122,
+      "candidate_mean_ms": 99.53171428571429
+    },
+    {
+      "min_draws": 6000,
+      "max_draws": 6499,
+      "control_frames": 38,
+      "candidate_frames": 13,
+      "weight": 13,
+      "control_mean_ms": 85.56523684210526,
+      "candidate_mean_ms": 83.19576923076923
+    },
+    {
+      "min_draws": 6500,
+      "max_draws": 6999,
+      "control_frames": 20,
+      "candidate_frames": 13,
+      "weight": 13,
+      "control_mean_ms": 82.03295,
+      "candidate_mean_ms": 96.9753076923077
+    }
+  ],
+  "matched_weight": 243,
+  "control_observed_frames": 433,
+  "control_weighted_mean_ms": 91.82454247030581,
+  "candidate_observed_frames": 447,
+  "candidate_weighted_mean_ms": 78.66394012541684
+}
