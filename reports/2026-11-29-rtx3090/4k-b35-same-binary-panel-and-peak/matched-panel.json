@@ -1,0 +1,80 @@
+{
+  "slower": {
+    "walk": {
+      "from_seconds": 0.0,
+      "to_seconds": 36.709,
+      "presents": 447,
+      "fps": 12.177,
+      "median_draws": 2890,
+      "minimum_draws": 0,
+      "maximum_draws": 12406,
+      "below_100": 13,
+      "below_1000": 67
+    },
+    "best_five": {
+      "from_seconds": 13.581364,
+      "to_seconds": 18.581364,
+      "presents": 84,
+      "fps": 16.8,
+      "median_draws": 2395.0,
+      "minimum_draws": 142,
+      "maximum_draws": 4631,
+      "below_100": 0,
+      "below_1000": 1
+    },
+    "panel": {
+      "from_seconds": 16.145,
+      "to_seconds": 18.442,
+      "presents": 41,
+      "fps": 17.849,
+      "median_draws": 2395,
+      "minimum_draws": 1516,
+      "maximum_draws": 3377,
+      "below_100": 0,
+      "below_1000": 0
+    },
+    "panel_boundaries": [
+      "1795950895524.jpg",
+      "1795950897821.jpg"
+    ]
+  },
+  "faster": {
+    "walk": {
+      "from_seconds": 0.0,
+      "to_seconds": 29.892,
+      "presents": 502,
+      "fps": 16.794,
+      "median_draws": 2428.0,
+      "minimum_draws": 0,
+      "maximum_draws": 13906,
+      "below_100": 14,
+      "below_1000": 178
+    },
+    "best_five": {
+      "from_seconds": 18.619826,
+      "to_seconds": 23.619826,
+      "presents": 119,
+      "fps": 23.8,
+      "median_draws": 882,
+      "minimum_draws": 0,
+      "maximum_draws": 1775,
+      "below_100": 2,
+      "below_1000": 90
+    },
+    "panel": {
+      "from_seconds": 18.668,
+      "to_seconds": 20.903,
+      "presents": 54,
+      "fps": 24.161,
+      "median_draws": 882.0,
+      "minimum_draws": 14,
+      "maximum_draws": 1522,
+      "below_100": 1,
+      "below_1000": 35
+    },
+    "panel_boundaries": [
+      "1795951971598.jpg",
+      "1795951973833.jpg"
+    ]
+  }
+}
