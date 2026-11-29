@@ -1,0 +1,7 @@
+{
+  "samples": 12,
+  "sample_seconds": 64.602,
+  "counted_hits": 196352,
+  "native_presents_between_samples": 670,
+  "estimated_hits_per_present": 293.1
+}

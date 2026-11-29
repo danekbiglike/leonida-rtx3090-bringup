@@ -1,0 +1,126 @@
+--- a/crates/victory-gpu/src/watch.rs
++++ b/crates/victory-gpu/src/watch.rs
+@@ -58,6 +58,7 @@
+     /// Page `page` was found written by asking `now`: the parts in `parts`
+     /// (a bit each). The asking that found it written before (0: none).
+     fn note(&mut self, page: usize, parts: u16, now: u64) -> u64 {
++        stamp_bucket(page).fetch_max(now, std::sync::atomic::Ordering::SeqCst);
+         let before = self.written.insert(page, now).unwrap_or(0);
+         if parts == WHOLE || !parts_on() {
+             self.parts.remove(&page);
+@@ -157,11 +158,54 @@
+     waited(1, || JOURNAL.read().unwrap_or_else(|e| e.into_inner()))
+ }
+ 
+-fn journal_mut() -> std::sync::RwLockWriteGuard<'static, Journal> {
+-    if let Ok(j) = JOURNAL.try_write() {
+-        return j;
+-    }
+-    waited(2, || JOURNAL.write().unwrap_or_else(|e| e.into_inner()))
++// Each bucket is an upper bound on every page that hashes to it. Collisions
++// may send a reader to the ordered journal. They cannot hide a newer write.
++use std::sync::atomic::{AtomicU64, Ordering::SeqCst};
++static WRITE_REVISION: AtomicU64 = AtomicU64::new(0);
++static PAGE_UPPER: [AtomicU64; 65_536] = [const { AtomicU64::new(0) }; 65_536];
++static FAST_HITS: AtomicU64 = AtomicU64::new(0);
++thread_local! {
++    static LOCAL_HITS: std::cell::Cell<u8> = const { std::cell::Cell::new(0) };
++}
++
++fn stamp_bucket(page: usize) -> &'static AtomicU64 {
++    &PAGE_UPPER[(page ^ (page >> 16)) & (PAGE_UPPER.len() - 1)]
++}
++
++struct JournalWrite(std::sync::RwLockWriteGuard<'static, Journal>);
++
++impl std::ops::Deref for JournalWrite {
++    type Target = Journal;
++    fn deref(&self) -> &Journal { &self.0 }
++}
++
++impl std::ops::DerefMut for JournalWrite {
++    fn deref_mut(&mut self) -> &mut Journal { &mut self.0 }
++}
++
++impl Drop for JournalWrite {
++    fn drop(&mut self) { WRITE_REVISION.fetch_add(1, SeqCst); }
++}
++
++fn journal_mut() -> JournalWrite {
++    let lock = match JOURNAL.try_write() {
++        Ok(lock) => lock,
++        Err(std::sync::TryLockError::Poisoned(error)) => error.into_inner(),
++        Err(std::sync::TryLockError::WouldBlock) => waited(2, || JOURNAL.write().unwrap_or_else(|e| e.into_inner())),
++    };
++    WRITE_REVISION.fetch_add(1, SeqCst);
++    JournalWrite(lock)
++}
++
++fn definitely_copied(first: usize, last: usize, copied_at: u64) -> bool {
++    if copied_at == 0 || last <= first || last - first > 8 { return false; }
++    let before = WRITE_REVISION.load(SeqCst);
++    before & 1 == 0 && (first..last).all(|p| stamp_bucket(p).load(SeqCst) <= copied_at)
++        && before == WRITE_REVISION.load(SeqCst)
++}
++
++pub(crate) fn conservative_hits() -> u64 {
++    FAST_HITS.load(std::sync::atomic::Ordering::Relaxed)
+ }
+ 
+ /// Since the last line: waits and nanoseconds of waiting, of all threads, for
+@@ -797,6 +841,14 @@
+     #[cfg(feature = "diagnostics")]
+     if known {
+         crate::faultbook::note(crate::faultbook::What::Known, first, last, 1);
++    }
++    if known && first >= base && last - base <= copied.len() && definitely_copied(first, last, ranged) {
++        LOCAL_HITS.with(|cell| {
++            let next = cell.get().wrapping_add(1);
++            cell.set(next);
++            if next == 0 { FAST_HITS.fetch_add(256, std::sync::atomic::Ordering::Relaxed); }
++        });
++        return true;
+     }
+     let j = journal();
+     if !known && !covers(&j.ahead, first, last) {
+@@ -3277,6 +3329,30 @@
+ #[cfg(test)]
+ mod parts_tests {
+     use super::*;
++
++    #[test]
++    fn short_cover_never_accepts_a_later_write_or_an_active_writer() {
++        let page = 0x53a0;
++        let alias = (1 << 16) | (page ^ 1);
++        assert!(std::ptr::eq(stamp_bucket(page), stamp_bucket(alias)));
++        let old = stamp_bucket(page).load(SeqCst).max(stamp_bucket(page+1).load(SeqCst)) + 1;
++        assert!(definitely_copied(page, page+2, old));
++        assert!(!definitely_copied(page, page+9, old));
++        assert!(!definitely_copied(page, page+1, 0));
++        {
++            let mut writer = journal_mut();
++            assert!(!definitely_copied(page, page+1, old));
++            writer.note(alias, WHOLE, old+1);
++        }
++        assert!(!definitely_copied(page, page+1, old));
++        assert!(definitely_copied(page, page+1, old+1));
++        {
++            let mut writer = journal_mut();
++            writer.note(page+1, 1, old+2);
++        }
++        assert!(!definitely_copied(page, page+2, old+1));
++        assert!(definitely_copied(page, page+1, old+1));
++    }
+ 
+     #[test]
+     fn the_parts_of_a_page_written_since_it_was_taken() {
+--- a/crates/victory-gpu/src/host.rs
++++ b/crates/victory-gpu/src/host.rs
+@@ -10502,6 +10502,7 @@
+                 );
+             }
+             let [raw_srv, raw_uav] = crate::descriptor::host::raw_view_counts();
++            tracing::info!(short_cover_hits = crate::watch::conservative_hits(), "clean buffer queries served by page upper bounds");
+             tracing::info!(
+                 "{fps:.1} fps, {ms:.1} ms/frame ({cpu:.1} preparing: copies {copy_ms:.1} ms \
+                  {copy_mb:.1} MB, textures {texture_ms:.1} ms {texture_mb:.1} MB; {gpu:.1} on the \
