@@ -1,0 +1,103 @@
+--- a/crates/victory-gpu/src/host.rs
++++ b/crates/victory-gpu/src/host.rs
+@@ -2823,6 +2823,32 @@
+     /// is done on the CPU for it.
+     Placed(place::Placed),
+ }
++
++/// Consecutive reads of the same shadow can describe the same bytes several
++/// times. Keep exactly their union when it is contiguous. Run this only
++/// after the asynchronous descriptor pass inserted its position-based reads.
++fn compact_refreshes(steps: &mut Vec<Step>) -> [usize; 3] {
++    let initial = steps.len();
++    let mut same_shadow = 0;
++    steps.dedup_by(|later, earlier| {
++        let (Step::Refresh(b, at_b, len_b), Step::Refresh(a, at_a, len_a)) = (later, earlier) else {
++            return false;
++        };
++        if !std::sync::Arc::ptr_eq(a, b) || *len_a == 0 || *len_b == 0 { return false; }
++        same_shadow += 1;
++        let (Some(end_a), Some(end_b)) = (at_a.checked_add(*len_a), at_b.checked_add(*len_b)) else {
++            return false;
++        };
++        if end_a < *at_b || end_b < *at_a { return false; }
++        *at_a = (*at_a).min(*at_b);
++        *len_a = end_a.max(end_b) - *at_a;
++        true
++    });
++    [initial, same_shadow, initial - steps.len()]
++}
++
++static REFRESH_COMPACTION: [std::sync::atomic::AtomicU64; 3] =
++    [const { std::sync::atomic::AtomicU64::new(0) }; 3];
+ 
+ /// What a list does on the CPU when it is submitted: copies between host
+ /// memory regions (title buffers, upload buffers and buffer copies), and
+@@ -7090,6 +7116,12 @@
+         self.batches_common();
+         self.card_budget_out();
+         self.take_coming();
++        let counts = compact_refreshes(&mut self.deferred().copies);
++        if counts[0] != 0 {
++            for (total, amount) in REFRESH_COMPACTION.iter().zip(counts) {
++                total.fetch_add(amount as u64, Ordering::Relaxed);
++            }
++        }
+         #[cfg(feature = "diagnostics")]
+         if let Some((heap, back)) = self.stamps() {
+             let count = (self.notes.lock().unwrap_or_else(|e| e.into_inner()).len() as u32).min(STAMPS - 1);
+@@ -10182,6 +10214,8 @@
+         spans::line(frames);
+         crate::shadow::back_line(frames);
+         submit_split_line(frames);
++        let [steps, adjacent, removed] = REFRESH_COMPACTION.each_ref().map(|v| v.load(Ordering::Relaxed));
++        tracing::info!(target: "victory_gpu::host::slow_refresh", steps, adjacent, removed, "command list refresh compaction");
+         fresh_open_line(frames);
+         crate::heap_marks::line(frames);
+         #[cfg(feature = "diagnostics")]
+@@ -11752,7 +11786,7 @@
+ 
+ #[cfg(test)]
+ mod refresh_tests {
+-    use super::Batch;
++    use super::{Batch, Step};
+     use crate::shadow::Shadow;
+     use std::sync::Arc;
+     use windows_sys::Win32::System::Memory::{
+@@ -12213,6 +12247,36 @@
+         println!("VICTORY_LIGHT_REFRESH {}: best {best:.3} ms", crate::watch::light());
+     }
+ 
++    #[test]
++    fn compact_refreshes_preserves_bytes_gaps_shadows_and_write_boundaries() {
++        let region = title(2 * PAGE, false);
++        let buffers = [memory(2 * PAGE), memory(2 * PAGE)];
++        let [a, b] = buffers.map(|data| Shadow::unbacked(region as u64, data, (2 * PAGE) as u64, false));
++        let input = [
++            (0, 24, 8), (0, 20, 8), (0, 32, 9), (0, 26, 1), (0, 43, 6),
++            (1, 43, 2), (0, 45, 2), (2, 45, 2), (0, 46, 5), (0, 51, 3),
++            (0, 55, 0), (0, 54, 1),
++        ];
++        let mut steps: Vec<_> = input.iter().map(|&(id, offset, len)| match id {
++            0 => Step::Refresh(a.clone(), region + offset, len),
++            1 => Step::Refresh(b.clone(), region + offset, len),
++            _ => Step::GpuWrite(a.clone(), region + offset, len),
++        }).collect();
++        let counts = super::compact_refreshes(&mut steps);
++        assert_eq!((counts[0], counts[2]), (12, 4));
++        let mut observed = Vec::new();
++        for step in &steps {
++            let (id, at, len) = match step {
++                Step::Refresh(shadow, at, len) => (usize::from(!std::sync::Arc::ptr_eq(shadow, &a)), at, len),
++                Step::GpuWrite(_, at, len) => (2, at, len),
++                _ => panic!("unexpected step"),
++            };
++            observed.push((id, at - region, *len));
++        }
++        assert_eq!(observed, [(0,20,21),(0,43,6),(1,43,2),(0,45,2),(2,45,2),(0,46,8),(0,55,0),(0,54,1)]);
++        assert_eq!(super::compact_refreshes(&mut steps)[2], 0);
++    }
++
+     /// A range nothing wrote is known to be as it was, at its ends too, and
+     /// is so no more once something wrote it.
+     #[test]

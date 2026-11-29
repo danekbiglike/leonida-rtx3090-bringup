@@ -1,0 +1,34 @@
+[
+  {
+    "transfer_ms": 46917.611,
+    "copied_bytes": 2801344,
+    "end_ms_after_window": 91634.311,
+    "process_fault_count_delta": 28,
+    "fault_counter_coverage_s": 46.001716,
+    "median_system_pages_in_per_s": 68.975852
+  },
+  {
+    "transfer_ms": 39450.517,
+    "copied_bytes": 3122176,
+    "end_ms_after_window": 84167.152,
+    "process_fault_count_delta": 22,
+    "fault_counter_coverage_s": 38.000046,
+    "median_system_pages_in_per_s": 65.486527
+  },
+  {
+    "transfer_ms": 1405.985,
+    "copied_bytes": 1245184,
+    "end_ms_after_window": 46122.006,
+    "process_fault_count_delta": null,
+    "fault_counter_coverage_s": 0,
+    "median_system_pages_in_per_s": 118.052687
+  },
+  {
+    "transfer_ms": 1405.948,
+    "copied_bytes": 1835008,
+    "end_ms_after_window": 46122.231,
+    "process_fault_count_delta": null,
+    "fault_counter_coverage_s": 0,
+    "median_system_pages_in_per_s": 118.052687
+  }
+]

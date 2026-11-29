@@ -1,0 +1,20 @@
+{
+  "upload-control": {
+    "samples": 32,
+    "medians": {
+      "total_ms": 8.0,
+      "wait_texture_ms": 0.0,
+      "write_watch_ms": 1.8,
+      "wait_title_ms": 0.0
+    }
+  },
+  "fold": {
+    "samples": 33,
+    "medians": {
+      "total_ms": 10.7,
+      "wait_texture_ms": 0.0,
+      "write_watch_ms": 2.0,
+      "wait_title_ms": 0.0
+    }
+  }
+}

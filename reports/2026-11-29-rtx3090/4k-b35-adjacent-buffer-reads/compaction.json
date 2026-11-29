@@ -1,0 +1,12 @@
+{
+  "route_seconds": 34.575,
+  "route_presents": 422,
+  "sample_seconds": 33.642024,
+  "reports": 33,
+  "presents": 408,
+  "steps": 14666871,
+  "adjacent": 840795,
+  "removed": 119940,
+  "steps_removed_percent": 0.8177613343705007,
+  "steps_removed_per_present": 293.97058823529414
+}
