@@ -1,0 +1,199 @@
+--- a/crates/victory-gpu/src/host.rs
++++ b/crates/victory-gpu/src/host.rs
+@@ -2693,6 +2693,7 @@
+ /// card's memory: hash passes after ranges were sent up, the pieces they
+ /// hashed, and compare passes after the lists.
+ static CARD_PASSES: [std::sync::atomic::AtomicU64; 3] = [const { std::sync::atomic::AtomicU64::new(0) }; 3];
++static CARD_PRELUDE_NS: [std::sync::atomic::AtomicU64; 4] = [const { std::sync::atomic::AtomicU64::new(0) }; 4];
+ 
+ /// Whether what shaders wrote to copies in the card's memory is merged
+ /// into title memory on several threads (`VICTORY_WIDE_MERGE=1`; off by
+@@ -4967,7 +4968,9 @@
+             None => 0,
+         };
+         let gathering = crate::timeline::span("copies in the card's memory: what changed");
++        let gather_start = std::time::Instant::now();
+         let mut dirty = crate::shadow::card_dirty(sent_as);
++        CARD_PRELUDE_NS[0].fetch_add(gather_start.elapsed().as_nanos() as u64, Ordering::Relaxed);
+         gathering.end();
+         if declared.is_empty() && dirty.is_empty() && looked.is_empty() {
+             return None;
+@@ -4993,7 +4996,10 @@
+         let mut looks = None;
+         // The bytes as they are now, whatever later submissions put there.
+         let taking = crate::timeline::span("copies in the card's memory: taken");
++        let upload_start = std::time::Instant::now();
+         let own = if send::own() { send::take(self, &dirty) } else { None };
++        let record_start = std::time::Instant::now();
++        CARD_PRELUDE_NS[1].fetch_add((record_start - upload_start).as_nanos() as u64, Ordering::Relaxed);
+         taking.end();
+         if !dirty.is_empty() {
+             let Some(sync) = work.sync.pop().or_else(|| self.make_prelude()) else {
+@@ -5066,20 +5072,11 @@
+                         let joins = rehash_runs() || own.is_some();
+                         let runs: Vec<crate::shadow::CardSpan> = if whole.iter().any(|s| Arc::ptr_eq(s, shadow)) {
+                             vec![shadow.card_run(0, usize::MAX)]
++                        } else if joins {
++                            shadow.sorted_rehash_runs(ranges)
+                         } else {
+-                            // (In order: the next of the same piece, of the
+-                            // tens of thousands there are, says nothing.)
+-                            let mut runs: Vec<crate::shadow::CardSpan> = Vec::new();
+-                            for run in ranges.iter().map(|&(a, b)| shadow.card_run(a, b)) {
+-                                match runs.last_mut() {
+-                                    Some(last) if joins && (last.first, last.pieces) == (run.first, run.pieces) => last.to = last.to.max(run.to),
+-                                    _ => runs.push(run),
+-                                }
+-                            }
+-                            runs
++                            ranges.iter().map(|&(a, b)| shadow.card_run(a, b)).collect()
+                         };
+-                        // The same pieces in fewer passes (`rehash_runs`).
+-                        let runs = if joins { crate::shadow::joined_piece_runs(runs) } else { runs };
+                         CARD_PASSES[0].fetch_add(runs.len() as u64, Ordering::Relaxed);
+                         CARD_PASSES[1].fetch_add(runs.iter().map(|r| u64::from(r.pieces)).sum::<u64>(), Ordering::Relaxed);
+                         for run in runs {
+@@ -5097,6 +5094,8 @@
+             used.push((false, sync));
+         }
+         drop(order);
++        let compare_start = std::time::Instant::now();
++        CARD_PRELUDE_NS[2].fetch_add((compare_start - record_start).as_nanos() as u64, Ordering::Relaxed);
+         let mut plan = CardPlan {
+             ranges: Vec::new(),
+             check: None,
+@@ -5203,6 +5202,7 @@
+             plan.lists.push((true, check));
+         }
+         work.out += 1;
++        CARD_PRELUDE_NS[3].fetch_add(compare_start.elapsed().as_nanos() as u64, Ordering::Relaxed);
+         Some(plan)
+     }
+ 
+@@ -8584,6 +8584,7 @@
+ /// Since the last frame-rate line: flushes of refreshes, their refreshes,
+ /// those known to copy nothing, and those done on several threads.
+ static FLUSHES: [std::sync::atomic::AtomicU64; 4] = [const { std::sync::atomic::AtomicU64::new(0) }; 4];
++static FLUSH_BATCH_NS: [std::sync::atomic::AtomicU64; 6] = [const { std::sync::atomic::AtomicU64::new(0) }; 6];
+ 
+ /// Since the last frame-rate line, nanoseconds of the submitting thread
+ /// around its submissions ([`Host::send_late`]): after one is sent, its
+@@ -9322,6 +9323,7 @@
+         PREPARING[2].fetch_sub(summed[1], Ordering::Relaxed);
+         PREPARING[0].fetch_sub(summed[0], Ordering::Relaxed);
+         PREPARING[0].fetch_add(took, Ordering::Relaxed);
++        FLUSH_BATCH_NS[5].fetch_add(took * 1000, Ordering::Relaxed);
+         SPLIT[6].fetch_add(started.elapsed().as_nanos() as u64, Ordering::Relaxed);
+     }
+ 
+@@ -9507,6 +9509,10 @@
+             crate::watch::ask_ahead_done();
+         }
+         let elapsed = began.elapsed();
++        let regular_work = before_cleanup.saturating_sub(prefilter + write_watch);
++        for (i, phase) in [(0, prefilter), (1, write_watch), (if parallel { 2 } else { 3 }, regular_work), (4, elapsed - before_cleanup)] {
++            FLUSH_BATCH_NS[i].fetch_add(phase.as_nanos() as u64, Ordering::Relaxed);
++        }
+         if elapsed.as_millis() >= 100 {
+             tracing::info!(target: "victory_gpu::host::slow_refresh", windows_thread = thread_id(),
+                 requested, retained, parallel, total_us = elapsed.as_micros() as u64,
+@@ -10188,6 +10194,10 @@
+         split_line(frames);
+         {
+             let [passes, pieces, compares] = [0, 1, 2].map(|i| CARD_PASSES[i].swap(0, Ordering::Relaxed) as f64 / frames);
++            let [collect, upload, record, compare] = [0, 1, 2, 3].map(|i| CARD_PRELUDE_NS[i].swap(0, Ordering::Relaxed) as f64 / 1e6 / frames);
++            tracing::info!("card prelude ms/frame: collect {collect:.3}, snapshot {upload:.3}, upload and rehash list {record:.3}, compare plan and list {compare:.3}");
++            let [filter, ask, parallel, serial, finish, front] = [0, 1, 2, 3, 4, 5].map(|i| FLUSH_BATCH_NS[i].swap(0, Ordering::Relaxed) as f64 / 1e6 / frames);
++            tracing::info!("buffer refresh batches ms/frame: prefilter {filter:.3}, write watch {ask:.3}, parallel work {parallel:.3}, serial work {serial:.3}, cleanup {finish:.3}, front {front:.3}");
+             let wc_left = crate::shadow::WC_LEFT.swap(0, Ordering::Relaxed) as f64 / 1e6 / frames;
+             let gpu_ro_left = crate::shadow::GPU_RO_LEFT.swap(0, Ordering::Relaxed) as f64 / 1e6 / frames;
+             if crate::shadow::gpu_ro_check() {
+--- a/crates/victory-gpu/src/shadow.rs
++++ b/crates/victory-gpu/src/shadow.rs
+@@ -864,12 +864,39 @@
+     // (The sort that finds what is in order already: they come as a few
+     // stretches of tens of thousands in order, put behind one another.)
+     ranges.sort();
+-    let mut out: Vec<(usize, usize)> = Vec::with_capacity(ranges.len());
+-    for (from, to) in ranges {
++    ranges.dedup_by(|range, previous| {
++        if range.0 > previous.1 {
++            return false;
++        }
++        previous.1 = previous.1.max(range.1);
++        true
++    });
++    ranges
++}
++
++/// Pieces touched by the ordered, disjoint ranges returned by `card_dirty`.
++/// When many four-byte writes fall in one piece their ends are monotonic.
++/// Find the last one by a binary search and emit that piece only once.
++fn sorted_rehash_runs(start: usize, size: usize, mut ranges: &[(usize, usize)]) -> Vec<CardSpan> {
++    let mut out: Vec<CardSpan> = Vec::new();
++    while let Some((&(from, to), rest)) = ranges.split_first() {
++        let to = to.min(size);
++        let mut run = card_span_of(start, from.min(to.saturating_sub(1)), to);
++        let end = ((run.first as usize + run.pieces as usize) * PIECE).saturating_sub(run.skew as usize);
++        let inside = |item: &(usize, usize)| item.1.min(size) <= end;
++        // Sparse changes often have just one range in a piece.
++        let skipped = if rest.first().is_some_and(inside) { rest.partition_point(inside) } else { 0 };
++        if skipped > 0 {
++            run.to = rest[skipped - 1].1.min(size) as u32;
++        }
+         match out.last_mut() {
+-            Some(last) if from <= last.1 => last.1 = last.1.max(to),
+-            _ => out.push((from, to)),
+-        }
++            Some(last) if run.first <= last.first + last.pieces => {
++                last.pieces = last.pieces.max(run.first + run.pieces - last.first);
++                last.to = last.to.max(run.to);
++            }
++            _ => out.push(run),
++        }
++        ranges = &rest[skipped..];
+     }
+     out
+ }
+@@ -959,6 +986,30 @@
+         assert_eq!(joined.iter().map(|r| (r.first, r.pieces)).collect::<Vec<_>>(), [(3, 5), (9, 1), (40, 3), (100, 1)]);
+         assert!(joined.iter().all(|r| r.skew == 7));
+         assert!(joined_piece_runs(Vec::new()).is_empty());
++    }
++
++    #[test]
++    fn sparse_and_dense_sorted_rehashes_match_all_reference_spans() {
++        for skew in [0, 1, 3, PIECE / 3, PIECE - 1] {
++            let start = 7 * PIECE + skew;
++            let size = 33 * PIECE + 18;
++            for stride in [8, 159, PIECE - 1, PIECE, 2 * PIECE + 5] {
++                let mut ranges: Vec<_> = (0..size).step_by(stride).map(|x| (x, x + 4)).collect();
++                ranges.extend([(17, PIECE + 11), (9 * PIECE + 21, 12 * PIECE), (size + 2, size + 12)]);
++                let ranges = joined(ranges);
++                let mut reference: Vec<CardSpan> = Vec::new();
++                for &(from, to) in &ranges {
++                    let to = to.min(size);
++                    let r = card_span_of(start, from.min(to.saturating_sub(1)), to);
++                    match reference.last_mut() {
++                        Some(last) if (last.first, last.pieces) == (r.first, r.pieces) => last.to = last.to.max(r.to),
++                        _ => reference.push(r),
++                    }
++                }
++                assert_eq!(super::sorted_rehash_runs(start, size, &ranges), joined_piece_runs(reference));
++            }
++        }
++        assert!(super::sorted_rehash_runs(0, 0, &[]).is_empty());
+     }
+ 
+     /// The offsets the compare's shader takes for a piece (`CARD_COMPARE`
+@@ -5103,6 +5154,10 @@
+     pub(crate) fn card_run(&self, from: usize, to: usize) -> CardSpan {
+         let to = to.min(self.len as usize);
+         card_span_of(self.start as usize, from.min(to.saturating_sub(1)), to)
++    }
++
++    pub(crate) fn sorted_rehash_runs(&self, ranges: &[(usize, usize)]) -> Vec<CardSpan> {
++        sorted_rehash_runs(self.start as usize, self.len as usize, ranges)
+     }
+ 
+     /// The offsets of piece `i` of `span` that lie in the span.

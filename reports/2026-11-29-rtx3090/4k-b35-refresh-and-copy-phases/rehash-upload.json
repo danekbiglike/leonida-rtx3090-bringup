@@ -1,0 +1,48 @@
+{
+  "transfer": {
+    "samples": 36,
+    "medians": {
+      "mib": 24.65,
+      "ordinary_runs": 544.0,
+      "scatter_words": 86577.0,
+      "snapshot_ms": 3.025
+    }
+  },
+  "passes": {
+    "samples": 36,
+    "medians": {
+      "rehash_dispatches": 157.0,
+      "pieces_rehashed": 270.0,
+      "compare_dispatches": 336.0
+    }
+  },
+  "prelude": {
+    "samples": 36,
+    "medians": {
+      "collect_ms": 0.565,
+      "snapshot_ms": 3.035,
+      "record_upload_and_rehash_ms": 2.9000000000000004,
+      "plan_and_record_compare_ms": 1.353
+    }
+  },
+  "staging": {
+    "samples": 36,
+    "medians": {
+      "fills": 6551.13,
+      "copies": 0.0,
+      "kib_read": 3391.8500000000004,
+      "intermediate_reads": 1047.75
+    }
+  },
+  "refresh": {
+    "samples": 36,
+    "medians": {
+      "prefilter_ms": 0.3415,
+      "watch_ms": 0.002,
+      "parallel_work_ms": 1.2349999999999999,
+      "serial_work_ms": 0.1955,
+      "cleanup_ms": 0.002,
+      "front_ms": 16.8495
+    }
+  }
+}
