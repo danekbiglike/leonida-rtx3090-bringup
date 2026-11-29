@@ -1,0 +1,17 @@
+[
+  {
+    "kernel": "grouped",
+    "bytes": 5512,
+    "sha256": "e75a051825d266584e8ed210be586e05641c2de2e5918d261aaf1e8124457a55"
+  },
+  {
+    "kernel": "loop",
+    "bytes": 4396,
+    "sha256": "30fd5d5062e7781a6b733265f3c1bfeed0f1d775e1bb90b7810a08769c0343c8"
+  },
+  {
+    "kernel": "unrolled",
+    "bytes": 15192,
+    "sha256": "1c211f04e814cd1be79b17515e5df688cd85ae7a300214998d194fa15b138848"
+  }
+]
