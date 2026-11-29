@@ -1,0 +1,62 @@
+{
+  "eng_0_engtype_3d": {
+    "samples": 28,
+    "seconds": 53.493,
+    "weighted_mean_busy_percent": 76.39
+  },
+  "eng_10_engtype_copy": {
+    "samples": 28,
+    "seconds": 53.493,
+    "weighted_mean_busy_percent": 0.0
+  },
+  "eng_11_engtype_copy": {
+    "samples": 28,
+    "seconds": 53.493,
+    "weighted_mean_busy_percent": 0.0
+  },
+  "eng_12_engtype_copy": {
+    "samples": 28,
+    "seconds": 53.493,
+    "weighted_mean_busy_percent": 0.0
+  },
+  "eng_1_engtype_legacyoverlay": {
+    "samples": 28,
+    "seconds": 53.493,
+    "weighted_mean_busy_percent": 0.0
+  },
+  "eng_2_engtype_videodecode": {
+    "samples": 28,
+    "seconds": 53.493,
+    "weighted_mean_busy_percent": 0.0
+  },
+  "eng_3_engtype_copy": {
+    "samples": 28,
+    "seconds": 53.493,
+    "weighted_mean_busy_percent": 0.0
+  },
+  "eng_4_engtype_copy": {
+    "samples": 28,
+    "seconds": 53.493,
+    "weighted_mean_busy_percent": 1.19
+  },
+  "eng_5_engtype_security": {
+    "samples": 28,
+    "seconds": 53.493,
+    "weighted_mean_busy_percent": 0.0
+  },
+  "eng_6_engtype_videoencode": {
+    "samples": 28,
+    "seconds": 53.493,
+    "weighted_mean_busy_percent": 0.0
+  },
+  "eng_8_engtype_vr": {
+    "samples": 28,
+    "seconds": 53.493,
+    "weighted_mean_busy_percent": 0.0
+  },
+  "eng_9_engtype_copy": {
+    "samples": 28,
+    "seconds": 53.493,
+    "weighted_mean_busy_percent": 0.0
+  }
+}

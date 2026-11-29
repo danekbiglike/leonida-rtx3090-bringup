@@ -1,0 +1,125 @@
+--- a/crates/victory-gpu/src/watch.rs
++++ b/crates/victory-gpu/src/watch.rs
+@@ -700,12 +700,57 @@
+         .then(|| (j.ahead_asked, j.written.range(first..last).map(|(&p, &w)| (p, w)).collect()))
+ }
+ 
++static SUMMARY_COUNTS: [std::sync::atomic::AtomicU64; 3] = [const { std::sync::atomic::AtomicU64::new(0) }; 3];
++static TEXTURE_JOURNAL: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
++
++/// The trial driver requests the measured path after the prison scene loads.
++pub(crate) fn texture_journal_line() {
++    use std::sync::atomic::Ordering::Relaxed;
++    if !TEXTURE_JOURNAL.load(Relaxed) {
++        if !std::env::var_os("VICTORY_FRAME_CSV").is_some_and(|path| std::path::Path::new(&path).with_file_name("cell-begin-ms.txt").is_file()) {
++            return;
++        }
++        TEXTURE_JOURNAL.store(true, Relaxed);
++        tracing::info!("texture journal enabled in the prison scene");
++    }
++    let [textures, examined, changed] = SUMMARY_COUNTS.each_ref().map(|n| n.load(Relaxed));
++    tracing::info!(target: "victory_gpu::host::slow_refresh", textures, examined, changed, "write journal summaries");
++}
++
+ /// The pages of `[start, end)` (whole pages) as last written, for pages
+ /// written since tracking began: `(page number, asking)` in page order, and
+ /// this asking's number, which is higher than any in the list but those the
+ /// kernel just reported. `None` if the memory is not write-watched (nor,
+ /// with `guarded`, view memory, which is then guarded).
+ pub(crate) fn writes(start: usize, end: usize, guarded: bool) -> Option<(u64, Vec<(usize, u64)>)> {
++    writes_with(start, end, guarded, |pages| pages.map(|(&p, &w)| (p, w)).collect())
++}
++
++/// Texture refresh only needs to know if any page is newer than its last observation.
++/// Based on ghptc's VIctory-NVIDIA pull request 2795.
++pub(crate) fn writes_since(start: usize, end: usize, guarded: bool, since: u64) -> Option<(u64, bool)> {
++    if !TEXTURE_JOURNAL.load(std::sync::atomic::Ordering::Relaxed) {
++        return writes(start, end, guarded).map(|(stamp, pages)| {
++            (stamp, pages.iter().any(|&(_, written)| written > since))
++        });
++    }
++    let visited = std::cell::Cell::new(0u64);
++    let result = writes_with(start, end, guarded, |mut pages| pages.any(|(_, &w)| {
++        visited.set(visited.get() + 1);
++        w > since
++    }));
++    if let Some((_, changed)) = result {
++        for (total, count) in SUMMARY_COUNTS.iter().zip([1, visited.get(), u64::from(changed)]) {
++            total.fetch_add(count, std::sync::atomic::Ordering::Relaxed);
++        }
++    }
++    result
++}
++
++fn writes_with<T>(
++    start: usize, end: usize, guarded: bool,
++    project: impl Fn(std::collections::btree_map::Range<'_, usize, u64>) -> T,
++) -> Option<(u64, T)> {
+     // Guarding asks Windows about the pages and protects them: a lazy view
+     // is none to it yet. (Not so a view in the books alone, which is
+     // guarded there: [`use_soft_views`].)
+@@ -713,7 +758,7 @@
+         materialize(start, end.saturating_sub(start));
+     }
+     let (first, last) = (start / PAGE, end.div_ceil(PAGE));
+-    let of = |j: &Journal| -> Vec<(usize, u64)> { j.written.range(first..last).map(|(&p, &w)| (p, w)).collect() };
++    let of = |j: &Journal| project(j.written.range(first..last));
+     // Asked ahead with the submission's other ranges: the journal has it.
+     let ahead = |j: &Journal| covers(&j.ahead, first, last).then(|| (j.ahead_asked, of(j)));
+     if let Some(known) = ahead(&journal()) {
+@@ -3339,6 +3384,19 @@
+         let (later, again) = writes(p + PAGE, p + 2 * PAGE, false).expect("watched");
+         assert!(later > now);
+         assert_eq!(new(again), [(p / PAGE + 1, now)]);
++        assert_eq!(writes_since(start, end, false, none).map(|(_, changed)| changed), Some(true));
++        assert_eq!(writes_since(start, end, false, now).map(|(_, changed)| changed), Some(false));
++        assert_eq!(writes_since(start, p + PAGE, false, none).map(|(_, changed)| changed), Some(false));
++        // The journal still reports a write to a later reader when a summary saw it first.
++        unsafe { ((p + 2 * PAGE + 8) as *mut u8).write(2) };
++        TEXTURE_JOURNAL.store(true, std::sync::atomic::Ordering::Relaxed);
++        let (summary, changed) = writes_since(start, end, false, later).expect("watched");
++        assert!(changed);
++        let (_, observed) = writes(start, end, false).expect("watched");
++        assert_eq!(observed.into_iter().filter(|&(_, w)| w > later).collect::<Vec<_>>(), [(p / PAGE + 2, summary)]);
++        let (_, stable) = writes_since(start, end, false, summary).expect("watched");
++        assert!(!stable);
++        TEXTURE_JOURNAL.store(false, std::sync::atomic::Ordering::Relaxed);
+         let mut plain = vec![0u8; PAGE];
+         assert!(
+             writes(
+--- a/crates/victory-gpu/src/texture.rs
++++ b/crates/victory-gpu/src/texture.rs
+@@ -1449,8 +1449,8 @@
+         if alone && !exact && last.hash.is_some() {
+             return 0;
+         }
+-        if !alone && let Some((now, written)) = waited(1, || crate::watch::writes(start, start + size, false)) {
+-            if !exact && last.asked != 0 && written.iter().all(|&(_, w)| w <= last.asked) {
++        if !alone && let Some((now, changed)) = waited(1, || crate::watch::writes_since(start, start + size, false, last.asked)) {
++            if !exact && last.asked != 0 && !changed {
+                 return 0;
+             }
+             last.asked = now;
+@@ -1479,10 +1479,10 @@
+         let mut blind = false;
+         if !alone
+             && *GUARD.get_or_init(|| std::env::var_os("VICTORY_TEXTURE_GUARD").is_none_or(|v| v != "0"))
+-            && let Some((now, written)) = waited(1, || crate::watch::writes(start, start + size, true))
++            && let Some((now, changed)) = waited(1, || crate::watch::writes_since(start, start + size, true, last.asked))
+         {
+             const HASH_EVERY: u64 = 8;
+-            let unwritten = last.asked != 0 && written.iter().all(|&(_, w)| w <= last.asked);
++            let unwritten = last.asked != 0 && !changed;
+             last.asked = now;
+             let frame = crate::frame::current();
+             let turn = frame
+--- a/crates/victory-gpu/src/host.rs
++++ b/crates/victory-gpu/src/host.rs
+@@ -10182,6 +10182,7 @@
+         spans::line(frames);
+         crate::shadow::back_line(frames);
+         submit_split_line(frames);
++        crate::watch::texture_journal_line();
+         fresh_open_line(frames);
+         crate::heap_marks::line(frames);
+         #[cfg(feature = "diagnostics")]
