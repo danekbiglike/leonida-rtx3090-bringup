@@ -1,0 +1,9 @@
+# Waiting for scene pipelines before walking
+
+On the indexed RTX 3090 renderer, the completed B35 to A-102 walk averaged 14.10 FPS after an additional 150.34 seconds at the prison window. The slowest complete five seconds averaged 11.4 FPS. The run rendered 414 native 4K frames over 29.357 seconds. A previous reference walk averaged 13.82 FPS. An earlier warm-up attempt closed before reaching the cell and has no route score.
+
+The queue at the window fell from 381 to 293 pending pipelines before the wait timed out. By the scored walk, every one of six samples reported zero pipelines being built. Compiler workers used 0.001 logical processors during that interval. Even so, median submission time was 62.7 ms. The submitting thread spent 27.9 ms on list processing, including 18.4 ms refreshing buffers, and another 10.1 ms preparing GPU copies. The renderer recorded a median 18.65 ms with its GPU queue empty while its submitting thread was working. This clock describes the renderer's queue.
+
+The native launcher raised its working-set ceiling during the extended wait: 13, 14, 15, then 15.87 GiB. The candidate reached 12.37 GiB resident. The reference peaked at 8.00 GiB. Both camera workload and memory conditions differed, which prevents assigning the FPS difference to the warm-up. Subsequent tests use the native fixed-ceiling launcher and check the recorded working set. In the earlier two indexed runs, the regular reference, the direct-constant run and the page-index run, the peak resident sample over each photographed route stayed within 8.00 GiB.
+
+Moving the finish back to the earlier view beside the gate gives 13.26 FPS on the warm-up run and 14.13 FPS for the reference. The photographs show both endpoints, and the paired frame intervals, phase measurements and raw queue samples are included.

@@ -1,0 +1,23 @@
+[
+  {
+    "end_relative_s": 20.997794,
+    "gap_ms": 713.043,
+    "inside_process_samples": 1,
+    "inside_disk_samples": 0,
+    "slow_copy_reports": 1,
+    "longest_reported_copy": {
+      "windows_thread": 9640,
+      "elapsed_us": 630877,
+      "span_bytes": 3425040,
+      "copied_bytes": 196608,
+      "run_count": 1,
+      "lock_us": 0,
+      "scan_us": 1,
+      "plan_us": 0,
+      "transfer_us": 630876,
+      "finish_us": 0
+    },
+    "process_logical_processors_median": 6.22,
+    "busiest_thread_logical_processors_median": 0.6
+  }
+]
