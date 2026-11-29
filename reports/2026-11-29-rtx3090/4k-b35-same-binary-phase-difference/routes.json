@@ -1,0 +1,37 @@
+{
+  "renderer_sha256": "a1795537e5e74e344a379acaa6ba4ac691d90a27c31fdbeab1e0ed559016e8d3",
+  "slower": {
+    "start_image": "1795950879379.jpg",
+    "end_image": "1795950916088.jpg",
+    "seconds": 36.709,
+    "presents": 447,
+    "fps": 12.176850363671033,
+    "p95_ms": 121.683,
+    "five_second_fps": [
+      10.4,
+      7.2,
+      13.4,
+      13.8,
+      12.6,
+      11.8,
+      13.8
+    ]
+  },
+  "faster": {
+    "start_image": "1795951952930.jpg",
+    "end_image": "1795951982822.jpg",
+    "seconds": 29.892,
+    "presents": 502,
+    "fps": 16.793790980864447,
+    "p95_ms": 101.642,
+    "five_second_fps": [
+      13.6,
+      17.2,
+      13.8,
+      18.6,
+      23.4
+    ]
+  },
+  "slower_reports": 34,
+  "faster_reports": 29
+}

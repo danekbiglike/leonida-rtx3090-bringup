@@ -1,0 +1,15 @@
+phase,slower_mean_ms,faster_mean_ms,difference_ms,slower_median_ms,faster_median_ms,slower_max_ms,faster_max_ms,difference_excluding_worst_report_each_ms
+total,78.459,55.031,23.428,71.4,56.5,210.7,87.9,20.594
+write_watch,7.059,6.545,0.514,7.2,6.5,8.6,8.1,0.523
+merge_title_writes,3.774,2.376,1.398,3.5,2.3,9.0,6.5,1.387
+refresh_in_steps,29.053,18.603,10.449,19.2,17.3,144.2,35.2,7.553
+copy_fill_in_steps,2.859,2.983,-0.124,2.85,2.8,5.5,8.5,-0.007
+other_list_work,8.679,5.986,2.693,7.25,5.6,26.5,10.2,2.304
+snapshots,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+gpu_copy_preparation,8.512,7.49,1.022,8.2,7.3,12.0,11.3,1.052
+send_lists,2.553,2.441,0.112,2.4,2.3,4.2,4.0,0.117
+wait_submit_lock,0.232,0.069,0.163,0.0,0.0,3.7,2.0,0.127
+plan_gpu_steps,5.082,3.576,1.506,4.8,4.2,12.6,6.9,1.397
+wait_flights,7.915,3.69,4.225,3.55,0.2,33.5,36.8,4.632
+heap_records_and_sweep,0.324,0.286,0.037,0.1,0.1,4.1,2.0,-0.016
+wait_heap_records,2.397,0.966,1.432,2.35,0.7,5.0,5.4,1.511
