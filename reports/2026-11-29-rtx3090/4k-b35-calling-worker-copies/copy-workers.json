@@ -1,0 +1,70 @@
+[
+  {
+    "segment": "photographed",
+    "end_relative_s": 34.505,
+    "wall_s": 3.8427,
+    "transfer_s": 3.8427,
+    "copied_bytes": 720896,
+    "complete_sampler_intervals": 3,
+    "covered_seconds": 3.1113,
+    "intervals_reporting_worker_cpu": 0,
+    "reported_user_cpu_s": 0.0,
+    "reported_kernel_cpu_s": 0.0,
+    "worker_name": "victory-wide-2",
+    "observed_thread_states": {
+      "Wait / PageIn": 4
+    },
+    "busiest_threads": [
+      {
+        "name": "(unnamed)",
+        "cpu_s": 3.1094
+      },
+      {
+        "name": "victory-pipelines-7",
+        "cpu_s": 1.2031
+      },
+      {
+        "name": "(unnamed)",
+        "cpu_s": 0.9375
+      },
+      {
+        "name": "D3D Background Thread 3",
+        "cpu_s": 0.1094
+      }
+    ]
+  },
+  {
+    "segment": "photographed",
+    "end_relative_s": 62.205,
+    "wall_s": 2.3031,
+    "transfer_s": 2.3031,
+    "copied_bytes": 524288,
+    "complete_sampler_intervals": 1,
+    "covered_seconds": 1.0409,
+    "intervals_reporting_worker_cpu": 0,
+    "reported_user_cpu_s": 0.0,
+    "reported_kernel_cpu_s": 0.0,
+    "worker_name": "victory-wide-0",
+    "observed_thread_states": {
+      "Wait / Executive": 1
+    },
+    "busiest_threads": [
+      {
+        "name": "(unnamed)",
+        "cpu_s": 1.0469
+      },
+      {
+        "name": "victory-pipelines-2",
+        "cpu_s": 1.0312
+      },
+      {
+        "name": "victory-pipelines-3",
+        "cpu_s": 1.0312
+      },
+      {
+        "name": "(unnamed)",
+        "cpu_s": 1.0156
+      }
+    ]
+  }
+]

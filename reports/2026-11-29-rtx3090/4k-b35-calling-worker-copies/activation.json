@@ -1,0 +1,6 @@
+{
+  "runtime_message": "processing 1 to 8 MiB buffer copies on the calling worker",
+  "renderer_sha256": "a1795537e5e74e344a379acaa6ba4ac691d90a27c31fdbeab1e0ed559016e8d3",
+  "render_profile": "Series X, 3840 x 2160",
+  "working_set_limit_gib": 8
+}

@@ -1,0 +1,11 @@
+{
+  "worker_observations": 21,
+  "observations_with_confirmed_native_gap": 10,
+  "errors_in_confirmed_gaps": 0,
+  "cycles_in_confirmed_gaps": 0,
+  "multi_node_chains_in_confirmed_gaps": 0,
+  "confirmed_windows_type_and_status_histogram": {
+    "8:2": 2,
+    "8:3": 8
+  }
+}

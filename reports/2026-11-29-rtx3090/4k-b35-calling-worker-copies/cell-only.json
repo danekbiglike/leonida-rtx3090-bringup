@@ -1,0 +1,13 @@
+{
+  "seconds": 120,
+  "presents": 1689,
+  "fps": 14.075,
+  "worst_five_second_fps": 0.6,
+  "p95_ms": 93.394,
+  "max_ms": 5801.8,
+  "whole_process_hard_faults_between_samples_in_longest_frame": 2,
+  "hard_fault_sample_seconds_in_longest_frame": 3.999143,
+  "longest_frame_end_s": 7.97665,
+  "longest_frame_ms_from_present_trace": 5801.8,
+  "scope": "Cell benchmark only. Excluded from the B35 to A-102 route."
+}

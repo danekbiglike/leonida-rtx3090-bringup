@@ -1,0 +1,18 @@
+{
+  "upload-control": {
+    "presents": 476,
+    "seconds": 32.737,
+    "sliding_five_second_min_fps": 11.6,
+    "worst_window_start_seconds": 18.475593,
+    "complete_intervals": 475,
+    "complete_intervals_at_or_below_40ms_percent": 3.79
+  },
+  "local": {
+    "presents": 736,
+    "seconds": 66.626,
+    "sliding_five_second_min_fps": 0.4,
+    "worst_window_start_seconds": 29.262094,
+    "complete_intervals": 735,
+    "complete_intervals_at_or_below_40ms_percent": 1.5
+  }
+}
