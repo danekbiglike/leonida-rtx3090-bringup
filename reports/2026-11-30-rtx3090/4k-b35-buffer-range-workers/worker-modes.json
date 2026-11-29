@@ -1,0 +1,57 @@
+{
+  "original": {
+    "intervals": 13,
+    "seconds": 13.532506,
+    "presents": 179,
+    "fps": 13.227,
+    "mean_draws_per_present": 4075.7,
+    "refresh_ms": 21.5,
+    "prepare_ms": 66.708,
+    "watch_ms": 6.923,
+    "list_ms": 31.969
+  },
+  "direct": {
+    "intervals": 12,
+    "seconds": 12.533203,
+    "presents": 160,
+    "fps": 12.766,
+    "mean_draws_per_present": 4265.7,
+    "refresh_ms": 22.65,
+    "prepare_ms": 71.825,
+    "watch_ms": 6.867,
+    "list_ms": 33.808
+  },
+  "balanced_four_interval_groups": [
+    {
+      "group": 34,
+      "fps": -0.089,
+      "prepare_ms": -3.7,
+      "refresh_ms": -1.9
+    },
+    {
+      "group": 35,
+      "fps": -0.409,
+      "prepare_ms": 3.1,
+      "refresh_ms": -1.75
+    },
+    {
+      "group": 36,
+      "fps": -1.627,
+      "prepare_ms": 5.65,
+      "refresh_ms": 5.25
+    },
+    {
+      "group": 37,
+      "fps": -1.879,
+      "prepare_ms": 6.55,
+      "refresh_ms": 3.45
+    },
+    {
+      "group": 38,
+      "fps": -1.351,
+      "prepare_ms": 5.45,
+      "refresh_ms": 4.0
+    }
+  ],
+  "verified_mode_boundaries_since_cell": 160
+}

@@ -1,0 +1,31 @@
+{
+  "listtime": {
+    "start_image": "1795979907143.jpg",
+    "end_image": "1795979934211.jpg",
+    "seconds": 27.068,
+    "presents": 370,
+    "fps": 13.669277375498742,
+    "p95_ms": 100.424,
+    "five_second_fps": [
+      13.4,
+      11.2,
+      14.0,
+      15.2,
+      13.8
+    ]
+  },
+  "rangework": {
+    "start_image": "1795988735280.jpg",
+    "end_image": "1795988758344.jpg",
+    "seconds": 23.064,
+    "presents": 285,
+    "fps": 12.356919875130073,
+    "p95_ms": 114.283,
+    "five_second_fps": [
+      8.8,
+      12.2,
+      12.8,
+      15.6
+    ]
+  }
+}

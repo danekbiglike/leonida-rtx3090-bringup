@@ -1,0 +1,179 @@
+--- a/crates/victory-gpu/src/shadow.rs
++++ b/crates/victory-gpu/src/shadow.rs
+@@ -1862,6 +1862,26 @@
+ /// Claims adjacent jobs together to keep small refreshes from contending
+ /// on one atomic for each range. Long or uneven jobs can still claim one.
+ pub(crate) fn wide_ranges(n: usize, grain: usize, work: impl Fn(std::ops::Range<usize>) + Send + Sync + 'static) {
++    if RANGE_PASS_ENABLED.load(Ordering::Relaxed) {
++        range_pass::run(n, grain, work);
++    } else {
++        original_wide_ranges(n, grain, work);
++    }
++}
++
++mod range_pass;
++static RANGE_PASS_ENABLED: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(cfg!(test));
++
++pub(crate) fn range_pass_interval() {
++    static INTERVAL: AtomicUsize = AtomicUsize::new(0);
++    const MODES: [bool; 8] = [false, true, true, false, true, false, false, true];
++    let index = INTERVAL.fetch_add(1, Ordering::Relaxed);
++    let enabled = MODES[index % MODES.len()];
++    RANGE_PASS_ENABLED.store(enabled, Ordering::Relaxed);
++    tracing::info!(enabled, index, "buffer range worker mode for next interval");
++}
++
++fn original_wide_ranges(n: usize, grain: usize, work: impl Fn(std::ops::Range<usize>) + Send + Sync + 'static) {
+     if n == 0 {
+         return;
+     }
+--- /dev/null
++++ b/crates/victory-gpu/src/shadow/range_pass.rs
+@@ -0,0 +1,137 @@
++use super::{Job, spin, wide_threads, workers};
++use std::ops::Range;
++use std::sync::atomic::{AtomicUsize, Ordering};
++use std::sync::{Arc, Condvar, Mutex};
++
++struct RangePass<F> {
++    work: F,
++    next: AtomicUsize,
++    end: usize,
++    grain: usize,
++    helpers: AtomicUsize,
++    joining: Mutex<()>,
++    finished: Condvar,
++}
++
++impl<F: Fn(Range<usize>)> RangePass<F> {
++    fn claim_ranges(&self) {
++        loop {
++            let start = self.next.fetch_add(self.grain, Ordering::Relaxed);
++            if start >= self.end { return; }
++            (self.work)(start..start.saturating_add(self.grain).min(self.end));
++        }
++    }
++
++    fn run_helper(&self) {
++        self.claim_ranges();
++        if self.helpers.fetch_sub(1, Ordering::AcqRel) == 1 {
++            // A waiter holds this lock from checking the predicate until it goes to sleep.
++            let _guard = self.joining.lock().unwrap_or_else(|e| e.into_inner());
++            self.finished.notify_one();
++        }
++    }
++}
++
++pub(super) fn run(n: usize, grain: usize, work: impl Fn(Range<usize>) + Send + Sync + 'static) {
++    if n == 0 { return; }
++    let grain = grain.max(1);
++    if n <= grain {
++        work(0..n);
++        return;
++    }
++    let worker_pool = workers();
++    let helpers = wide_threads().min(n.div_ceil(grain) - 1);
++    let pass = Arc::new(RangePass {
++        work, next: AtomicUsize::new(0), end: n, grain,
++        helpers: AtomicUsize::new(helpers), joining: Mutex::new(()), finished: Condvar::new(),
++    });
++    {
++        let mut queue = worker_pool.jobs.lock().unwrap_or_else(|e| e.into_inner());
++        for _ in 0..helpers {
++            let pass = Arc::clone(&pass);
++            queue.push_back(Box::new(move || pass.run_helper()) as Job);
++        }
++        worker_pool.there.fetch_add(helpers, Ordering::AcqRel);
++    }
++    if helpers == wide_threads() {
++        worker_pool.more.notify_all();
++    } else {
++        for _ in 0..helpers { worker_pool.more.notify_one(); }
++    }
++    pass.claim_ranges();
++    while pass.helpers.load(Ordering::Acquire) != 0 {
++        let job = worker_pool.jobs.lock().unwrap_or_else(|e| e.into_inner()).pop_front();
++        let Some(job) = job else { break };
++        worker_pool.there.fetch_sub(1, Ordering::AcqRel);
++        job();
++    }
++    if pass.helpers.load(Ordering::Acquire) != 0 {
++        spin(|| pass.helpers.load(Ordering::Acquire) == 0);
++        let lock = pass.joining.lock().unwrap_or_else(|e| e.into_inner());
++        let _joined = pass.finished.wait_while(lock, |_| pass.helpers.load(Ordering::Acquire) != 0)
++            .unwrap_or_else(|e| e.into_inner());
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use std::sync::Barrier;
++
++    #[test]
++    fn compare_range_schedulers_on_identical_buffers() {
++        let input: Arc<Vec<u32>> = Arc::new((0u32..65536).map(|i| i.wrapping_mul(2654435761)).collect());
++        for n in [2, 7, 512, 4096] {
++            let results = [0, 1].map(|_| Arc::new((0..n).map(|_| AtomicUsize::new(0)).collect::<Vec<_>>()));
++            let mut durations = [Vec::new(), Vec::new()];
++            for turn in 0..18 {
++                for mode in [turn % 2, 1 - turn % 2] {
++                    let begin = std::time::Instant::now();
++                    for _ in 0..8 {
++                        let data = input.clone();
++                        let output = results[mode].clone();
++                        let work = move |range: Range<usize>| {
++                            for i in range {
++                                let base = (i * 17) % 65000;
++                                let len = if i % 11 == 0 { 128 } else { 4 };
++                                let sum = data[base..base+len].iter().fold(0u32, |sum, word| sum.wrapping_add(*word));
++                                output[i].store(sum as usize, Ordering::Relaxed);
++                            }
++                        };
++                        if mode == 1 { run(n, 1, work) } else { super::super::original_wide_ranges(n, 1, work) }
++                    }
++                    if turn >= 2 { durations[mode].push(begin.elapsed().as_micros() / 8); }
++                }
++            }
++            for i in 0..n { assert_eq!(results[0][i].load(Ordering::Relaxed), results[1][i].load(Ordering::Relaxed)); }
++            let medians = durations.map(|mut values| { values.sort_unstable(); values[values.len()/2] });
++            println!("Verified {n} buffer sums; median microseconds per pass original={} shared={}", medians[0], medians[1]);
++        }
++    }
++
++    #[test]
++    fn nested_concurrent_ranges_finish_every_piece_once() {
++        let start = Arc::new(Barrier::new(3));
++        let mut callers = Vec::new();
++        for _ in 0..3 {
++            let start = start.clone();
++            callers.push(std::thread::spawn(move || {
++                let seen = Arc::new((0..151).map(|_| AtomicUsize::new(0)).collect::<Vec<_>>());
++                start.wait();
++                for grain in [0, 1, 3, 65, 151, 257] {
++                    let seen = seen.clone();
++                    run(151, grain, move |range| {
++                        let seen = seen.clone();
++                        let base = range.start;
++                        run(range.len(), 2, move |inner| {
++                            for i in inner { seen[base+i].fetch_add(1, Ordering::Relaxed); }
++                        });
++                    });
++                }
++                assert!(seen.iter().all(|n| n.load(Ordering::Acquire) == 6));
++            }));
++        }
++        for caller in callers { caller.join().unwrap(); }
++        run(0, 0, |_| panic!("empty range cannot execute"));
++    }
++}
+--- a/crates/victory-gpu/src/host/buffer_clock.rs
++++ b/crates/victory-gpu/src/host/buffer_clock.rs
+@@ -15,6 +15,7 @@
+         if !in_cell { return; }
+         ACTIVE.store(true, Relaxed);
+     }
++    crate::shadow::range_pass_interval();
+     let [uploads, checks, upload_ns, rehash_ns, compare_ns, full, invalid, unsampled] =
+         COUNTS.each_ref().map(|n| n.load(Relaxed));
+     tracing::info!(target: "victory_gpu::host::slow_refresh", uploads, checks, upload_ns, rehash_ns,

@@ -1,0 +1,44 @@
+{
+  "listtime": {
+    "route_presents": 441,
+    "reports": 30,
+    "coverage_seconds": 30.201448,
+    "totals": {
+      "presents": 420,
+      "uploads": 5207,
+      "checks": 5702,
+      "upload_ns": 907862336,
+      "rehash_ns": 49650368,
+      "compare_ns": 250536960,
+      "full": 0,
+      "invalid": 0,
+      "unsampled": 0
+    },
+    "gpu_ms_per_present": {
+      "upload": 2.1616,
+      "rehash": 0.1182,
+      "compare": 0.5965
+    }
+  },
+  "rangework": {
+    "route_presents": 356,
+    "reports": 26,
+    "coverage_seconds": 26.065709,
+    "totals": {
+      "presents": 339,
+      "uploads": 3951,
+      "checks": 4521,
+      "upload_ns": 740314272,
+      "rehash_ns": 44251040,
+      "compare_ns": 211690496,
+      "full": 0,
+      "invalid": 0,
+      "unsampled": 0
+    },
+    "gpu_ms_per_present": {
+      "upload": 2.1838,
+      "rehash": 0.1305,
+      "compare": 0.6245
+    }
+  }
+}

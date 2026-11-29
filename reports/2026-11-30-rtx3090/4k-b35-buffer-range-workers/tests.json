@@ -1,0 +1,74 @@
+{
+  "candidate_renderer_sha256": "068c3f5932b4e98fe2b83a4fc6d621f06f9b06e4cbae4d3c2078f0315f3581b6",
+  "tests": {
+    "copy_history_keeps_partial_pages_and_overlapping_ranges_distinct": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 542 filtered out; finished in 0.00s"
+    ],
+    "copies_cut_into_jobs_copy_the_same_bytes": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 542 filtered out; finished in 0.00s"
+    ],
+    "no_write_is_lost_between_askers": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 542 filtered out; finished in 0.27s"
+    ],
+    "nested_concurrent_ranges_finish_every_piece_once": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 542 filtered out; finished in 0.00s"
+    ],
+    "indexed_and_appended_answers_match_single_range_containment": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 542 filtered out; finished in 0.00s"
+    ],
+    "pending_timestamp_slot_keeps_its_fence_until_completion": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 542 filtered out; finished in 0.00s"
+    ],
+    "unchanged_ranges_are_known": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 542 filtered out; finished in 0.00s"
+    ],
+    "compare_range_schedulers_on_identical_buffers": [
+      "test shadow::range_pass::tests::compare_range_schedulers_on_identical_buffers ... Verified 2 buffer sums; median microseconds per pass original=4 shared=3",
+      "Verified 7 buffer sums; median microseconds per pass original=10 shared=7",
+      "Verified 512 buffer sums; median microseconds per pass original=25 shared=23",
+      "Verified 4096 buffer sums; median microseconds per pass original=150 shared=160",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 542 filtered out; finished in 0.06s"
+    ],
+    "a_depth_planes_twin_is_drawn_into_the_plane": [
+      "test resource::tests::a_depth_planes_twin_is_drawn_into_the_plane ... Verified exact R8 lighting values: publish_early=true, pixels=[0, 255, 0, 255, 255, 0, 255, 0, 0, 0, 255, 0, 255, 0, 0, 255]",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 542 filtered out; finished in 0.29s"
+    ],
+    "device_loss_never_authorizes_timestamp_slot_access": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 542 filtered out; finished in 0.00s"
+    ],
+    "all_jobs_run_before_wide_returns": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 542 filtered out; finished in 0.00s"
+    ],
+    "joined_and_compact_spans_preserve_d3d12_bytes": [
+      "Verified 40 logical reads via 40 staging copies including destination gaps",
+      "Verified 40 logical reads via 1 staging copies including destination gaps",
+      "Verified 1200 logical reads via 1200 staging copies including destination gaps",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 542 filtered out; finished in 0.33s"
+    ],
+    "buffer_timer_reads_completed_copies_and_reuses_its_own_slot": [
+      "test host::buffer_clock::tests::buffer_timer_reads_completed_copies_and_reuses_its_own_slot ... Verified queue timestamps [1795988002719937536, 1795988002719938560, 1795988002719938560, 1795988002719945728, 1795988002719945728] and 4096 bytes of value 87",
+      "Verified queue timestamps [1795988002720667648, 1795988002720669696, 1795988002720669696, 1795988002720674816, 1795988002720674816] and 4096 bytes of value 155",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 542 filtered out; finished in 0.27s"
+    ],
+    "the_rest_of_the_one_asking_has_a_number_of_its_own": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 542 filtered out; finished in 0.00s"
+    ],
+    "grouped_work_visits_each_index_once": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 542 filtered out; finished in 0.00s"
+    ],
+    "hot_helpers_run_every_job": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 542 filtered out; finished in 0.00s"
+    ],
+    "title_list_stamp_pairs_keep_every_original_execute_group": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 542 filtered out; finished in 0.00s"
+    ],
+    "batched_constant_slots_preserve_gpu_values_across_heaps": [
+      "Verified three GPU values across two heaps after repeated and missing slots",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 542 filtered out; finished in 0.35s"
+    ],
+    "sampled_title_list_brackets_copy_on_existing_fence": [
+      "test host::spans::sampled_lists::tests::sampled_title_list_brackets_copy_on_existing_fence ... Verified title list timestamps (12288 ticks) surrounding 4096 unchanged bytes",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 542 filtered out; finished in 0.26s"
+    ]
+  }
+}
