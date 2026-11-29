@@ -1,0 +1,410 @@
+--- a/crates/victory-gpu/src/host.rs
++++ b/crates/victory-gpu/src/host.rs
+@@ -9315,15 +9315,17 @@
+         const FEW: usize = 256;
+         let mut spans = spans;
+         let many = spans.len() > FEW;
++        let early_snapshot = (!many).then(crate::watch::front_snapshot::snapshot).flatten();
+         if !many {
+             let all = spans.len();
+-            spans.retain(|(shadow, from, to)| !shadow.nothing_new(*from, *to - *from));
++            spans.retain(|(shadow, from, to)| !shadow.nothing_with_front(early_snapshot.as_ref(),*from,*to-*from));
+             FLUSHES[2].fetch_add((all - spans.len()) as u64, Ordering::Relaxed);
+         }
+         let ahead = spans.len() > 1;
+         if ahead {
+             crate::watch::ask_ahead(spans.iter().filter(|r| r.0.asked_ahead()).map(|r| (r.1, r.2)));
+         }
++        let worker_snapshot = many.then(crate::watch::front_snapshot::snapshot).flatten();
+         FLUSHES[3].fetch_add(spans.len() as u64, Ordering::Relaxed);
+         crate::shadow::wide_each(spans.len() + due.len(), move |i| {
+             // The textures first: they are the longer pieces.
+@@ -9332,7 +9334,7 @@
+                 return;
+             };
+             let (shadow, from, to) = &spans[i];
+-            if many && shadow.nothing_new(*from, *to - *from) {
++            if many && shadow.nothing_with_front(worker_snapshot.as_ref(),*from,*to-*from) {
+                 FLUSHES[2].fetch_add(1, Ordering::Relaxed);
+                 return;
+             }
+@@ -10208,6 +10210,7 @@
+         crate::shadow::back_line(frames);
+         submit_split_line(frames);
+         buffer_clock::line();
++        crate::watch::front_snapshot::line();
+         fresh_open_line(frames);
+         crate::heap_marks::line(frames);
+         #[cfg(feature = "diagnostics")]
+--- a/crates/victory-gpu/src/shadow.rs
++++ b/crates/victory-gpu/src/shadow.rs
+@@ -4564,6 +4564,10 @@
+     /// nothing, and knows it without asking anything
+     /// (`crate::watch::nothing_new`). `false` if it would have to ask.
+     pub(crate) fn nothing_new(&self, address: usize, len: usize) -> bool {
++        self.nothing_with_front(None,address,len)
++    }
++
++    pub(crate) fn nothing_with_front(&self, snapshot: Option<&crate::watch::front_snapshot::Snapshot>, address: usize, len: usize) -> bool {
+         if self.place.is_some() {
+             return true;
+         }
+@@ -4580,7 +4584,7 @@
+             return false;
+         }
+         let copied = self.copied.lock().unwrap_or_else(|e| e.into_inner());
+-        let same = crate::watch::nothing_new(from, to, start / PAGE, &copied.pages, copied.covering_stamp(from, to));
++        let same = crate::watch::nothing_with_front(snapshot,from,to,start / PAGE,&copied.pages,copied.covering_stamp(from,to));
+         #[cfg(feature = "diagnostics")]
+         if same {
+             use crate::copystat::{C, add};
+--- a/crates/victory-gpu/src/watch.rs
++++ b/crates/victory-gpu/src/watch.rs
+@@ -54,10 +54,29 @@
+     *ON.get_or_init(|| std::env::var_os("VICTORY_PAGE_PARTS").is_none_or(|v| v != "0"))
+ }
+ 
++pub(crate) mod front_snapshot;
++
+ impl Journal {
++    // Only replacement or retirement of coverage invalidates a saved coverage list.
++    // Ordinary journal writes publish their exact page versions independently.
++    fn replace_coverage(&mut self, ranges: Vec<(usize, usize)>) -> Vec<(usize, usize)> {
++        if !self.ahead.is_empty() || !ranges.is_empty() {
++            front_snapshot::coverage_changed();
++        }
++        std::mem::replace(&mut self.ahead, ranges)
++    }
++
++    fn clear_coverage(&mut self) {
++        if !self.ahead.is_empty() {
++            front_snapshot::coverage_changed();
++            self.ahead.clear();
++        }
++    }
++
+     /// Page `page` was found written by asking `now`: the parts in `parts`
+     /// (a bit each). The asking that found it written before (0: none).
+     fn note(&mut self, page: usize, parts: u16, now: u64) -> u64 {
++        if self.global { front_snapshot::record(page,now); }
+         let before = self.written.insert(page, now).unwrap_or(0);
+         if parts == WHOLE || !parts_on() {
+             self.parts.remove(&page);
+@@ -119,6 +138,7 @@
+ }
+ 
+ struct Journal {
++    global: bool,
+     /// Page number РІвЂ вЂ™ the asking that last found it written.
+     written: BTreeMap<usize, u64>,
+     /// The same for each of a page's sixteen parts ([`KERNEL_PAGE`]), where
+@@ -143,6 +163,7 @@
+ /// the submitting thread, and one in six of those at the six threads beside
+ /// it, found it waiting for that lock (run pooloff1).
+ static JOURNAL: RwLock<Journal> = RwLock::new(Journal {
++    global: true,
+     written: BTreeMap::new(),
+     parts: std::collections::HashMap::with_hasher(std::hash::BuildHasherDefault::new()),
+     ahead: Vec::new(),
+@@ -157,11 +178,25 @@
+     waited(1, || JOURNAL.read().unwrap_or_else(|e| e.into_inner()))
+ }
+ 
+-fn journal_mut() -> std::sync::RwLockWriteGuard<'static, Journal> {
+-    if let Ok(j) = JOURNAL.try_write() {
+-        return j;
+-    }
+-    waited(2, || JOURNAL.write().unwrap_or_else(|e| e.into_inner()))
++struct JournalWrite(std::sync::RwLockWriteGuard<'static,Journal>);
++impl std::ops::Deref for JournalWrite {
++    type Target=Journal;
++    fn deref(&self)->&Journal { &self.0 }
++}
++impl std::ops::DerefMut for JournalWrite {
++    fn deref_mut(&mut self)->&mut Journal { &mut self.0 }
++}
++impl Drop for JournalWrite {
++    fn drop(&mut self) { front_snapshot::REVISION.fetch_add(1,std::sync::atomic::Ordering::SeqCst); }
++}
++fn journal_mut()->JournalWrite {
++    let lock=match JOURNAL.try_write() {
++        Ok(write)=>write,
++        Err(std::sync::TryLockError::Poisoned(e))=>e.into_inner(),
++        Err(std::sync::TryLockError::WouldBlock)=>waited(2,|| JOURNAL.write().unwrap_or_else(|e|e.into_inner())),
++    };
++    front_snapshot::REVISION.fetch_add(1,std::sync::atomic::Ordering::SeqCst);
++    JournalWrite(lock)
+ }
+ 
+ /// Since the last line: waits and nanoseconds of waiting, of all threads, for
+@@ -368,7 +403,7 @@
+     note_hot(&written);
+     let mut j = journal_mut();
+     j.ahead_asked = next_asking();
+-    j.ahead = asked;
++    j.replace_coverage(asked);
+     let now = j.ahead_asked;
+     for (page, parts) in written {
+         j.note(page, parts, now);
+@@ -515,7 +550,7 @@
+ pub(crate) fn ask_ahead_done() {
+     let mut j = journal_mut();
+     if !j.kept {
+-        j.ahead.clear();
++        j.clear_coverage();
+     }
+ }
+ 
+@@ -561,7 +596,7 @@
+     let _all = Asking::hold_all();
+     let mut ahead = {
+         let mut j = journal_mut();
+-        std::mem::take(&mut j.ahead)
++        j.replace_coverage(Vec::new())
+     };
+     let indexed = ahead.len();
+     // `ask_ahead` leaves a range that lies alone to `writes`, which asks
+@@ -595,7 +630,7 @@
+         j.note(page, parts, now);
+     }
+     j.kept = !ahead.is_empty();
+-    j.ahead = ahead;
++    j.replace_coverage(ahead);
+ }
+ 
+ /// The submission's one asking stands no longer: its refreshes are done,
+@@ -604,7 +639,7 @@
+     let mut j = journal_mut();
+     if j.kept {
+         j.kept = false;
+-        j.ahead.clear();
++        j.clear_coverage();
+     }
+ }
+ 
+@@ -790,13 +825,18 @@
+ /// taken whole, or 0) does not hold, as [`writes`] would answer with nothing
+ /// asked: the submission's asking covers the range, or its blocks are known
+ /// by their bits. `false` if something would have to be asked.
+-pub(crate) fn nothing_new(start: usize, end: usize, base: usize, copied: &[u64], ranged: u64) -> bool {
++pub(crate) fn nothing_with_front(snapshot: Option<&front_snapshot::Snapshot>,start: usize,end: usize,base: usize,copied: &[u64],ranged:u64)->bool {
+     let (first, last) = (start / PAGE, end.div_ceil(PAGE));
+     // The bits first, then the journal, as in `writes`.
+     let known = published(start, end);
+     #[cfg(feature = "diagnostics")]
+     if known {
+         crate::faultbook::note(crate::faultbook::What::Known, first, last, 1);
++    }
++    if let Some(snap) = snapshot
++        && let Some(taken) = first.checked_sub(base).and_then(|from| copied.get(from..last-base))
++        && let Some(result) = front_snapshot::check(snap,first,last,taken,ranged,known) {
++        return result;
+     }
+     let j = journal();
+     if !known && !covers(&j.ahead, first, last) {
+@@ -3281,6 +3321,7 @@
+     #[test]
+     fn the_parts_of_a_page_written_since_it_was_taken() {
+         let mut j = Journal {
++            global: false,
+             written: BTreeMap::new(),
+             parts: std::collections::HashMap::with_hasher(std::hash::BuildHasherDefault::new()),
+             ahead: Vec::new(),
+--- /dev/null
++++ b/crates/victory-gpu/src/watch/front_snapshot.rs
+@@ -0,0 +1,195 @@
++//! Read-only view of the page journal used by a wide front refresh.
++use std::sync::OnceLock;
++use std::sync::atomic::{
++    AtomicBool, AtomicU64,
++    Ordering::{Acquire, Relaxed, SeqCst},
++};
++
++const BLOCK_BITS: usize = 10;
++const MID_BITS: usize = 6;
++const ROOT_LEN: usize = 1 << 15;
++const BLOCK_LEN: usize = 1 << BLOCK_BITS;
++const MID_LEN: usize = 1 << MID_BITS;
++type Leaf = Box<[AtomicU64]>;
++type Middle = Box<[OnceLock<Leaf>]>;
++struct Versions([OnceLock<Middle>; ROOT_LEN]);
++
++impl Versions {
++    const fn new() -> Self {
++        Self([const { OnceLock::new() }; ROOT_LEN])
++    }
++
++    fn record(&self, page: usize, now: u64) {
++        let Some(root) = self.0.get(page >> (BLOCK_BITS + MID_BITS)) else {
++            return;
++        };
++        let middle = root.get_or_init(|| (0..MID_LEN).map(|_| OnceLock::new()).collect());
++        let leaf =
++            middle[(page >> BLOCK_BITS) % MID_LEN].get_or_init(|| (0..BLOCK_LEN).map(|_| AtomicU64::new(0)).collect());
++        // Overestimating the newest write may cause a fallback; it cannot hide a write.
++        leaf[page % BLOCK_LEN].fetch_max(now, SeqCst);
++    }
++
++    fn covers(&self, first: usize, last: usize, copied: &[u64], ranged: u64) -> Option<bool> {
++        if first >= last || last > ROOT_LEN * MID_LEN * BLOCK_LEN || last - first != copied.len() {
++            return None;
++        }
++        if ranged == 0 && copied.contains(&0) {
++            return Some(false);
++        }
++        let mut at = first;
++        while at < last {
++            let stop = ((at / BLOCK_LEN + 1) * BLOCK_LEN).min(last);
++            let leaf = self.0[at >> (BLOCK_BITS + MID_BITS)]
++                .get()
++                .and_then(|m| m[(at >> BLOCK_BITS) % MID_LEN].get());
++            if let Some(leaf) = leaf {
++                for page in at..stop {
++                    if leaf[page % BLOCK_LEN].load(Acquire) > copied[page - first].max(ranged) {
++                        return Some(false);
++                    }
++                }
++            }
++            at = stop;
++        }
++        Some(true)
++    }
++}
++
++static VERSIONS: Versions = Versions::new();
++pub(super) static REVISION: AtomicU64 = AtomicU64::new(0);
++static COVERAGE_REVISION: AtomicU64 = AtomicU64::new(0);
++
++pub(super) fn coverage_changed() {
++    COVERAGE_REVISION.fetch_add(1, SeqCst);
++}
++
++static FAST: AtomicBool = AtomicBool::new(false);
++
++pub(super) fn record(page: usize, now: u64) {
++    VERSIONS.record(page, now);
++}
++
++pub(crate) struct Snapshot {
++    revision: u64,
++    ranges: Vec<(usize, usize)>,
++}
++
++pub(crate) fn snapshot() -> Option<Snapshot> {
++    if !FAST.load(Relaxed) {
++        return None;
++    }
++    let j = super::journal();
++    Some(Snapshot {
++        revision: COVERAGE_REVISION.load(SeqCst),
++        ranges: j.ahead.clone(),
++    })
++}
++
++static COUNTS: [AtomicU64; 6] = [const { AtomicU64::new(0) }; 6];
++thread_local! { static LOCAL: std::cell::Cell<[u8;6]> = const { std::cell::Cell::new([0;6]) }; }
++fn count(category: usize) {
++    LOCAL.with(|cell| {
++        let mut amounts = cell.get();
++        amounts[category] = amounts[category].wrapping_add(1);
++        if amounts[category] == 0 {
++            COUNTS[category].fetch_add(256, Relaxed);
++        }
++        cell.set(amounts);
++    });
++}
++
++pub(super) fn check(
++    snap: &Snapshot,
++    first: usize,
++    last: usize,
++    copied: &[u64],
++    ranged: u64,
++    known: bool,
++) -> Option<bool> {
++    let version = REVISION.load(SeqCst);
++    if version & 1 != 0 {
++        count(2);
++        return None;
++    }
++    if !known {
++        if snap.revision != COVERAGE_REVISION.load(SeqCst) {
++            count(3);
++            return None;
++        }
++        if !super::covers(&snap.ranges, first, last) {
++            count(4);
++            return None;
++        }
++    }
++    let answer = VERSIONS.covers(first, last, copied, ranged);
++    if REVISION.load(SeqCst) != version {
++        count(2);
++        return None;
++    }
++    count(match answer { Some(true) => 0, Some(false) => 1, None => 5 });
++    answer
++}
++
++pub(crate) fn line() {
++    static BLOCK: AtomicU64 = AtomicU64::new(0);
++    let cell = std::env::var_os("VICTORY_FRAME_CSV")
++        .is_some_and(|p| std::path::Path::new(&p).with_file_name("cell-begin-ms.txt").is_file());
++    if !cell {
++        return;
++    }
++    let block = BLOCK.fetch_add(1, Relaxed);
++    let next = [false, true, true, false, true, false, false, true][block as usize % 8];
++    let previous = FAST.swap(next, Relaxed);
++    let [clean, dirty, writer, expired, uncovered, unsupported] = std::array::from_fn(|i| COUNTS[i].load(Relaxed));
++    let fallback = writer + expired + uncovered + unsupported;
++    tracing::info!(target: "victory_gpu::host::slow_refresh", block, previous=usize::from(previous),
++        next=usize::from(next), clean, dirty, fallback, writer, expired, uncovered, unsupported, "front journal crossover");
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    #[test]
++    fn front_snapshot_checks_epochs_across_leaf_boundaries() {
++        static TABLE: Versions = Versions::new();
++        let first = BLOCK_LEN - 1;
++        assert_eq!(TABLE.covers(first, first + 3, &[0, 1, 1], 0), Some(false));
++        assert_eq!(TABLE.covers(first, first + 3, &[0, 1, 1], 5), Some(true));
++        TABLE.record(first + 1, 9);
++        TABLE.record(first + 1, 7);
++        assert_eq!(TABLE.covers(first, first + 3, &[5, 8, 5], 0), Some(false));
++        assert_eq!(TABLE.covers(first, first + 3, &[5, 9, 5], 0), Some(true));
++        assert_eq!(TABLE.covers(first, first + 3, &[0, 0, 0], 9), Some(true));
++        assert_eq!(TABLE.covers(first, first + 3, &[1, 2], 0), None);
++        assert_eq!(
++            TABLE.covers(
++                ROOT_LEN * MID_LEN * BLOCK_LEN,
++                ROOT_LEN * MID_LEN * BLOCK_LEN + 1,
++                &[9],
++                9
++            ),
++            None
++        );
++    }
++    #[test]
++    fn front_snapshot_rejects_old_coverage_and_active_writer() {
++        let stamp = COVERAGE_REVISION.load(SeqCst);
++        let snap = Snapshot {
++            revision: stamp,
++            ranges: vec![(7, 9)],
++        };
++        assert_eq!(check(&snap, 7, 8, &[u64::MAX], u64::MAX, false), Some(true));
++        {
++            let mut writer = super::super::journal_mut();
++            writer.note(7, super::super::WHOLE, 10);
++            assert_eq!(check(&snap, 7, 8, &[12], 12, true), None);
++        }
++        assert_eq!(check(&snap, 7, 8, &[8], 8, false), Some(false));
++        assert_eq!(check(&snap, 7, 8, &[12], 12, false), Some(true));
++        let original = super::super::journal_mut().replace_coverage(vec![(11,15)]);
++        assert_eq!(check(&snap, 7, 8, &[12], 12, false), None);
++        assert_eq!(check(&snap, 7, 8, &[12], 12, true), Some(true));
++        super::super::journal_mut().replace_coverage(original);
++    }
++}

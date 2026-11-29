@@ -1,0 +1,31 @@
+{
+  "gputime": {
+    "start_image": "1795978082060.jpg",
+    "end_image": "1795978109367.jpg",
+    "seconds": 27.307,
+    "presents": 382,
+    "fps": 13.989087047277255,
+    "p95_ms": 108.003,
+    "five_second_fps": [
+      14.2,
+      14.2,
+      15.2,
+      13.0,
+      13.2
+    ]
+  },
+  "coveragegen": {
+    "start_image": "1795982625211.jpg",
+    "end_image": "1795982646010.jpg",
+    "seconds": 20.799,
+    "presents": 247,
+    "fps": 11.87557094091062,
+    "p95_ms": 131.42,
+    "five_second_fps": [
+      12.0,
+      13.6,
+      12.4,
+      9.6
+    ]
+  }
+}
