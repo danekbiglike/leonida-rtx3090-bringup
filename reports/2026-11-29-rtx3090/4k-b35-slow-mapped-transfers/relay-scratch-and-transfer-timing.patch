@@ -1,0 +1,140 @@
+--- a/crates/victory-gpu/src/shadow.rs
++++ b/crates/victory-gpu/src/shadow.rs
+@@ -4134,11 +4134,15 @@
+         if !crate::host::read_into((start + at) as *const u8, title) {
+             return 0;
+         }
+-        let was = title.clone();
+-        if !merge_piece(now, held, title) {
+-            return 0;
+-        }
+-        put_changed(start + at, &was, title)
++        thread_local! {
++            static PREVIOUS: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
++        }
++        PREVIOUS.with_borrow_mut(|previous| {
++            previous.clear();
++            previous.extend_from_slice(title);
++            if !merge_piece(now, held, title) { return 0; }
++            put_changed(start + at, previous, title)
++        })
+     }
+ 
+     /// The 64 KiB pieces (cut at multiples of 64 KiB of title memory) of
+@@ -4899,22 +4903,43 @@
+             /// A page of title memory, as read.
+             static TITLE: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
+         }
++        // The route showed multi-second pauses on transfers of a few hundred KiB.
++        let start_time = (to - from >= 128 << 10).then(std::time::Instant::now);
++        let elapsed = || start_time.map_or(0, |t| t.elapsed().as_nanos() as u64);
++        let report = |kind: &str, stages: [u64; 5]| {
++            let total = elapsed();
++            if total >= 20_000_000 {
++                let [setup, read, diff, apply, publish] = stages.map(|n| n / 1000);
++                tracing::info!(target: "victory_gpu::host::slow_transfer", windows_thread = crate::host::thread_id(),
++                    span_bytes = to - from, kind, elapsed_us = total / 1000, setup_us = setup,
++                    read_title_us = read, find_words_us = diff, apply_words_us = apply, publish_us = publish,
++                    "slow individual transfer");
++            }
++        };
+         let Some(card) = self.card.as_ref().filter(|_| self.changes_only.load(Ordering::Relaxed) || send_changed()) else {
+             if known && self.card.is_some() && self.landing.load(Ordering::Acquire) && land_echo() && !crate::host::upcheck::on() {
+-                return self.take_landed(from, to);
+-            }
+-            return self.copy(from, to);
++                let bytes = self.take_landed(from, to);
++                report("landed", [0; 5]);
++                return bytes;
++            }
++            let bytes = self.copy(from, to);
++            report("plain", [0; 5]);
++            return bytes;
+         };
+         let whole = !known && card.before.lock().unwrap_or_else(|e| e.into_inner()).is_none();
+         let start = self.start as usize;
++        let mut stages = [0u64; 5];
+         TITLE.with_borrow_mut(|title| {
+             title.resize(PAGE, 0);
++            stages[0] = elapsed();
+             let mut at = from;
+             while at < to {
+                 let n = (PAGE - at % PAGE).min(to - at);
+                 let title = &mut title[..n];
+                 // (Pages that are not there read as zeros.)
++                let began = elapsed();
+                 crate::host::copy_mapped(title.as_mut_ptr(), at as *const u8, n, false);
++                let read = elapsed();
+                 // SAFETY: inside the mapping of the copy's CPU side, which
+                 // nothing else reads or writes there (the card copies from
+                 // it): no shader's range holds it, and the parts of a
+@@ -4922,10 +4947,12 @@
+                 let held = unsafe { std::slice::from_raw_parts_mut(self.data.add(at - start), n) };
+                 let was = crate::host::upcheck::on().then(|| held.to_vec());
+                 let runs = if whole { vec![(0, n)] } else { word_runs(at, held, title) };
++                let diff = elapsed();
+                 for &(a, len) in &runs {
+                     held[a..a + len].copy_from_slice(&title[a..a + len]);
+                     self.changed(at - start + a, at - start + a + len);
+                 }
++                let applied = elapsed();
+                 self.card_changed_runs(runs.iter().map(|&(a, len)| (at - start + a, at - start + a + len)));
+                 if let Some(was) = was {
+                     crate::host::upcheck::note(self.id, at - start, &was, held);
+@@ -4936,9 +4963,16 @@
+                 }
+                 SEND[2].fetch_add(runs.iter().map(|r| r.1 as u64).sum(), Ordering::Relaxed);
+                 SEND[3].fetch_add(runs.len() as u64, Ordering::Relaxed);
++                if start_time.is_some() {
++                    stages[1] += read - began;
++                    stages[2] += diff - read;
++                    stages[3] += applied - diff;
++                    stages[4] += elapsed() - applied;
++                }
+                 at += n;
+             }
+         });
++        report("changed words", stages);
+         to - from
+     }
+ 
+@@ -4946,6 +4980,7 @@
+     fn copy(&self, from: usize, to: usize) -> usize {
+         let (start, end) = (self.start as usize, (self.start + self.len) as usize);
+         let (from, to) = (from.max(start), to.min(end));
++        let timer = (to.saturating_sub(from) >= 128 << 10).then(std::time::Instant::now);
+         // SAFETY: inside the mapping (`from` and `to` are within the buffer).
+         let at = unsafe { self.data.add(from - start) };
+         if self.card.is_some() && from < to && crate::host::upcheck::on() {
+@@ -4959,8 +4994,17 @@
+             crate::host::copy_mapped(at, from as *const u8, to - from, false);
+         }
+         // After the bytes are in: a snapshot taken meanwhile is not current.
++        let moved = timer.map(|t| t.elapsed());
+         self.changed(from - start, to - start);
+         self.card_changed(from - start, to - start);
++        if let (Some(t), Some(moved)) = (timer, moved) {
++            let total = t.elapsed();
++            if total.as_millis() >= 20 {
++                tracing::info!(target: "victory_gpu::host::slow_transfer", windows_thread = crate::host::thread_id(),
++                    span_bytes = to - from, elapsed_us = total.as_micros() as u64, move_us = moved.as_micros() as u64,
++                    publish_us = (total - moved).as_micros() as u64, "slow plain transfer");
++            }
++        }
+         to - from
+     }
+ 
+--- a/crates/victory-gpu/src/host.rs
++++ b/crates/victory-gpu/src/host.rs
+@@ -9318,7 +9318,10 @@
+         }
+         // The time counted is the time it took, not the threads' sum.
+         let took = started.elapsed().as_micros() as u64;
+-        let summed = [0, 2].map(|i| PREPARING[i].load(Ordering::Relaxed)).iter().zip(before).map(|(now, was)| now.saturating_sub(was)).collect::<Vec<_>>();
++        let summed = [
++            PREPARING[0].load(Ordering::Relaxed).saturating_sub(before[0]),
++            PREPARING[2].load(Ordering::Relaxed).saturating_sub(before[1]),
++        ];
+         PREPARING[2].fetch_sub(summed[1], Ordering::Relaxed);
+         PREPARING[0].fetch_sub(summed[0], Ordering::Relaxed);
+         PREPARING[0].fetch_add(took, Ordering::Relaxed);
