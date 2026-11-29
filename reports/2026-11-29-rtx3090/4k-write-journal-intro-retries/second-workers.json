@@ -1,0 +1,36 @@
+[
+  {
+    "segment": "intro",
+    "end_relative_s": 334.473,
+    "wall_s": 74.1022,
+    "transfer_s": 74.1022,
+    "copied_bytes": 196608,
+    "complete_sampler_intervals": 71,
+    "covered_seconds": 73.3506,
+    "intervals_reporting_worker_cpu": 0,
+    "reported_user_cpu_s": 0.0,
+    "reported_kernel_cpu_s": 0.0,
+    "worker_name": "victory-wide-4",
+    "observed_thread_states": {
+      "Wait / Executive": 97
+    },
+    "busiest_threads": [
+      {
+        "name": "(unnamed)",
+        "cpu_s": 73.0625
+      },
+      {
+        "name": "(unnamed)",
+        "cpu_s": 3.3281
+      },
+      {
+        "name": "(unnamed)",
+        "cpu_s": 3.2344
+      },
+      {
+        "name": "D3D Background Thread 2",
+        "cpu_s": 3.0469
+      }
+    ]
+  }
+]

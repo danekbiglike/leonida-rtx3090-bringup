@@ -1,0 +1,9 @@
+{
+  "outcome": "Unhandled access violation before the photographed route",
+  "cell_marker": false,
+  "memory_samples": 462,
+  "max_resident_gib": 8.0,
+  "min_free_physical_gib": 4.895,
+  "min_system_commit_headroom_gib": 21.22,
+  "time_between_last_present_and_final_memory_sample_s": 126.672
+}

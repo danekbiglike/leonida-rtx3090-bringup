@@ -1,0 +1,199 @@
+--- a/crates/victory-gpu/src/watch.rs
++++ b/crates/victory-gpu/src/watch.rs
+@@ -688,16 +688,21 @@
+     covers(prefix, first, last) || tail.iter().any(|&(start, end)| start <= first && last <= end)
+ }
+ 
+-/// What [`writes`] would say of `[start, end)` from the journal alone, if
+-/// the range lies in one asked ahead ([`ask_ahead`], [`ask_once`]): the
+-/// pages written since tracking began and the asking that last found each
+-/// written, with the number of the asking that stands (as [`writes`] gives
+-/// it). `None` if the kernel would have to be asked.
+-pub(crate) fn asked(start: usize, end: usize) -> Option<(u64, Vec<(usize, u64)>)> {
++static SUMMARY_COUNTS: [std::sync::atomic::AtomicU64; 4] = [const { std::sync::atomic::AtomicU64::new(0) }; 4];
++
++pub(crate) fn summary_counts() -> [u64; 4] {
++    SUMMARY_COUNTS.each_ref().map(|n| n.load(std::sync::atomic::Ordering::Relaxed))
++}
++
++/// Answer from an already-queried range while its page records remain locked.
++pub(crate) fn asked_any(start: usize, end: usize, mut stale: impl FnMut(usize, u64) -> bool) -> Option<bool> {
+     let (first, last) = (start / PAGE, end.div_ceil(PAGE));
+     let j = journal();
+     covers(&j.ahead, first, last)
+-        .then(|| (j.ahead_asked, j.written.range(first..last).map(|(&p, &w)| (p, w)).collect()))
++        .then(|| {
++            SUMMARY_COUNTS[3].fetch_add(1, std::sync::atomic::Ordering::Relaxed);
++            j.written.range(first..last).any(|(&page, &stamp)| stale(page, stamp))
++        })
+ }
+ 
+ /// The pages of `[start, end)` (whole pages) as last written, for pages
+@@ -706,6 +711,29 @@
+ /// kernel just reported. `None` if the memory is not write-watched (nor,
+ /// with `guarded`, view memory, which is then guarded).
+ pub(crate) fn writes(start: usize, end: usize, guarded: bool) -> Option<(u64, Vec<(usize, u64)>)> {
++    writes_with(start, end, guarded, |pages| pages.map(|(&p, &w)| (p, w)).collect())
++}
++
++/// Texture refresh only needs to know if any page is newer than its last observation.
++/// Based on ghptc's VIctory-NVIDIA pull request 2795.
++pub(crate) fn writes_since(start: usize, end: usize, guarded: bool, since: u64) -> Option<(u64, bool)> {
++    let visited = std::cell::Cell::new(0u64);
++    let result = writes_with(start, end, guarded, |mut pages| pages.any(|(_, &w)| {
++        visited.set(visited.get() + 1);
++        w > since
++    }));
++    if let Some((_, changed)) = result {
++        for (total, count) in SUMMARY_COUNTS[..3].iter().zip([1, visited.get(), u64::from(changed)]) {
++            total.fetch_add(count, std::sync::atomic::Ordering::Relaxed);
++        }
++    }
++    result
++}
++
++fn writes_with<T>(
++    start: usize, end: usize, guarded: bool,
++    project: impl Fn(std::collections::btree_map::Range<'_, usize, u64>) -> T,
++) -> Option<(u64, T)> {
+     // Guarding asks Windows about the pages and protects them: a lazy view
+     // is none to it yet. (Not so a view in the books alone, which is
+     // guarded there: [`use_soft_views`].)
+@@ -713,7 +741,7 @@
+         materialize(start, end.saturating_sub(start));
+     }
+     let (first, last) = (start / PAGE, end.div_ceil(PAGE));
+-    let of = |j: &Journal| -> Vec<(usize, u64)> { j.written.range(first..last).map(|(&p, &w)| (p, w)).collect() };
++    let of = |j: &Journal| project(j.written.range(first..last));
+     // Asked ahead with the submission's other ranges: the journal has it.
+     let ahead = |j: &Journal| covers(&j.ahead, first, last).then(|| (j.ahead_asked, of(j)));
+     if let Some(known) = ahead(&journal()) {
+@@ -3339,6 +3367,15 @@
+         let (later, again) = writes(p + PAGE, p + 2 * PAGE, false).expect("watched");
+         assert!(later > now);
+         assert_eq!(new(again), [(p / PAGE + 1, now)]);
++        assert_eq!(writes_since(start, end, false, none).map(|(_, changed)| changed), Some(true));
++        assert_eq!(writes_since(start, end, false, now).map(|(_, changed)| changed), Some(false));
++        assert_eq!(writes_since(start, p + PAGE, false, none).map(|(_, changed)| changed), Some(false));
++        // The journal still reports a write to a later reader when a summary saw it first.
++        unsafe { ((p + 2 * PAGE + 8) as *mut u8).write(2) };
++        let (summary, changed) = writes_since(start, end, false, later).expect("watched");
++        assert!(changed);
++        let (_, observed) = writes(start, end, false).expect("watched");
++        assert_eq!(observed.into_iter().filter(|&(_, w)| w > later).collect::<Vec<_>>(), [(p / PAGE + 2, summary)]);
+         let mut plain = vec![0u8; PAGE];
+         assert!(
+             writes(
+--- a/crates/victory-gpu/src/texture.rs
++++ b/crates/victory-gpu/src/texture.rs
+@@ -1449,8 +1449,8 @@
+         if alone && !exact && last.hash.is_some() {
+             return 0;
+         }
+-        if !alone && let Some((now, written)) = waited(1, || crate::watch::writes(start, start + size, false)) {
+-            if !exact && last.asked != 0 && written.iter().all(|&(_, w)| w <= last.asked) {
++        if !alone && let Some((now, changed)) = waited(1, || crate::watch::writes_since(start, start + size, false, last.asked)) {
++            if !exact && last.asked != 0 && !changed {
+                 return 0;
+             }
+             last.asked = now;
+@@ -1479,10 +1479,10 @@
+         let mut blind = false;
+         if !alone
+             && *GUARD.get_or_init(|| std::env::var_os("VICTORY_TEXTURE_GUARD").is_none_or(|v| v != "0"))
+-            && let Some((now, written)) = waited(1, || crate::watch::writes(start, start + size, true))
++            && let Some((now, changed)) = waited(1, || crate::watch::writes_since(start, start + size, true, last.asked))
+         {
+             const HASH_EVERY: u64 = 8;
+-            let unwritten = last.asked != 0 && written.iter().all(|&(_, w)| w <= last.asked);
++            let unwritten = last.asked != 0 && !changed;
+             last.asked = now;
+             let frame = crate::frame::current();
+             let turn = frame
+--- a/crates/victory-gpu/src/shadow.rs
++++ b/crates/victory-gpu/src/shadow.rs
+@@ -3358,16 +3358,18 @@
+ /// shaders read zeros there (fxceless/victory-fork#206: missing geometry
+ /// with `VICTORY_LATE_WAIT`/`VICTORY_RELAY`).
+ fn stale_pages_in(base: usize, copied: &[u64], a: usize, e: usize, written: &[(usize, u64)]) -> Vec<usize> {
+-    (a / PAGE..e.div_ceil(PAGE))
+-        .filter(|&page| page >= base)
+-        .filter(|&page| match copied.get(page - base) {
+-            None => false,
+-            Some(0) => true,
+-            Some(&at) => written
+-                .binary_search_by_key(&page, |&(p, _)| p)
+-                .is_ok_and(|i| written[i].1 > at),
+-        })
+-        .collect()
++    let first = (a / PAGE).max(base);
++    let past = e.div_ceil(PAGE).min(base.saturating_add(copied.len()));
++    if first >= past { return Vec::new(); }
++    let mut w = written.partition_point(|&(page, _)| page < first);
++    (first..past).filter(|&page| {
++        let previous = copied[page - base];
++        let newer = match written.get(w) {
++            Some(&(p, stamp)) if page == p => { w += 1; stamp > previous }
++            _ => false,
++        };
++        previous == 0 || newer
++    }).collect()
+ }
+ 
+ /// `runs` (from, to, whether the copy held it before), cut in those of pages
+@@ -3490,6 +3492,27 @@
+         assert_eq!(stale_pages_in(base, &copied, at(0x101) + 8, at(0x101) + 16, &[]), [0x101]);
+         assert!(stale_pages_in(base, &copied, at(0x104), at(0x106), &[(0x104, 9)]).is_empty());
+     }
++
++    #[test]
++    fn ordered_page_walk_matches_reference_for_partial_and_unseen_pages() {
++        let base = 8usize;
++        for period in [1, 2, 7, 47, 81] {
++            let copied: Vec<_> = (0..67).map(|p| ((p * 7) % 19) as u64).collect();
++            let written: Vec<_> = (0..90).filter(|p| p % period == 0).map(|p| (p, (p % 23) as u64)).collect();
++            for first in 0..82 {
++                for count in [0, 1, 2, 17, 90] {
++                    let a = first * PAGE + 17;
++                    let e = (first + count) * PAGE + 61;
++                    let expect: Vec<_> = (a / PAGE..e.div_ceil(PAGE)).filter(|&p| {
++                        p.checked_sub(base).and_then(|off| copied.get(off)).is_some_and(|&last| {
++                            last == 0 || written.iter().any(|&(k, seen)| k == p && seen > last)
++                        })
++                    }).collect();
++                    assert_eq!(stale_pages_in(base, &copied, a, e, &written), expect);
++                }
++            }
++        }
++    }
+ }
+ 
+ /// Copies of windows outside buffers let go since the start, and their
+@@ -4311,9 +4334,13 @@
+         }
+         let base = start / PAGE;
+         let copied = self.copied.lock().unwrap_or_else(|e| e.into_inner());
+-        busy.into_iter().any(|(a, e)| match crate::watch::asked(a, e) {
+-            Some((_, written)) => !stale_pages_in(base, &copied.pages, a, e, &written).is_empty(),
+-            None => true,
++        busy.into_iter().any(|(a, e)| {
++            let first = (a / PAGE).saturating_sub(base).min(copied.pages.len());
++            let past = e.div_ceil(PAGE).saturating_sub(base).min(copied.pages.len());
++            // An unobserved page requires a refresh even without a journal entry.
++            copied.pages[first..past].contains(&0) || crate::watch::asked_any(a, e, |page, stamp| {
++                page.checked_sub(base).and_then(|p| copied.pages.get(p)).is_some_and(|&old| stamp > old)
++            }).unwrap_or(true)
+         })
+     }
+ 
+--- a/crates/victory-gpu/src/host.rs
++++ b/crates/victory-gpu/src/host.rs
+@@ -10182,6 +10182,8 @@
+         spans::line(frames);
+         crate::shadow::back_line(frames);
+         submit_split_line(frames);
++        let [textures, examined, changed, flight_ranges] = crate::watch::summary_counts();
++        tracing::info!(target: "victory_gpu::host::slow_refresh", textures, examined, changed, flight_ranges, "write journal summaries");
+         fresh_open_line(frames);
+         crate::heap_marks::line(frames);
+         #[cfg(feature = "diagnostics")]
