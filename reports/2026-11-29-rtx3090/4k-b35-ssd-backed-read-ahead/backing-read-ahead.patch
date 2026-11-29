@@ -1,0 +1,157 @@
+--- a/crates/victory-hle/src/modules/xmem.rs
++++ b/crates/victory-hle/src/modules/xmem.rs
+@@ -32,6 +32,7 @@
+ 
+ use crate::{HleModule, hle_export};
+ mod ssd_pool;
++mod backing_hint;
+ 
+ const MIB: usize = 1 << 20;
+ 
+@@ -2649,7 +2650,10 @@
+     let found = {
+         let lazy = LAZY.read().unwrap_or_else(|e| e.into_inner());
+         match lazy.range(..=at).next_back().filter(|(base, view)| at < **base + view.0) {
+-            Some((&base, (size, slice))) => Ok((base, *size, slice.clone())),
++            Some((&base, (size, slice))) => {
++                backing_hint::consider(&lazy, at, len, base, *size, slice);
++                Ok((base, *size, slice.clone()))
++            }
+             None => Err(lazy.range(at..).next().map_or(len, |(&next, _)| (next - at).min(len))),
+         }
+     };
+--- /dev/null
++++ b/crates/victory-hle/src/modules/xmem/backing_hint.rs
+@@ -0,0 +1,132 @@
++//! Read ahead in the persistent host view of the SSD pool. Only consider
++//! bytes which the caller has already requested and has yet to copy.
++use super::{PAGE, Section, Slice};
++use std::collections::BTreeMap;
++use std::sync::{Arc, LazyLock};
++use std::sync::atomic::{AtomicU64, Ordering::Relaxed};
++use std::sync::mpsc::{SyncSender, sync_channel};
++use std::time::Instant;
++use windows_sys::Win32::System::Memory::{PrefetchVirtualMemory, WIN32_MEMORY_RANGE_ENTRY};
++use windows_sys::Win32::System::ProcessStatus::K32QueryWorkingSetEx;
++use windows_sys::Win32::System::Threading::{GetCurrentProcess, GetCurrentThread, SetThreadPriority, THREAD_PRIORITY_BELOW_NORMAL};
++
++const LIMIT: usize = 2 * PAGE;
++struct Request {
++    section: Arc<Section>,
++    offset: usize,
++    len: usize,
++}
++
++impl Request {
++    fn new(slice: &Slice, offset: usize, len: usize) -> Option<Self> {
++        slice.section.backing.as_ref()?;
++        let len = len.min(LIMIT);
++        let offset = slice.index.checked_mul(PAGE)?.checked_add(offset)?;
++        if len == 0 || offset.checked_add(len)? > slice.section.pages.checked_mul(PAGE)? {
++            return None;
++        }
++        Some(Self { section: slice.section.clone(), offset, len })
++    }
++
++    fn issue(&self) -> Option<(usize, bool)> {
++        let base = *self.section.window.get()?;
++        if base == 0 { return None; }
++        let addr = base.checked_add(self.offset)?;
++        let end = addr.checked_add(self.len)?;
++        let first = addr & !4095;
++        let pages = (end - first).div_ceil(4096);
++        let mut entries = [[0usize; 2]; LIMIT / 4096 + 1];
++        for (i, entry) in entries[..pages].iter_mut().enumerate() {
++            entry[0] = first + i * 4096;
++        }
++        // Working-set entries contain one pointer and one ULONG_PTR.
++        let process = unsafe { GetCurrentProcess() };
++        let ok = unsafe { K32QueryWorkingSetEx(process, entries.as_mut_ptr().cast(),
++            std::mem::size_of_val(&entries[..pages]) as u32) };
++        if ok == 0 { return None; }
++        let cold = entries[..pages].iter().filter(|row| row[1] & 1 == 0).count();
++        if cold == 0 { return Some((0, false)); }
++        let range = WIN32_MEMORY_RANGE_ENTRY { VirtualAddress: addr as *mut _, NumberOfBytes: self.len };
++        // The Arc owns the already-mapped window through the entire hint.
++        let issued = unsafe { PrefetchVirtualMemory(process, 1, &range, 0) } != 0;
++        Some((cold, issued))
++    }
++}
++
++static NEXT_MS: AtomicU64 = AtomicU64::new(0);
++static CLOCK: LazyLock<Instant> = LazyLock::new(Instant::now);
++static TRIED: AtomicU64 = AtomicU64::new(0);
++static QUEUE: LazyLock<Option<SyncSender<Request>>> = LazyLock::new(|| {
++    let (tx, rx) = sync_channel::<Request>(1);
++    std::thread::Builder::new().name("SSD pool read ahead".into()).spawn(move || {
++        unsafe { SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_BELOW_NORMAL); }
++        let (mut checked, mut cold_pages, mut issued, mut hinted_bytes, mut unavailable) = (0u64, 0usize, 0u64, 0usize, 0u64);
++        let mut last = Instant::now();
++        for request in rx {
++            match request.issue() {
++                Some((pages, sent)) => {
++                    checked += 1;
++                    cold_pages += pages;
++                    if sent { issued += 1; hinted_bytes += request.len; }
++                }
++                None => unavailable += 1,
++            }
++            if last.elapsed().as_secs() >= 5 {
++                tracing::info!(target: "victory_gpu::host::slow_refresh", attempted = TRIED.load(Relaxed),
++                    checked, cold_pages, issued, hinted_bytes, unavailable, "SSD pool read ahead");
++                last = Instant::now();
++            }
++        }
++    }).ok()?;
++    Some(tx)
++});
++
++pub(super) fn consider(views: &BTreeMap<usize, (usize, Slice)>, at: usize, len: usize, base: usize, size: usize, slice: &Slice) {
++    if len <= PAGE { return; }
++    let ms = CLOCK.elapsed().as_millis() as u64;
++    let next = NEXT_MS.load(Relaxed);
++    if ms < next { return; }
++    let offset = at - base;
++    let n = (size - offset).min(len);
++    let until_boundary = PAGE - offset % PAGE;
++    let target = if n > until_boundary && slice.section.backing.is_some() {
++        Request::new(slice, offset + until_boundary, n - until_boundary)
++    } else if len > n {
++        at.checked_add(n).and_then(|next_at| views.get(&next_at))
++            .and_then(|(next_size, next_slice)| Request::new(next_slice, 0, (len - n).min(*next_size)))
++    } else { None };
++    if let Some(request) = target {
++        if NEXT_MS.compare_exchange(next, ms + 4, Relaxed, Relaxed).is_ok() {
++            TRIED.fetch_add(1, Relaxed);
++            if let Some(tx) = QUEUE.as_ref() { let _ = tx.try_send(request); }
++        }
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    #[test]
++    fn host_read_ahead_holds_section_and_preserves_view_bytes() {
++        let dir = tempfile::tempdir().unwrap();
++        let (handle, backing) = super::super::ssd_pool::Backing::create(dir.path(), 4 * PAGE).unwrap().unwrap();
++        let section = Arc::new(Section { handle, backing: Some(backing), pages: 4, window: Default::default(),
++            committed: vec![AtomicU64::new(0)].into_boxed_slice() });
++        let slice = Slice { section: section.clone(), index: 1 };
++        assert!(Request::new(&slice, 3 * PAGE - 1, 2).is_none());
++        assert!(Request::new(&slice, 0, 0).is_none());
++        let request = Request::new(&slice, 13, 4 * PAGE).unwrap();
++        assert_eq!((request.offset, request.len), (PAGE + 13, LIMIT));
++        assert!(request.issue().is_none());
++        let addr = section.window(0, 4).unwrap() as *mut u8;
++        let bytes = unsafe { std::slice::from_raw_parts_mut(addr, 4 * PAGE) };
++        for (i, b) in bytes.iter_mut().enumerate() { *b = (i ^ (i >> 12)) as u8; }
++        let expected = bytes.to_vec();
++        drop(slice);
++        drop(section);
++        assert!(request.issue().is_some());
++        assert_eq!(bytes, expected);
++        drop(request);
++        assert_eq!(std::fs::read_dir(dir.path()).unwrap().count(), 0);
++    }
++}

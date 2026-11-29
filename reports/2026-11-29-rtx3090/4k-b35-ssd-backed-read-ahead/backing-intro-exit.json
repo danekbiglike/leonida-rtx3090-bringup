@@ -1,0 +1,18 @@
+{
+  "before_cell": true,
+  "outcome": "Access violation writing to null in title image during intro",
+  "job_memory_events": 0,
+  "min_free_physical_gib": 5.144,
+  "minimum_commit_headroom_gib": 23.782,
+  "max_working_set_gib": 8.0,
+  "peak_private_gib": 22.568,
+  "last_hint_counters": {
+    "attempted": 1863,
+    "checked": 1826,
+    "cold_pages": 1453,
+    "issued": 103,
+    "hinted_bytes": 6650624,
+    "unavailable": 0
+  },
+  "total_hint_counter_reports": 20
+}

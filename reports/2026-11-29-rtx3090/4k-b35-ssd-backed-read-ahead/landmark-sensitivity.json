@@ -1,0 +1,30 @@
+[
+  {
+    "start_photo": 35,
+    "gate_photo": 56,
+    "seconds": 48.887,
+    "native_presents": 560,
+    "fps": 11.454988033628572
+  },
+  {
+    "start_photo": 38,
+    "gate_photo": 56,
+    "seconds": 42.157,
+    "native_presents": 498,
+    "fps": 11.812984794933227
+  },
+  {
+    "start_photo": 35,
+    "gate_photo": 50,
+    "seconds": 35.187,
+    "native_presents": 380,
+    "fps": 10.799442976099128
+  },
+  {
+    "start_photo": 38,
+    "gate_photo": 50,
+    "seconds": 28.457,
+    "native_presents": 318,
+    "fps": 11.174754893347858
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "approach": {
+    "reports": 28,
+    "complete_intervals": 27,
+    "segment_s": 144.005,
+    "covered_s": 139.138,
+    "deltas": {
+      "attempted": 9917,
+      "checked": 9137,
+      "cold_pages": 747,
+      "issued": 57,
+      "hinted_bytes": 3699856,
+      "unavailable": 0
+    }
+  },
+  "corridor": {
+    "reports": 9,
+    "complete_intervals": 8,
+    "segment_s": 42.157,
+    "covered_s": 40.09,
+    "deltas": {
+      "attempted": 4138,
+      "checked": 3466,
+      "cold_pages": 407,
+      "issued": 29,
+      "hinted_bytes": 1877680,
+      "unavailable": 0
+    }
+  },
+  "reports_in_entire_process_log": 110
+}

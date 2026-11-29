@@ -1,0 +1,18 @@
+{
+  "upload-control": {
+    "intervals": 16,
+    "seconds": 32.023,
+    "presents": 465,
+    "measured_fps": 14.52,
+    "engine_busy_percent": 76.81,
+    "estimated_3d_active_ms_per_present": 52.9
+  },
+  "backing": {
+    "intervals": 20,
+    "seconds": 40.024,
+    "presents": 467,
+    "measured_fps": 11.67,
+    "engine_busy_percent": 77.47,
+    "estimated_3d_active_ms_per_present": 66.39
+  }
+}

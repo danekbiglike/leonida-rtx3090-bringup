@@ -1,0 +1,142 @@
+[
+  {
+    "source_us": 5241709,
+    "bytes": 196608,
+    "store_us": 16,
+    "process_fault_sample_us": 3999800,
+    "hard_process_faults": 11,
+    "thread_sample_us": 4148681,
+    "rows_reporting_worker": 0,
+    "worker_cpu_us_reported": 0,
+    "observed_worker_states": {
+      "Wait/Executive": 6
+    }
+  },
+  {
+    "source_us": 3014584,
+    "bytes": 262144,
+    "store_us": 24,
+    "process_fault_sample_us": 2000539,
+    "hard_process_faults": 0,
+    "thread_sample_us": 2070992,
+    "rows_reporting_worker": 0,
+    "worker_cpu_us_reported": 0,
+    "observed_worker_states": {
+      "Wait/Executive": 3
+    }
+  },
+  {
+    "source_us": 1352771,
+    "bytes": 65536,
+    "store_us": 6,
+    "process_fault_sample_us": 0,
+    "hard_process_faults": null,
+    "thread_sample_us": 0,
+    "rows_reporting_worker": 0,
+    "worker_cpu_us_reported": 0,
+    "observed_worker_states": {
+      "Wait/PageIn": 1
+    }
+  },
+  {
+    "source_us": 1351201,
+    "bytes": 524288,
+    "store_us": 241,
+    "process_fault_sample_us": 0,
+    "hard_process_faults": null,
+    "thread_sample_us": 0,
+    "rows_reporting_worker": 0,
+    "worker_cpu_us_reported": 0,
+    "observed_worker_states": {
+      "Wait/Executive": 1
+    }
+  },
+  {
+    "source_us": 1348722,
+    "bytes": 720896,
+    "store_us": 72,
+    "process_fault_sample_us": 999855,
+    "hard_process_faults": 15,
+    "thread_sample_us": 1034213,
+    "rows_reporting_worker": 1,
+    "worker_cpu_us_reported": 15625,
+    "observed_worker_states": {}
+  },
+  {
+    "source_us": 1066457,
+    "bytes": 196608,
+    "store_us": 21,
+    "process_fault_sample_us": 0,
+    "hard_process_faults": null,
+    "thread_sample_us": 0,
+    "rows_reporting_worker": 0,
+    "worker_cpu_us_reported": 0,
+    "observed_worker_states": {}
+  },
+  {
+    "source_us": 1063728,
+    "bytes": 720896,
+    "store_us": 66,
+    "process_fault_sample_us": 0,
+    "hard_process_faults": null,
+    "thread_sample_us": 0,
+    "rows_reporting_worker": 0,
+    "worker_cpu_us_reported": 0,
+    "observed_worker_states": {}
+  },
+  {
+    "source_us": 787870,
+    "bytes": 524288,
+    "store_us": 40,
+    "process_fault_sample_us": 0,
+    "hard_process_faults": null,
+    "thread_sample_us": 0,
+    "rows_reporting_worker": 0,
+    "worker_cpu_us_reported": 0,
+    "observed_worker_states": {}
+  },
+  {
+    "source_us": 785975,
+    "bytes": 262144,
+    "store_us": 25,
+    "process_fault_sample_us": 0,
+    "hard_process_faults": null,
+    "thread_sample_us": 0,
+    "rows_reporting_worker": 0,
+    "worker_cpu_us_reported": 0,
+    "observed_worker_states": {}
+  },
+  {
+    "source_us": 515515,
+    "bytes": 524288,
+    "store_us": 56,
+    "process_fault_sample_us": 0,
+    "hard_process_faults": null,
+    "thread_sample_us": 0,
+    "rows_reporting_worker": 0,
+    "worker_cpu_us_reported": 0,
+    "observed_worker_states": {}
+  },
+  {
+    "source_us": 327371,
+    "bytes": 196608,
+    "store_us": 24,
+    "process_fault_sample_us": 0,
+    "hard_process_faults": null,
+    "thread_sample_us": 0,
+    "rows_reporting_worker": 0,
+    "worker_cpu_us_reported": 0,
+    "observed_worker_states": {}
+  },
+  {
+    "source_us": 308914,
+    "bytes": 196608,
+    "store_us": 16,
+    "process_fault_sample_us": 0,
+    "hard_process_faults": null,
+    "thread_sample_us": 0,
+    "rows_reporting_worker": 0,
+    "worker_cpu_us_reported": 0,
+    "observed_worker_states": {}
+  }
+]
