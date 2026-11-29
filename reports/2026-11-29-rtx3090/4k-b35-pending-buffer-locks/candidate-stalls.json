@@ -1,0 +1,21 @@
+[
+  {
+    "end_relative_s": 4.373804,
+    "gap_ms": 309.634,
+    "inside_process_samples": 1,
+    "inside_disk_samples": 0,
+    "slow_copy_reports": 0
+  },
+  {
+    "end_relative_s": 18.675163,
+    "gap_ms": 273.778,
+    "inside_process_samples": 0,
+    "inside_disk_samples": 1,
+    "slow_copy_reports": 0,
+    "system_pages_in_per_s_median": 1036.602621,
+    "paging_disk_read_mib_per_s_median": 0.05993308399295807,
+    "gpu_utilization_percent_samples": [
+      100.0
+    ]
+  }
+]

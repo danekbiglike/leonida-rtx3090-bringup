@@ -1,0 +1,31 @@
+{
+  "reference": {
+    "start_image": "1795954671585.jpg",
+    "end_image": "1795954695574.jpg",
+    "seconds": 23.989,
+    "presents": 339,
+    "fps": 14.13147692692484,
+    "p95_ms": 113.601,
+    "five_second_fps": [
+      13.8,
+      17.0,
+      13.6,
+      15.2
+    ]
+  },
+  "pending": {
+    "start_image": "1795957556897.jpg",
+    "end_image": "1795957583661.jpg",
+    "seconds": 26.764,
+    "presents": 299,
+    "fps": 11.171723210282469,
+    "p95_ms": 139.996,
+    "five_second_fps": [
+      9.6,
+      8.6,
+      12.4,
+      13.4,
+      12.8
+    ]
+  }
+}

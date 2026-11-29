@@ -1,0 +1,124 @@
+--- a/crates/victory-gpu/src/shadow.rs
++++ b/crates/victory-gpu/src/shadow.rs
+@@ -3783,11 +3783,11 @@
+         if (self.card.is_some() && wc_no_back() && self.len >= wc_no_back_min() || self.mapped && !self.window)
+             && self.write_combined()
+         {
+-            self.written.store(true, Ordering::Relaxed);
++            self.written.store(true, Ordering::Release);
+             WC_LEFT.fetch_add(len.min(self.left(address)), Ordering::Relaxed);
+             return;
+         }
+-        self.written.store(true, Ordering::Relaxed);
++        self.written.store(true, Ordering::Release);
+         let len = len.min(self.left(address));
+         list.defer_gpu_write(self, address as usize, len as usize);
+     }
+@@ -3805,7 +3805,7 @@
+         if (self.card.is_some() && wc_no_back() && self.len >= wc_no_back_min() || self.mapped && !self.window)
+             && self.write_combined()
+         {
+-            self.written.store(true, Ordering::Relaxed);
++            self.written.store(true, Ordering::Release);
+             WC_LEFT.fetch_add(len.min(self.left(address)), Ordering::Relaxed);
+             return;
+         }
+@@ -3834,7 +3834,7 @@
+                 }
+             }
+             if !ranges.is_empty() {
+-                self.written.store(true, Ordering::Relaxed);
++                self.written.store(true, Ordering::Release);
+                 for (a, b) in ranges {
+                     #[cfg(feature = "diagnostics")]
+                     crate::host::wide_write(a, b - a, pipeline);
+@@ -3843,7 +3843,7 @@
+             }
+             return;
+         }
+-        self.written.store(true, Ordering::Relaxed);
++        self.written.store(true, Ordering::Release);
+         #[cfg(feature = "diagnostics")]
+         crate::host::wide_write(address, len, pipeline);
+         list.defer_gpu_write(self, address as usize, len as usize);
+@@ -3882,6 +3882,11 @@
+     pub(crate) fn writing(&self, address: usize, len: usize) {
+         if self.place.is_some() {
+             return;
++        }
++        // Readers can skip the pending list until the first write declaration.
++        // Set the existing permanent flag on direct declarations as well.
++        if !self.written.load(Ordering::Acquire) {
++            self.written.store(true, Ordering::Release);
+         }
+         let range = (address, address + len);
+         let mut pending = self.pending.lock().unwrap_or_else(|e| e.into_inner());
+@@ -4269,13 +4274,15 @@
+     /// Whether shaders of a submission not yet copied back may be writing
+     /// the copy.
+     pub(crate) fn writes_pending(&self) -> bool {
+-        !self.pending.lock().unwrap_or_else(|e| e.into_inner()).is_empty()
++        self.written.load(Ordering::Acquire)
++            && !self.pending.lock().unwrap_or_else(|e| e.into_inner()).is_empty()
+     }
+ 
+     /// Whether one of those submissions may be writing in title memory
+     /// `[from, to)`.
+     pub(crate) fn writes_pending_in(&self, from: usize, to: usize) -> bool {
+-        self.pending.lock().unwrap_or_else(|e| e.into_inner()).iter().any(|&(a, e)| a < to && e > from)
++        self.written.load(Ordering::Acquire)
++            && self.pending.lock().unwrap_or_else(|e| e.into_inner()).iter().any(|&(a, e)| a < to && e > from)
+     }
+ 
+     /// Whether [`Shadow::update`] of `[address, address + len)` would leave
+@@ -4532,6 +4539,9 @@
+         if from >= to {
+             return 0;
+         }
++        if !self.written.load(Ordering::Acquire) {
++            return self.update_free(from, to);
++        }
+         let mut busy: Vec<(usize, usize)> = self
+             .pending
+             .lock()
+@@ -4576,7 +4586,7 @@
+             return false;
+         }
+         // Around ranges shaders are writing the refresh asks gap by gap.
+-        if self.pending.lock().unwrap_or_else(|e| e.into_inner()).iter().any(|&(a, e)| a < to && e > from) {
++        if self.writes_pending_in(from, to) {
+             return false;
+         }
+         let copied = self.copied.lock().unwrap_or_else(|e| e.into_inner());
+@@ -5445,6 +5455,23 @@
+ 
+ #[cfg(test)]
+ mod land_tests {
++    #[test]
++    fn first_write_enables_pending_checks_and_retirement_clears_the_range() {
++        let len = 2 * PIECE;
++        let title = memory(len, true);
++        let shadow = copy_of(title, len).expect("host GPU required for write-tracking test");
++        assert!(!shadow.writes_pending());
++        assert!(!shadow.writes_pending_in(title, title + len));
++        let range = (title + 256, title + 512);
++        shadow.writing(range.0, range.1 - range.0);
++        assert!(shadow.writes_pending());
++        assert!(shadow.writes_pending_in(range.0 + 1, range.1));
++        assert!(!shadow.writes_pending_in(title, range.0));
++        shadow.copy_back_done(&[range]);
++        assert!(!shadow.writes_pending());
++        assert!(!shadow.writes_pending_in(title, title + len));
++    }
++
+     #[test]
+     fn copy_history_keeps_partial_pages_and_overlapping_ranges_distinct() {
+         let mut history = super::CopyHistory { pages: vec![0, 7, 0], ranges: [(0, 0, 0); 2] };
+@@ -5621,6 +5648,7 @@
+         let Some(shadow) = copy_of(title, LEN) else {
+             return; // no host GPU
+         };
++        shadow.written.store(true, Ordering::Release);
+         shadow.pending.lock().unwrap().push((title, title + LEN));
+         // SAFETY: committed, aligned; touched as atomics or by the landing's
+         // stores of whole dwords.
