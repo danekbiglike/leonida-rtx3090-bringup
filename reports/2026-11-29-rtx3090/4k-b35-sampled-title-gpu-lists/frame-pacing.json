@@ -1,0 +1,18 @@
+{
+  "gputime": {
+    "presents": 413,
+    "seconds": 29.58,
+    "sliding_five_second_min_fps": 12.6,
+    "worst_window_start_seconds": 15.353434,
+    "complete_intervals": 412,
+    "complete_intervals_at_or_below_40ms_percent": 1.94
+  },
+  "listtime": {
+    "presents": 441,
+    "seconds": 31.588,
+    "sliding_five_second_min_fps": 10.8,
+    "worst_window_start_seconds": 4.306009,
+    "complete_intervals": 440,
+    "complete_intervals_at_or_below_40ms_percent": 1.36
+  }
+}

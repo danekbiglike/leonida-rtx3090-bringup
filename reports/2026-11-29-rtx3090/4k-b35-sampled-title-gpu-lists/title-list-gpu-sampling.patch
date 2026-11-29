@@ -1,0 +1,293 @@
+--- a/crates/victory-gpu/src/host.rs
++++ b/crates/victory-gpu/src/host.rs
+@@ -4380,7 +4380,6 @@
+ mod buffer_clock;
+ mod send;
+ pub(crate) use send::{goes_as_words, words_under};
+-#[cfg(feature = "diagnostics")]
+ pub(crate) mod spans;
+ mod torn;
+ #[cfg(feature = "diagnostics")]
+@@ -6445,6 +6444,7 @@
+             lists.push(list.list.cast().ok());
+         }
+         batch.fill();
++        let title_lists_end = lists.len();
+         stage.next("submit: the last refreshes");
+         batch.flush();
+         crate::watch::ask_once_end();
+@@ -6516,6 +6516,9 @@
+         split.part(15);
+         let prepared = std::time::Instant::now();
+         stage.next("submit: sending");
++        if late && let Some(target) = submitted.checked_add(1) {
++            spans::sampled_lists::place(self, target, runs, &mut firsts, &mut lists, title_lists_end);
++        }
+         // When it runs on the card, for the timeline.
+         #[cfg(feature = "diagnostics")]
+         let stamp = stamps::take();
+@@ -10208,6 +10211,7 @@
+         crate::shadow::back_line(frames);
+         submit_split_line(frames);
+         buffer_clock::line();
++        spans::sampled_lists::line();
+         fresh_open_line(frames);
+         crate::heap_marks::line(frames);
+         #[cfg(feature = "diagnostics")]
+--- a/crates/victory-gpu/src/host/spans.rs
++++ b/crates/victory-gpu/src/host/spans.rs
+@@ -5,6 +5,8 @@
+ //! takes to hand a submission to the card and to report it done is in it, 40
+ //! times a frame. Here two lists made once, of nothing but a timestamp, stand
+ //! around each submission.
++
++pub(super) mod sampled_lists;
+ 
+ use std::sync::Mutex;
+ 
+@@ -135,6 +137,11 @@
+     }
+ 
+     fn make_spans(&self) -> windows::core::Result<Spans> {
++        self.make_span_ring(SPANS)
++    }
++
++    fn make_span_ring(&self, slots: usize) -> windows::core::Result<Spans> {
++        assert!((1..=SPANS).contains(&slots));
+         let device = &self.device;
+         // SAFETY: plain object creation; lists of one allocator recorded one
+         // after the other.
+@@ -143,18 +150,18 @@
+             device.CreateQueryHeap(
+                 &D3D12_QUERY_HEAP_DESC {
+                     Type: D3D12_QUERY_HEAP_TYPE_TIMESTAMP,
+-                    Count: 2 * SPANS as u32,
++                    Count: 2 * slots as u32,
+                     NodeMask: 0,
+                 },
+                 &mut heap,
+             )?;
+             let heap = heap.ok_or_else(windows::core::Error::empty)?;
+-            let back = self.read_back_buffer(16 * SPANS as u64).ok_or_else(windows::core::Error::empty)?;
++            let back = self.read_back_buffer(16 * slots as u64).ok_or_else(windows::core::Error::empty)?;
+             let mut data = std::ptr::null_mut();
+             back.Map(0, None, Some(&mut data))?;
+             let allocator: ID3D12CommandAllocator = device.CreateCommandAllocator(D3D12_COMMAND_LIST_TYPE_DIRECT)?;
+-            let mut lists = Vec::with_capacity(2 * SPANS);
+-            for i in 0..2 * SPANS as u32 {
++            let mut lists = Vec::with_capacity(2 * slots);
++            for i in 0..2 * slots as u32 {
+                 let list: ID3D12GraphicsCommandList =
+                     device.CreateCommandList(0, D3D12_COMMAND_LIST_TYPE_DIRECT, &allocator, None)?;
+                 list.EndQuery(&heap, D3D12_QUERY_TYPE_TIMESTAMP, i);
+--- /dev/null
++++ b/crates/victory-gpu/src/host/spans/sampled_lists.rs
+@@ -0,0 +1,208 @@
++//! Sample one title list per block of 32 executions without changing execute-call boundaries.
++use super::*;
++use super::super::HostList;
++use std::collections::{BTreeMap, VecDeque};
++use std::sync::atomic::{AtomicBool, Ordering::Relaxed};
++
++const STRIDE: u64 = 32;
++
++type Group = (usize, u64);
++
++struct Probe {
++    clock: Spans,
++    waiting: VecDeque<(usize, Group)>,
++    seen: u64,
++    groups: BTreeMap<Group, (u64, u64)>,
++    known: std::collections::HashSet<Group>,
++    eligible: u64,
++    selected: u64,
++    skipped: u64,
++    invalid: u64,
++}
++
++static ARMED: AtomicBool = AtomicBool::new(false);
++static PROBE: Mutex<Option<Option<Probe>>> = Mutex::new(None);
++
++// One pseudorandom offset per 32 lists avoids sampling only one phase of a repeating frame.
++fn selected(index: u64) -> bool {
++    let mut mix = (index / STRIDE).wrapping_add(0x9e3779b97f4a7c15);
++    mix = (mix ^ (mix >> 30)).wrapping_mul(0xbf58476d1ce4e5b9);
++    mix = (mix ^ (mix >> 27)).wrapping_mul(0x94d049bb133111eb);
++    index % STRIDE == (mix ^ (mix >> 31)) % STRIDE
++}
++
++fn group(list: &HostList, known: &mut std::collections::HashSet<Group>) -> Group {
++    let names = list.pipelines.lock().unwrap_or_else(|e| e.into_inner());
++    let mut hash = 0xcbf29ce484222325_u64;
++    for name in names.iter() {
++        for b in (name.len() as u64).to_le_bytes().into_iter().chain(name.bytes()) {
++            hash = (hash ^ u64::from(b)).wrapping_mul(0x100000001b3);
++        }
++    }
++    let key = (names.len(), hash);
++    if known.insert(key) {
++        let preview = names.iter().take(4).map(|s| s.chars().take(100).collect::<String>())
++            .collect::<Vec<_>>().join(" | ");
++        tracing::info!(target: "victory_gpu::host::slow_refresh", signature=hash,
++            names=names.len(), preview=%preview, "sampled list pipeline names");
++    }
++    key
++}
++
++// Apply in descending order of the original positions. An execute cut at the main list
++// must include its opening timestamp, while a later cut must move past both timestamps.
++fn insert_pair<T>(lists: &mut Vec<T>, firsts: &mut [usize], main: usize, begin: T, end: T) {
++    lists.insert(main+1, end);
++    lists.insert(main, begin);
++    for offset in firsts {
++        if *offset > main { *offset += 2; }
++    }
++}
++
++impl Probe {
++    fn new(clock: Spans) -> Self {
++        Self { clock, waiting: VecDeque::new(), seen: 0, groups: BTreeMap::new(),
++               known: Default::default(), eligible: 0, selected: 0, skipped: 0, invalid: 0 }
++    }
++    fn harvest(&mut self, completed: u64) {
++        if completed == u64::MAX { return; }
++        while let Some(&(slot, key)) = self.waiting.front() {
++            if self.clock.last_fence[slot] > completed { break; }
++            self.waiting.pop_front();
++            // SAFETY: the two query resolves were followed by this same queue's completed
++            // signal. The submission and probe locks prevent reuse while the values are read.
++            let (start,end) = unsafe {
++                let p = (self.clock.data as *const u64).add(2*slot);
++                (p.read_volatile(), p.add(1).read_volatile())
++            };
++            self.clock.last_fence[slot] = 0;
++            if start == 0 || end < start { self.invalid += 1; continue; }
++            let row = self.groups.entry(key).or_default();
++            row.0 += 1;
++            row.1 += end-start;
++        }
++    }
++}
++
++pub(in crate::host) fn place(host: &Host, target: u64, runs: &[&HostList], firsts: &mut [usize],
++                             lists: &mut Vec<Option<ID3D12CommandList>>, title_end: usize) {
++    if !ARMED.load(Relaxed) || runs.is_empty() { return; }
++    let mut state = PROBE.lock().unwrap_or_else(|e| e.into_inner());
++    let Some(probe) = state.get_or_insert_with(|| host.make_span_ring(128).map(Probe::new).inspect_err(|e| tracing::warn!(error=%e, "title list clocks unavailable")).ok()).as_mut() else { return };
++    let completed = unsafe { host.fence.GetCompletedValue() };
++    probe.harvest(completed);
++    let base = probe.seen;
++    probe.seen = probe.seen.wrapping_add(runs.len() as u64);
++    probe.eligible += runs.len() as u64;
++    let mut insertions = Vec::new();
++    for (index, list) in runs.iter().enumerate() {
++        if !selected(base.wrapping_add(index as u64)) { continue; }
++        probe.selected += 1;
++        let end = firsts.get(index+1).copied().unwrap_or(title_end);
++        if end <= firsts[index] || lists[end-1].is_none() { probe.skipped += 1; continue; }
++        let clock = &mut probe.clock;
++        let slot = clock.next;
++        if clock.last_fence[slot] != 0 || reserve_slot(&mut clock.last_fence[slot], completed, target).is_none() {
++            probe.skipped += 1;
++            continue;
++        }
++        clock.next = (slot+1)%(clock.lists.len()/2);
++        probe.waiting.push_back((slot, group(list, &mut probe.known)));
++        insertions.push((end-1, clock.lists[2*slot].clone(), clock.lists[2*slot+1].clone()));
++    }
++    for (main, begin, end) in insertions.into_iter().rev() {
++        insert_pair(lists, firsts, main, Some(begin), Some(end));
++    }
++}
++
++pub(in crate::host) fn line() {
++    if !ARMED.load(Relaxed) {
++        let in_cell = std::env::var_os("VICTORY_FRAME_CSV").is_some_and(|path|
++            std::path::Path::new(&path).with_file_name("cell-begin-ms.txt").is_file());
++        if !in_cell { return; }
++        ARMED.store(true, Relaxed);
++    }
++    let mut state = PROBE.lock().unwrap_or_else(|e| e.into_inner());
++    let Some(Some(probe)) = state.as_mut() else { return };
++    let batch = probe.seen;
++    let [eligible, selected, skipped, invalid] =
++        [ &mut probe.eligible, &mut probe.selected, &mut probe.skipped, &mut probe.invalid ].map(std::mem::take);
++    let pending = probe.waiting.len();
++    let groups = std::mem::take(&mut probe.groups);
++    let ticks_per_ms = probe.clock.ticks_per_ms;
++    drop(state);
++    tracing::info!(target: "victory_gpu::host::slow_refresh", batch, eligible, selected, skipped, invalid, pending, "title list GPU sample batch");
++    for ((names, signature), (count, ticks)) in groups {
++        let nanos = (ticks as f64 * 1_000_000.0 / ticks_per_ms).round() as u64;
++        tracing::info!(target: "victory_gpu::host::slow_refresh", batch, names, signature, count, nanos, "title list GPU sample group");
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    #[test]
++    fn sampled_title_list_brackets_copy_on_existing_fence() {
++        use crate::host::host;
++        use windows::Win32::System::Threading::{INFINITE, WaitForSingleObject};
++        let host = host().expect("D3D12 adapter");
++        let mut probe = Probe::new(host.make_span_ring(2).expect("timestamp pairs"));
++        let (allocator, copy) = host.make_prelude().unwrap();
++        let (src, mapped) = host.upload_buffer(4096).expect("upload");
++        let dst = host.read_back_buffer(4096).expect("readback");
++        unsafe {
++            std::ptr::write_bytes(mapped,0x69,4096);
++            allocator.Reset().unwrap();
++            copy.Reset(&allocator,None).unwrap();
++            copy.CopyBufferRegion(&dst,0,&src,0,4096);
++            copy.Close().unwrap();
++            let mut target = host.submitted.lock().unwrap_or_else(|e| e.into_inner());
++            *target += 1;
++            let slot = 0;
++            let key = (1, 37);
++            probe.clock.last_fence[slot] = *target;
++            probe.waiting.push_back((slot,key));
++            let mut groups = [0];
++            let mut lists = vec![Some(copy.cast().unwrap())];
++            insert_pair(&mut lists,&mut groups,0,Some(probe.clock.lists[0].clone()),Some(probe.clock.lists[1].clone()));
++            probe.harvest(target.saturating_sub(1));
++            assert!(probe.groups.is_empty());
++            host.queue.ExecuteCommandLists(&lists);
++            host.queue.Signal(&host.fence,*target).unwrap();
++            host.fence.SetEventOnCompletion(*target,host.event).unwrap();
++            WaitForSingleObject(host.event,INFINITE);
++            probe.harvest(host.fence.GetCompletedValue());
++            assert!(probe.waiting.is_empty());
++            assert_eq!(probe.clock.last_fence[0],0);
++            let (count,ticks) = probe.groups[&key];
++            assert_eq!(count,1);
++            assert!(ticks>0);
++            let mut bytes=std::ptr::null_mut();
++            dst.Map(0,None,Some(&mut bytes)).unwrap();
++            assert!(std::slice::from_raw_parts(bytes as *const u8,4096).iter().all(|&b| b==0x69));
++            println!("Verified title list timestamps ({ticks} ticks) surrounding 4096 unchanged bytes");
++        }
++    }
++
++    #[test]
++    fn title_list_stamp_pairs_keep_every_original_execute_group() {
++        // Two preludes and a trailing buffer compare, with one title list having no prelude.
++        let mut lists = vec!["preA","A","B","preC","C","compare"];
++        let mut firsts = [0,2,3];
++        insert_pair(&mut lists,&mut firsts,4,"sC","eC");
++        insert_pair(&mut lists,&mut firsts,2,"sB","eB");
++        insert_pair(&mut lists,&mut firsts,1,"sA","eA");
++        assert_eq!(firsts,[0,4,7]);
++        assert_eq!(&lists[0..4],["preA","sA","A","eA"]);
++        assert_eq!(&lists[4..7],["sB","B","eB"]);
++        assert_eq!(&lists[7..],["preC","sC","C","eC","compare"]);
++        let mut offsets = std::collections::BTreeSet::new();
++        for block in 0..1024 {
++            let chosen: Vec<_> = (0..STRIDE).filter(|i| selected(block*STRIDE+i)).collect();
++            assert_eq!(chosen.len(),1);
++            offsets.insert(chosen[0]);
++        }
++        assert_eq!(offsets.len(),STRIDE as usize);
++    }
++}
++
