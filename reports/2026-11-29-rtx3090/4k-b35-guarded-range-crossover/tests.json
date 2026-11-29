@@ -1,0 +1,48 @@
+{
+  "candidate_renderer_sha256": "26be9b2955e3f7b110f35a25c13049f486c6fb518f4769188efacfc268255ea9",
+  "tests": {
+    "buffer_timer_reads_completed_copies_and_reuses_its_own_slot": [
+      "test host::buffer_clock::tests::buffer_timer_reads_completed_copies_and_reuses_its_own_slot ... Verified queue timestamps [1795983211555092480, 1795983211555094528, 1795983211555094528, 1795983211555101696, 1795983211555101696] and 4096 bytes of value 87",
+      "Verified queue timestamps [1795983211555910656, 1795983211555911680, 1795983211555911680, 1795983211555917824, 1795983211555917824] and 4096 bytes of value 155",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 534 filtered out; finished in 0.27s"
+    ],
+    "the_rest_of_the_one_asking_has_a_number_of_its_own": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 534 filtered out; finished in 0.00s"
+    ],
+    "joined_and_compact_spans_preserve_d3d12_bytes": [
+      "Verified 40 logical reads via 40 staging copies including destination gaps",
+      "Verified 40 logical reads via 1 staging copies including destination gaps",
+      "Verified 1200 logical reads via 1200 staging copies including destination gaps",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 534 filtered out; finished in 0.33s"
+    ],
+    "written_pages_are_reported_to_every_asker": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 534 filtered out; finished in 0.00s"
+    ],
+    "no_write_is_lost_between_askers": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 534 filtered out; finished in 0.28s"
+    ],
+    "unchanged_ranges_are_known": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 534 filtered out; finished in 0.00s"
+    ],
+    "indexed_and_appended_answers_match_single_range_containment": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 534 filtered out; finished in 0.00s"
+    ],
+    "batched_constant_slots_preserve_gpu_values_across_heaps": [
+      "Verified three GPU values across two heaps after repeated and missing slots",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 534 filtered out; finished in 0.35s"
+    ],
+    "copy_history_keeps_partial_pages_and_overlapping_ranges_distinct": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 534 filtered out; finished in 0.00s"
+    ],
+    "guarded_range_skip_matches_kernel_on_windows": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 534 filtered out; finished in 0.00s"
+    ],
+    "a_depth_planes_twin_is_drawn_into_the_plane": [
+      "test resource::tests::a_depth_planes_twin_is_drawn_into_the_plane ... Verified exact R8 lighting values: publish_early=true, pixels=[0, 255, 0, 255, 255, 0, 255, 0, 0, 0, 255, 0, 255, 0, 0, 255]",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 534 filtered out; finished in 0.30s"
+    ],
+    "landings_and_title_bytes_going_in_keep_each_others_bytes": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 534 filtered out; finished in 0.34s"
+    ]
+  }
+}

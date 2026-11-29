@@ -1,0 +1,35 @@
+--- a/crates/victory-hle/src/modules/lifecycle.rs
++++ b/crates/victory-hle/src/modules/lifecycle.rs
+@@ -152,7 +152,14 @@
+ static MOUSE_CAPTURE: std::sync::LazyLock<Mutex<MouseCapture>> =
+     std::sync::LazyLock::new(|| Mutex::new(MouseCapture::default()));
+ 
++// Automated walks supply controller input directly and share a remote desktop.
++fn benchmark_desktop_cursor() -> bool {
++    static BENCHMARK: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
++    *BENCHMARK.get_or_init(|| std::env::var_os("VICTORY_FRAME_CSV").is_some())
++}
++
+ fn capture_mouse(hwnd: HWND, active: bool) {
++    if benchmark_desktop_cursor() { return; }
+     if !enabled("VICTORY_MOUSE_CAPTURE") { return; }
+     let mut state = MOUSE_CAPTURE.lock().unwrap_or_else(|e| e.into_inner());
+     // SAFETY: runs on the window thread; local geometry, balanced cursor count.
+@@ -363,6 +370,17 @@
+     wparam: WPARAM,
+     lparam: LPARAM,
+ ) -> LRESULT {
++    if message == wm::WM_SETCURSOR && lparam as u32 & 0xffff == wm::HTCLIENT as u32
++        && benchmark_desktop_cursor() {
++        // Windows owns this shared arrow. Leave non-client resizing cursors to the window.
++        unsafe {
++            let cursor = wm::LoadCursorW(std::ptr::null_mut(), wm::IDC_ARROW);
++            if !cursor.is_null() {
++                wm::SetCursor(cursor);
++                return 1;
++            }
++        }
++    }
+     if message == wm::WM_SETFOCUS {
+         english_input();
+     }

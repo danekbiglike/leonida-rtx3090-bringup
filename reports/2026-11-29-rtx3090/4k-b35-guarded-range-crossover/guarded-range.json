@@ -1,0 +1,73 @@
+{
+  "original": {
+    "intervals": 14,
+    "seconds": 14.539215,
+    "frames": 187,
+    "fps": 12.862,
+    "skipped": 0,
+    "watch_ms": 8.05,
+    "refresh_ms": 21.036,
+    "total_ms": 71.193
+  },
+  "shortcut": {
+    "intervals": 15,
+    "seconds": 15.712027,
+    "frames": 196,
+    "fps": 12.475,
+    "skipped": 36909,
+    "watch_ms": 8.387,
+    "refresh_ms": 21.033,
+    "total_ms": 74.513
+  },
+  "balanced_blocks": [
+    {
+      "group": 20,
+      "fps": -1.507,
+      "watch_ms": -0.6,
+      "refresh_ms": 0.7,
+      "total_ms": 7.45
+    },
+    {
+      "group": 21,
+      "fps": -1.33,
+      "watch_ms": 0.0,
+      "refresh_ms": -3.45,
+      "total_ms": 4.95
+    },
+    {
+      "group": 22,
+      "fps": -0.75,
+      "watch_ms": 0.75,
+      "refresh_ms": -0.2,
+      "total_ms": 3.55
+    },
+    {
+      "group": 23,
+      "fps": 1.338,
+      "watch_ms": -2.45,
+      "refresh_ms": -5.45,
+      "total_ms": -5.95
+    },
+    {
+      "group": 24,
+      "fps": 1.801,
+      "watch_ms": 0.75,
+      "refresh_ms": -1.35,
+      "total_ms": -9.25
+    },
+    {
+      "group": 25,
+      "fps": -2.342,
+      "watch_ms": 3.45,
+      "refresh_ms": 7.85,
+      "total_ms": 24.75
+    },
+    {
+      "group": 26,
+      "fps": -0.089,
+      "watch_ms": 0.35,
+      "refresh_ms": -1.0,
+      "total_ms": -1.0
+    }
+  ]
+}

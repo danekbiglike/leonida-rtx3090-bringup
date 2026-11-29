@@ -1,0 +1,89 @@
+--- a/crates/victory-gpu/src/watch.rs
++++ b/crates/victory-gpu/src/watch.rs
+@@ -706,6 +706,31 @@
+ /// kernel just reported. `None` if the memory is not write-watched (nor,
+ /// with `guarded`, view memory, which is then guarded).
+ pub(crate) fn writes(start: usize, end: usize, guarded: bool) -> Option<(u64, Vec<(usize, u64)>)> {
++    writes_with_policy(start, end, guarded, !guarded && GUARDED_SHORTCUT.load(std::sync::atomic::Ordering::Relaxed))
++}
++
++static GUARDED_SHORTCUT: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
++static SKIPPED_QUERIES: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
++
++pub(crate) fn report_guarded_shortcut() {
++    use std::sync::atomic::{AtomicBool, AtomicU64, Ordering::Relaxed};
++    static ARMED: AtomicBool = AtomicBool::new(false);
++    static INDEX: AtomicU64 = AtomicU64::new(0);
++    if !ARMED.load(Relaxed) {
++        let in_cell = std::env::var_os("VICTORY_FRAME_CSV").is_some_and(|p|
++            std::path::Path::new(&p).with_file_name("cell-begin-ms.txt").is_file());
++        if !in_cell { return; }
++        ARMED.store(true, Relaxed);
++    }
++    let block = INDEX.fetch_add(1, Relaxed);
++    let next = [false, true, true, false, true, false, false, true][block as usize % 8];
++    let previous = GUARDED_SHORTCUT.swap(next, Relaxed);
++    let skipped = SKIPPED_QUERIES.load(Relaxed);
++    tracing::info!(target: "victory_gpu::host::slow_refresh", block,
++        previous=usize::from(previous), next=usize::from(next), skipped, "guarded range crossover");
++}
++
++fn writes_with_policy(start: usize, end: usize, guarded: bool, skip_refused: bool) -> Option<(u64, Vec<(usize, u64)>)> {
+     // Guarding asks Windows about the pages and protects them: a lazy view
+     // is none to it yet. (Not so a view in the books alone, which is
+     // guarded there: [`use_soft_views`].)
+@@ -728,6 +753,12 @@
+         }
+         let j = journal();
+         return Some((next_asking(), of(&j)));
++    }
++    // A guard-protected view is not a MEM_WRITE_WATCH allocation. An unguarded
++    // kernel query would return None here (VIctory-NVIDIA pull request 2745).
++    if skip_refused && !guarded && light() && PROTECTED.any(first, last) {
++        SKIPPED_QUERIES.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
++        return None;
+     }
+     // Asked, and the answer noted, with the range held: nothing else asks
+     // about any of it in between.
+@@ -3824,6 +3855,31 @@
+             unsafe { (at as *mut u8).write_volatile(1) };
+         }
+         assert_eq!(refresh(), [early / PAGE, late / PAGE]);
++    }
++
++    #[test]
++    fn guarded_range_skip_matches_kernel_on_windows() {
++        use windows_sys::Win32::Foundation::{CloseHandle, INVALID_HANDLE_VALUE};
++        use windows_sys::Win32::System::Memory::{CreateFileMappingW, FILE_MAP_WRITE, MapViewOfFile, UnmapViewOfFile};
++        const SIZE: usize = 2 * BLOCK;
++        // A new pagefile section has no Windows write-watch allocation attribute.
++        unsafe {
++            let section = CreateFileMappingW(INVALID_HANDLE_VALUE, std::ptr::null(), PAGE_READWRITE, 0, SIZE as u32, std::ptr::null());
++            assert!(!section.is_null());
++            let view = MapViewOfFile(section, FILE_MAP_WRITE, 0, 0, SIZE);
++            CloseHandle(section);
++            let start = view.Value as usize;
++            assert_ne!(start, 0);
++            let end = start + SIZE;
++            assert!(writes_with_policy(start, end, true, false).is_some());
++            assert!(guarded(start, end));
++            assert!(writes_with_policy(start, end, false, false).is_none());
++            let before = SKIPPED_QUERIES.load(std::sync::atomic::Ordering::Relaxed);
++            assert!(writes_with_policy(start, end, false, true).is_none());
++            assert_eq!(SKIPPED_QUERIES.load(std::sync::atomic::Ordering::Relaxed), before + 1);
++            assert!(writes_with_policy(start, end, true, true).is_some());
++            assert_ne!(UnmapViewOfFile(view), 0);
++        }
+     }
+ 
+     /// A range of view memory whose first block is not mapped is a view
+--- a/crates/victory-gpu/src/host.rs
++++ b/crates/victory-gpu/src/host.rs
+@@ -10208,6 +10208,7 @@
+         crate::shadow::back_line(frames);
+         submit_split_line(frames);
+         buffer_clock::line();
++        crate::watch::report_guarded_shortcut();
+         fresh_open_line(frames);
+         crate::heap_marks::line(frames);
+         #[cfg(feature = "diagnostics")]

@@ -1,0 +1,20 @@
+{
+  "gputime": {
+    "samples": 29,
+    "medians": {
+      "total_ms": 8.8,
+      "wait_texture_ms": 0.0,
+      "write_watch_ms": 1.8,
+      "wait_title_ms": 0.0
+    }
+  },
+  "guardask": {
+    "samples": 30,
+    "medians": {
+      "total_ms": 7.65,
+      "wait_texture_ms": 0.0,
+      "write_watch_ms": 1.4500000000000002,
+      "wait_title_ms": 0.0
+    }
+  }
+}
