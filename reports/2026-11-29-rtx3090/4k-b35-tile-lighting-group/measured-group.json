@@ -1,0 +1,19 @@
+{
+  "group": {
+    "pipeline_names": 4,
+    "signature": "5628385058721309468",
+    "samples": 14,
+    "sampled_gpu_ms": 47.742,
+    "percent_of_sampled_gpu_time": 7.144,
+    "mean_ms": 3.4101
+  },
+  "bound_shader_ids": [
+    "2dc364df5d3278b8",
+    "34fb51b8a0312e82",
+    "3811b0734e389cd6",
+    "940c2635dc1312f4"
+  ],
+  "stride": 32,
+  "covered_presents": 420,
+  "estimated_gpu_ms_per_present": 3.637
+}
