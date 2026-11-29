@@ -1,0 +1,291 @@
+--- a/crates/victory-gpu/src/host.rs
++++ b/crates/victory-gpu/src/host.rs
+@@ -2522,6 +2522,7 @@
+ /// What the host keeps for copies in the card's own memory
+ /// ([`crate::shadow::cards`]): three lists of ours and the compare.
+ struct CardWork {
++    clock: Option<Option<buffer_clock::Clock>>,
+     /// Before a submission's lists: what changed on the copies' CPU side
+     /// goes to their card side. Those not in use: a plan takes one and
+     /// gives it back when its submission has run (`Host::card_done`), so
+@@ -2777,6 +2778,7 @@
+ 
+ /// What a submission does for copies in the card's memory.
+ struct CardPlan {
++    clock_slot: Option<buffer_clock::Slot>,
+     ranges: Vec<CardRange>,
+     /// The compare, run after the submission's lists.
+     check: Option<ID3D12CommandList>,
+@@ -4375,6 +4377,7 @@
+ mod panel;
+ mod place;
+ mod front_ranges;
++mod buffer_clock;
+ mod send;
+ pub(crate) use send::{goes_as_words, words_under};
+ #[cfg(feature = "diagnostics")]
+@@ -4920,6 +4923,7 @@
+             #[cfg(feature = "diagnostics")]
+             name(&pso, || crate::replay::play::COMPARE.into());
+             Ok(CardWork {
++                clock: None,
+                 sync: vec![list()?],
+                 check: vec![list()?],
+                 fetch: list()?,
+@@ -4989,6 +4993,8 @@
+                 }
+             }
+         }
++        let mut clock_slot = buffer_clock::Clock::reserve(&mut work.clock, self);
++        let clock = work.clock.as_ref().and_then(Option::as_ref);
+         let mut used: Vec<(bool, Prelude)> = Vec::new();
+         let mut looks = None;
+         // The bytes as they are now, whatever later submissions put there.
+@@ -5008,6 +5014,7 @@
+                 (|| -> windows::core::Result<()> {
+                     allocator.Reset()?;
+                     list.Reset(allocator, None)?;
++                    if let (Some(t), Some(slot)) = (clock, &clock_slot) { t.mark(slot, list, 0); }
+                     if upcheck::on() {
+                         looks = upcheck::record(self, list, &dirty);
+                     }
+@@ -5048,6 +5055,7 @@
+                     if !sent.is_empty() {
+                         list.ResourceBarrier(&sent);
+                     }
++                    if let (Some(t), Some(slot)) = (clock, &clock_slot) { t.mark(slot, list, 1); }
+                     list.SetComputeRootSignature(&work.root);
+                     list.SetPipelineState(&work.pso);
+                     list.SetComputeRootUnorderedAccessView(3, work.differs.0.GetGPUVirtualAddress());
+@@ -5086,18 +5094,24 @@
+                             card_pass(list, &run, size as u32, 0, 0);
+                         }
+                     }
++                    if let (Some(t), Some(slot)) = (clock, &clock_slot) {
++                        t.mark(slot, list, 2);
++                        t.resolve(slot, list, 0, 3);
++                    }
+                     list.Close()?;
+                     self.queue.ExecuteCommandLists(&[Some(list.cast()?)]);
+                     Ok(())
+                 })()
+             };
+-            if let Err(e) = recorded {
++            if let Err(ref e) = recorded {
+                 fail(format_args!("host copies in the card's memory could not be brought up to date ({e})"));
+             }
++            if let Some(slot) = &mut clock_slot { slot.upload = recorded.is_ok(); }
+             used.push((false, sync));
+         }
+         drop(order);
+         let mut plan = CardPlan {
++            clock_slot,
+             ranges: Vec::new(),
+             check: None,
+             _synced: dirty.into_iter().map(|(shadow, _)| shadow).collect(),
+@@ -5168,6 +5182,7 @@
+                 (|| -> windows::core::Result<ID3D12CommandList> {
+                     allocator.Reset()?;
+                     list.Reset(allocator, None)?;
++                    if let (Some(t), Some(slot)) = (clock, &plan.clock_slot) { t.mark(slot, list, 3); }
+                     // What the submission's shaders wrote, first.
+                     list.ResourceBarrier(&[D3D12_RESOURCE_BARRIER {
+                         Type: D3D12_RESOURCE_BARRIER_TYPE_UAV,
+@@ -5192,12 +5207,19 @@
+                         card_pass(list, &r.span, size as u32, r.at, if flown && !r.picked { 2 } else { 1 });
+                         CARD_PASSES[2].fetch_add(1, Ordering::Relaxed);
+                     }
++                    if let (Some(t), Some(slot)) = (clock, &plan.clock_slot) {
++                        t.mark(slot, list, 4);
++                        t.resolve(slot, list, 3, 2);
++                    }
+                     list.Close()?;
+                     list.cast()
+                 })()
+             };
+             match recorded {
+-                Ok(list) => plan.check = Some(list),
++                Ok(list) => {
++                    if let Some(slot) = &mut plan.clock_slot { slot.compare = true; }
++                    plan.check = Some(list);
++                }
+                 Err(e) => fail(format_args!("the compare of host copies in the card's memory could not be recorded ({e})")),
+             }
+             plan.lists.push((true, check));
+@@ -5276,6 +5298,9 @@
+         let Some(work) = work.as_mut() else {
+             return;
+         };
++        if let (Some(Some(clock)), Some(slot)) = (&mut work.clock, plan.clock_slot) {
++            clock.retire(slot);
++        }
+         for (check, list) in plan.lists {
+             if check { work.check.push(list) } else { work.sync.push(list) }
+         }
+@@ -10182,6 +10207,7 @@
+         spans::line(frames);
+         crate::shadow::back_line(frames);
+         submit_split_line(frames);
++        buffer_clock::line();
+         fresh_open_line(frames);
+         crate::heap_marks::line(frames);
+         #[cfg(feature = "diagnostics")]
+--- /dev/null
++++ b/crates/victory-gpu/src/host/buffer_clock.rs
+@@ -0,0 +1,156 @@
++//! GPU time for buffer uploads, rehashes, and post-draw comparisons on the escort.
++use super::*;
++use std::sync::atomic::{AtomicBool, AtomicU64, Ordering::Relaxed};
++
++const SLOTS: u32 = 256;
++const QUERIES: u32 = 5;
++static ACTIVE: AtomicBool = AtomicBool::new(false);
++// Cumulative totals avoid mismatching counts and per-frame averages at the landmarks.
++static COUNTS: [AtomicU64; 8] = [const { AtomicU64::new(0) }; 8];
++
++pub(super) fn line() {
++    if !ACTIVE.load(Relaxed) {
++        let in_cell = std::env::var_os("VICTORY_FRAME_CSV").is_some_and(|path|
++            std::path::Path::new(&path).with_file_name("cell-begin-ms.txt").is_file());
++        if !in_cell { return; }
++        ACTIVE.store(true, Relaxed);
++    }
++    let [uploads, checks, upload_ns, rehash_ns, compare_ns, full, invalid, unsampled] =
++        COUNTS.each_ref().map(|n| n.load(Relaxed));
++    tracing::info!(target: "victory_gpu::host::slow_refresh", uploads, checks, upload_ns, rehash_ns,
++        compare_ns, full, invalid, unsampled, "completed buffer GPU timestamps");
++}
++
++pub(super) struct Clock {
++    heap: ID3D12QueryHeap,
++    back: ID3D12Resource,
++    mapped: usize,
++    frequency: u64,
++    free: Vec<u32>,
++}
++
++pub(super) struct Slot {
++    index: u32,
++    pub(super) upload: bool,
++    pub(super) compare: bool,
++}
++
++impl Clock {
++    pub(super) fn reserve(state: &mut Option<Option<Self>>, host: &Host) -> Option<Slot> {
++        if !ACTIVE.load(Relaxed) { return None; }
++        let clock = state.get_or_insert_with(|| Self::new(host).inspect_err(|e|
++            tracing::warn!(error=%e, "buffer GPU timestamps unavailable")).ok());
++        let Some(clock) = clock else { COUNTS[7].fetch_add(1, Relaxed); return None };
++        clock.take()
++    }
++
++    fn take(&mut self) -> Option<Slot> {
++        let Some(index) = self.free.pop() else { COUNTS[5].fetch_add(1, Relaxed); return None };
++        Some(Slot { index, upload: false, compare: false })
++    }
++
++    fn new(host: &Host) -> windows::core::Result<Self> {
++        // SAFETY: the heap, mapped resource and queue belong to this device.
++        unsafe {
++            let frequency = host.queue.GetTimestampFrequency()?;
++            if frequency == 0 { return Err(windows::core::Error::empty()); }
++            let mut heap = None;
++            host.device.CreateQueryHeap(&D3D12_QUERY_HEAP_DESC {
++                Type: D3D12_QUERY_HEAP_TYPE_TIMESTAMP, Count: SLOTS * QUERIES, NodeMask: 0,
++            }, &mut heap)?;
++            let back = host.read_back_buffer(u64::from(SLOTS * QUERIES) * 8).ok_or_else(windows::core::Error::empty)?;
++            let mut mapped = std::ptr::null_mut();
++            back.Map(0, None, Some(&mut mapped))?;
++            Ok(Self { heap: heap.ok_or_else(windows::core::Error::empty)?, back, mapped: mapped as usize,
++                      frequency, free: (0..SLOTS).rev().collect() })
++        }
++    }
++
++    pub(super) fn mark(&self, slot: &Slot, list: &ID3D12GraphicsCommandList, point: u32) {
++        debug_assert!(point < QUERIES);
++        // SAFETY: the slot is exclusively owned by the plan until its existing fence is reached.
++        unsafe { list.EndQuery(&self.heap, D3D12_QUERY_TYPE_TIMESTAMP, slot.index * QUERIES + point); }
++    }
++
++    pub(super) fn resolve(&self, slot: &Slot, list: &ID3D12GraphicsCommandList, first: u32, count: u32) {
++        debug_assert!(first + count <= QUERIES);
++        let offset = slot.index * QUERIES + first;
++        // SAFETY: this list resolves only the queries already ended on this same list.
++        unsafe { list.ResolveQueryData(&self.heap, D3D12_QUERY_TYPE_TIMESTAMP, offset, count, &self.back, u64::from(offset)*8); }
++    }
++
++    fn read(&self, slot: &Slot, point: usize) -> u64 {
++        // SAFETY: the caller has waited for the plan and reads only the queries it recorded.
++        unsafe { (self.mapped as *const u64).add((slot.index * QUERIES) as usize + point).read_volatile() }
++    }
++
++    /// Called where the renderer already recycles the completed plan's command allocators.
++    pub(super) fn retire(&mut self, slot: Slot) {
++        let ns = |ticks: u64| (u128::from(ticks) * 1_000_000_000 / u128::from(self.frequency)) as u64;
++        if slot.upload {
++            let [a,b,c] = [0,1,2].map(|i| self.read(&slot, i));
++            if a != 0 && a <= b && b <= c {
++                COUNTS[0].fetch_add(1, Relaxed);
++                COUNTS[2].fetch_add(ns(b-a), Relaxed);
++                COUNTS[3].fetch_add(ns(c-b), Relaxed);
++            } else { COUNTS[6].fetch_add(1, Relaxed); }
++        }
++        if slot.compare {
++            let a = self.read(&slot,3);
++            let b = self.read(&slot,4);
++            if a != 0 && a <= b {
++                COUNTS[1].fetch_add(1, Relaxed);
++                COUNTS[4].fetch_add(ns(b-a), Relaxed);
++            } else { COUNTS[6].fetch_add(1, Relaxed); }
++        }
++        self.free.push(slot.index);
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    #[test]
++    fn buffer_timer_reads_completed_copies_and_reuses_its_own_slot() {
++        let host = host().expect("D3D12 adapter");
++        let mut clock = Clock::new(host).expect("direct-queue timestamps");
++        let (allocator, list) = host.make_prelude().unwrap();
++        let bytes = 4096usize;
++        let (source, data) = host.upload_buffer(bytes as u64).expect("upload");
++        let dest = host.read_back_buffer(bytes as u64).expect("destination");
++        let mut target = std::ptr::null_mut();
++        unsafe { dest.Map(0,None,Some(&mut target)).unwrap(); }
++        let mut spare: Vec<_> = (0..SLOTS-1).map(|_| clock.take().unwrap()).collect();
++        let mut previous = None;
++        for byte in [0x57u8, 0x9b] {
++            let mut slot = clock.take().unwrap();
++            assert!(clock.take().is_none());
++            if let Some(index) = previous { assert_eq!(slot.index,index); }
++            previous = Some(slot.index);
++            unsafe {
++                std::ptr::write_bytes(data,byte,bytes);
++                allocator.Reset().unwrap(); list.Reset(&allocator,None).unwrap();
++                clock.mark(&slot,&list,0);
++                list.CopyBufferRegion(&dest,0,&source,0,bytes as u64);
++                clock.mark(&slot,&list,1); clock.mark(&slot,&list,2);
++                clock.resolve(&slot,&list,0,3);
++                clock.mark(&slot,&list,3); clock.mark(&slot,&list,4); clock.resolve(&slot,&list,3,2);
++                list.Close().unwrap();
++                let mut fence = host.submitted.lock().unwrap_or_else(|e| e.into_inner());
++                *fence += 1;
++                host.queue.ExecuteCommandLists(&[Some(list.cast().unwrap())]);
++                host.queue.Signal(&host.fence,*fence).unwrap();
++                host.fence.SetEventOnCompletion(*fence,host.event).unwrap();
++                WaitForSingleObject(host.event,INFINITE);
++                assert!(std::slice::from_raw_parts(target as *const u8,bytes).iter().all(|&v| v==byte));
++            }
++            let readings = [0,1,2,3,4].map(|i| clock.read(&slot,i));
++            assert!(readings[0] > 0 && readings.windows(2).all(|w| w[0] <= w[1]));
++            assert!(readings[4]>readings[0]);
++            println!("Verified queue timestamps {readings:?} and {bytes} bytes of value {byte}");
++            slot.upload=true; slot.compare=true; clock.retire(slot);
++        }
++        for slot in spare.drain(..) {clock.retire(slot);}
++        assert_eq!(clock.free.len(),SLOTS as usize);
++    }
++}

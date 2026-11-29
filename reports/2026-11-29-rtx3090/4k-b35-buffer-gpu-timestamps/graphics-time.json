@@ -1,0 +1,18 @@
+{
+  "upload-control": {
+    "intervals": 16,
+    "seconds": 32.023,
+    "presents": 465,
+    "measured_fps": 14.52,
+    "engine_busy_percent": 76.81,
+    "estimated_3d_active_ms_per_present": 52.9
+  },
+  "gputime": {
+    "intervals": 14,
+    "seconds": 28.014,
+    "presents": 390,
+    "measured_fps": 13.92,
+    "engine_busy_percent": 78.72,
+    "estimated_3d_active_ms_per_present": 56.54
+  }
+}
