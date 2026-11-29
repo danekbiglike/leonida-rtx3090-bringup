@@ -1,0 +1,62 @@
+{
+  "route": {
+    "start_image": "1795951952930.jpg",
+    "end_image": "1795951982822.jpg",
+    "seconds": 29.892,
+    "presents": 502,
+    "fps": 16.793790980864447,
+    "p95_ms": 101.642,
+    "five_second_fps": [
+      13.6,
+      17.2,
+      13.8,
+      18.6,
+      23.4
+    ]
+  },
+  "samples": 29,
+  "medians": {
+    "total": 56.5,
+    "write_watch": 6.5,
+    "find_watch_ranges": 0.7,
+    "merge_title_writes": 2.3,
+    "list_steps": 26.4,
+    "refresh_in_steps": 17.3,
+    "flushes": 37.0,
+    "checked": 6076.0,
+    "clean": 5141.0,
+    "copy_fill_in_steps": 2.8,
+    "snapshots": 0.0,
+    "gpu_copy_preparation": 7.3,
+    "send_lists": 2.3,
+    "wait_submit_lock": 0.0,
+    "plan_gpu_steps": 4.2,
+    "wait_flights": 0.2,
+    "heap_records_and_sweep": 0.1,
+    "wait_heap_records": 0.7,
+    "after_send_excluded": 1.0
+  },
+  "sample_nearest_median_total": {
+    "elapsed_s": 8.4089,
+    "total": 56.5,
+    "write_watch": 6.5,
+    "find_watch_ranges": 0.7,
+    "merge_title_writes": 2.6,
+    "list_steps": 31.6,
+    "refresh_in_steps": 24.0,
+    "flushes": 36.0,
+    "checked": 5609.0,
+    "clean": 4723.0,
+    "copy_fill_in_steps": 3.1,
+    "snapshots": 0.0,
+    "gpu_copy_preparation": 7.2,
+    "send_lists": 2.0,
+    "wait_submit_lock": 0.0,
+    "plan_gpu_steps": 4.0,
+    "wait_flights": 2.1,
+    "heap_records_and_sweep": 0.0,
+    "wait_heap_records": 0.5,
+    "after_send_excluded": 1.0
+  },
+  "landmark_selection": "ordered photographs, inspected by hand"
+}

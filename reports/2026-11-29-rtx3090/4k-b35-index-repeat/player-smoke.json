@@ -1,0 +1,8 @@
+{
+  "native_4k_observed": true,
+  "window_opened": true,
+  "sha256": "a1795537e5e74e344a379acaa6ba4ac691d90a27c31fdbeab1e0ed559016e8d3",
+  "reading": "interactive shortcut, bounded smoke test",
+  "working_set_limit_gib": 8,
+  "renderer_message": "presenting to a window width=3840 height=2160 format=28"
+}

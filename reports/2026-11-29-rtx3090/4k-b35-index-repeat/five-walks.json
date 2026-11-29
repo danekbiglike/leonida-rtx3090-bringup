@@ -1,0 +1,74 @@
+{
+  "control-a": {
+    "frames": 433,
+    "seconds": 54.461,
+    "fps": 7.950643579809405,
+    "worst_five_s_fps": 0.0,
+    "median_frame_ms": 72.204,
+    "p95_ms": 132.064,
+    "submission_ms": 70.69999999999999,
+    "refresh_ms": 19.700000000000003,
+    "median_draws_per_present": 5057,
+    "gaps_above_one_second_ms": [
+      11887.897,
+      4973.796,
+      4410.186
+    ],
+    "renderer_sha256": "6fc19620037c90bffaae57ff9718d2f4d8c687c6ce8667db875479adcd633f9c"
+  },
+  "candidate-a": {
+    "frames": 217,
+    "seconds": 18.665,
+    "fps": 11.626038039110636,
+    "worst_five_s_fps": 10.0,
+    "median_frame_ms": 79.947,
+    "p95_ms": 145.21,
+    "submission_ms": 77.95,
+    "refresh_ms": 23.5,
+    "median_draws_per_present": 5402,
+    "gaps_above_one_second_ms": [],
+    "renderer_sha256": "eacaeef2280cfdd05e451576e6d79c9739d864e2a75085379e709860a0fba40b"
+  },
+  "indexed-a": {
+    "frames": 447,
+    "seconds": 36.709,
+    "fps": 12.176850363671033,
+    "worst_five_s_fps": 7.2,
+    "median_frame_ms": 68.766,
+    "p95_ms": 121.683,
+    "submission_ms": 71.4,
+    "refresh_ms": 19.200000000000003,
+    "median_draws_per_present": 2890,
+    "gaps_above_one_second_ms": [],
+    "renderer_sha256": "a1795537e5e74e344a379acaa6ba4ac691d90a27c31fdbeab1e0ed559016e8d3"
+  },
+  "control-b": {
+    "frames": 432,
+    "seconds": 39.743,
+    "fps": 10.869838713735751,
+    "worst_five_s_fps": 3.4,
+    "median_frame_ms": 67.6155,
+    "p95_ms": 148.448,
+    "submission_ms": 72.7,
+    "refresh_ms": 20.6,
+    "median_draws_per_present": 3424.5,
+    "gaps_above_one_second_ms": [
+      4421.43,
+      1031.274
+    ],
+    "renderer_sha256": "6fc19620037c90bffaae57ff9718d2f4d8c687c6ce8667db875479adcd633f9c"
+  },
+  "indexed-b": {
+    "frames": 502,
+    "seconds": 29.892,
+    "fps": 16.793790980864447,
+    "worst_five_s_fps": 13.6,
+    "median_frame_ms": 51.5875,
+    "p95_ms": 101.642,
+    "submission_ms": 56.5,
+    "refresh_ms": 17.3,
+    "median_draws_per_present": 2428.0,
+    "gaps_above_one_second_ms": [],
+    "renderer_sha256": "a1795537e5e74e344a379acaa6ba4ac691d90a27c31fdbeab1e0ed559016e8d3"
+  }
+}

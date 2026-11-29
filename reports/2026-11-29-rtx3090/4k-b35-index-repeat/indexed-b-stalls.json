@@ -1,0 +1,28 @@
+[
+  {
+    "end_relative_s": 4.230792,
+    "gap_ms": 403.686,
+    "inside_process_samples": 1,
+    "inside_disk_samples": 0,
+    "slow_copy_reports": 0
+  },
+  {
+    "end_relative_s": 26.308741,
+    "gap_ms": 283.88,
+    "inside_process_samples": 0,
+    "inside_disk_samples": 0,
+    "slow_copy_reports": 1,
+    "longest_reported_copy": {
+      "windows_thread": 22676,
+      "elapsed_us": 251322,
+      "span_bytes": 3470128,
+      "copied_bytes": 983040,
+      "run_count": 1,
+      "lock_us": 0,
+      "scan_us": 1,
+      "plan_us": 0,
+      "transfer_us": 251321,
+      "finish_us": 0
+    }
+  }
+]
