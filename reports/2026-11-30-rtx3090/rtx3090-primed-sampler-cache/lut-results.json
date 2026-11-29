@@ -1,0 +1,32 @@
+{
+  "direct": {
+    "samples": 64,
+    "nearer_to_linear": 64,
+    "matches_direct": 64
+  },
+  "store0": {
+    "samples": 64,
+    "nearer_to_linear": 64,
+    "matches_direct": 64
+  },
+  "load0": {
+    "samples": 64,
+    "nearer_to_linear": 64,
+    "matches_direct": 64
+  },
+  "wrong-order": {
+    "samples": 64,
+    "nearer_to_linear": 0,
+    "matches_direct": 0
+  },
+  "store10": {
+    "samples": 64,
+    "nearer_to_linear": 64,
+    "matches_direct": 64
+  },
+  "load10": {
+    "samples": 64,
+    "nearer_to_linear": 64,
+    "matches_direct": 64
+  }
+}

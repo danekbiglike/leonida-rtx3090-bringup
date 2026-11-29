@@ -1,0 +1,23 @@
+{
+  "store16": {
+    "total_ms": 18724.42,
+    "writer_sha256": "19901c355235f38b3fcbcfa33cd7cdc0c3929df731a45179c45784aa25f1e060"
+  },
+  "verify16": {
+    "total_ms": 18735.3,
+    "writer_sha256": "19901c355235f38b3fcbcfa33cd7cdc0c3929df731a45179c45784aa25f1e060"
+  },
+  "primed-store16": {
+    "total_ms": 18845.36,
+    "writer_sha256": "02f692c99ec19f5318da196330c79a729a7936f99fdd8cb9e3f4d5308f05f23f",
+    "library_bytes": 26224570,
+    "library_sha256": "2054677bf7d09b6e32d7272c3b961c1691e5bceefb5978f7210b7b8e1f75f9a5"
+  },
+  "primed-load16": {
+    "total_ms": 6937.39,
+    "writer_sha256": "02f692c99ec19f5318da196330c79a729a7936f99fdd8cb9e3f4d5308f05f23f",
+    "library_bytes": 26224570,
+    "library_sha256": "2054677bf7d09b6e32d7272c3b961c1691e5bceefb5978f7210b7b8e1f75f9a5"
+  },
+  "seed_bytes": 23927198
+}
