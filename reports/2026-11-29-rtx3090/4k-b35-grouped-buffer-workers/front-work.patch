@@ -1,0 +1,110 @@
+--- a/crates/victory-gpu/src/host.rs
++++ b/crates/victory-gpu/src/host.rs
+@@ -8584,6 +8584,53 @@
+ /// Since the last frame-rate line: flushes of refreshes, their refreshes,
+ /// those known to copy nothing, and those done on several threads.
+ static FLUSHES: [std::sync::atomic::AtomicU64; 4] = [const { std::sync::atomic::AtomicU64::new(0) }; 4];
++static FRONT_WORKLOAD: [std::sync::atomic::AtomicU64; 4] = [const { std::sync::atomic::AtomicU64::new(0) }; 4];
++
++/// Offer large buffer refreshes individually before batches of small ones.
++/// Each shadow occurs once in the front list and may run on any worker.
++fn front_work_groups(lengths: impl ExactSizeIterator<Item = usize>) -> Vec<std::ops::Range<usize>> {
++    let n = lengths.len();
++    if n <= 256 { return (0..n).map(|i| i..i + 1).collect(); }
++    let mut large = Vec::new();
++    let mut small: Vec<std::ops::Range<usize>> = Vec::new();
++    for (i, bytes) in lengths.enumerate() {
++        if bytes >= 256 << 10 {
++            large.push(i..i + 1);
++        } else if let Some(last) = small.last_mut() && last.end == i && last.len() < 8 {
++            last.end += 1;
++        } else {
++            small.push(i..i + 1);
++        }
++    }
++    large.extend(small);
++    large
++}
++
++#[cfg(test)]
++mod front_work_tests {
++    #[test]
++    fn front_groups_cover_each_shadow_once_and_leave_large_buffers_independent() {
++        for n in [0, 1, 255, 256, 257, 1000] {
++            for step in [1, 3, 17, 128, 1001] {
++                let sizes: Vec<_> = (0..n).map(|i| if i % step == 0 { 256 << 10 } else { 512 }).collect();
++                let jobs = super::front_work_groups(sizes.iter().copied());
++                let mut seen = vec![0; n];
++                let mut started_small = false;
++                for job in jobs {
++                    if n > 256 && sizes[job.start] >= 256 << 10 {
++                        assert!(!started_small);
++                        assert_eq!(job.len(), 1);
++                    } else {
++                        started_small = true;
++                        assert!(job.len() <= 8);
++                    }
++                    for i in job { seen[i] += 1; }
++                }
++                assert!(seen.into_iter().all(|count| count == 1));
++            }
++        }
++    }
++}
+ 
+ /// Since the last frame-rate line, nanoseconds of the submitting thread
+ /// around its submissions ([`Host::send_late`]): after one is sent, its
+@@ -9300,18 +9347,29 @@
+             crate::watch::ask_ahead(spans.iter().filter(|r| r.0.asked_ahead()).map(|r| (r.1, r.2)));
+         }
+         FLUSHES[3].fetch_add(spans.len() as u64, Ordering::Relaxed);
+-        crate::shadow::wide_each(spans.len() + due.len(), move |i| {
++        let groups = front_work_groups(spans.iter().map(|(_, from, to)| to - from));
++        FRONT_WORKLOAD[0].fetch_add(spans.len() as u64, Ordering::Relaxed);
++        FRONT_WORKLOAD[1].fetch_add(groups.len() as u64, Ordering::Relaxed);
++        FRONT_WORKLOAD[2].fetch_add(due.len() as u64, Ordering::Relaxed);
++        crate::shadow::wide_each(groups.len() + due.len(), move |i| {
+             // The textures first: they are the longer pieces.
+             let Some(i) = i.checked_sub(due.len()) else {
+                 due[i].refresh();
+                 return;
+             };
+-            let (shadow, from, to) = &spans[i];
+-            if many && shadow.nothing_new(*from, *to - *from) {
+-                FLUSHES[2].fetch_add(1, Ordering::Relaxed);
+-                return;
+-            }
+-            Self::update(shadow, *from, *to);
++            let (mut clean, mut us, mut bytes) = (0u64, 0u64, 0u64);
++            for (shadow, from, to) in &spans[groups[i].clone()] {
++                if many && shadow.nothing_new(*from, *to - *from) {
++                    clean += 1;
++                } else {
++                    let (elapsed, copied) = Self::timed_update(shadow, *from, *to);
++                    us += elapsed;
++                    bytes += copied;
++                }
++            }
++            if clean != 0 { FLUSHES[2].fetch_add(clean, Ordering::Relaxed); }
++            if us != 0 { PREPARING[0].fetch_add(us, Ordering::Relaxed); }
++            if bytes != 0 { PREPARING[1].fetch_add(bytes, Ordering::Relaxed); }
+         });
+         if ahead {
+             crate::watch::ask_ahead_done();
+@@ -9322,6 +9380,7 @@
+         PREPARING[2].fetch_sub(summed[1], Ordering::Relaxed);
+         PREPARING[0].fetch_sub(summed[0], Ordering::Relaxed);
+         PREPARING[0].fetch_add(took, Ordering::Relaxed);
++        FRONT_WORKLOAD[3].fetch_add(took, Ordering::Relaxed);
+         SPLIT[6].fetch_add(started.elapsed().as_nanos() as u64, Ordering::Relaxed);
+     }
+ 
+@@ -10188,6 +10247,8 @@
+         split_line(frames);
+         {
+             let [passes, pieces, compares] = [0, 1, 2].map(|i| CARD_PASSES[i].swap(0, Ordering::Relaxed) as f64 / frames);
++            let [buffers, groups, textures, us] = [0, 1, 2, 3].map(|i| FRONT_WORKLOAD[i].swap(0, Ordering::Relaxed) as f64 / frames);
++            tracing::info!("front work per frame: {buffers:.1} buffers, {groups:.1} buffer jobs, {textures:.1} texture jobs, {:.3} ms elapsed", us/1000.0);
+             let wc_left = crate::shadow::WC_LEFT.swap(0, Ordering::Relaxed) as f64 / 1e6 / frames;
+             let gpu_ro_left = crate::shadow::GPU_RO_LEFT.swap(0, Ordering::Relaxed) as f64 / 1e6 / frames;
+             if crate::shadow::gpu_ro_check() {

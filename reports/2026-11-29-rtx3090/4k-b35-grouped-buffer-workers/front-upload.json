@@ -1,0 +1,37 @@
+{
+  "front_groups": {
+    "samples": 35,
+    "medians": {
+      "buffers": 5084.0,
+      "buffer_jobs": 2246.5,
+      "texture_jobs": 217.8,
+      "elapsed_ms": 19.409
+    }
+  },
+  "transfer": {
+    "samples": 35,
+    "medians": {
+      "mib": 24.6,
+      "ordinary_runs": 516.0,
+      "scatter_words": 103360.0,
+      "snapshot_ms": 3.64
+    }
+  },
+  "passes": {
+    "samples": 35,
+    "medians": {
+      "rehash_dispatches": 157.0,
+      "pieces_rehashed": 278.0,
+      "compare_dispatches": 340.0
+    }
+  },
+  "staging": {
+    "samples": 35,
+    "medians": {
+      "fills": 6686.67,
+      "copies": 0.0,
+      "kib_read": 3397.0,
+      "intermediate_reads": 1326.6
+    }
+  }
+}

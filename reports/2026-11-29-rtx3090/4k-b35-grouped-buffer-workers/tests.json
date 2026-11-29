@@ -1,0 +1,43 @@
+{
+  "candidate_renderer_sha256": "ab532c711a8357ac5c886351e7ac83a9dba6e6f7ed7fcac93dab6374361306e5",
+  "tests": {
+    "unchanged_ranges_are_known": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 533 filtered out; finished in 0.00s"
+    ],
+    "grouped_work_visits_each_index_once": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 533 filtered out; finished in 0.00s"
+    ],
+    "indexed_and_appended_answers_match_single_range_containment": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 533 filtered out; finished in 0.00s"
+    ],
+    "copy_history_keeps_partial_pages_and_overlapping_ranges_distinct": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 533 filtered out; finished in 0.00s"
+    ],
+    "front_groups_cover_each_shadow_once_and_leave_large_buffers_independent": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 533 filtered out; finished in 0.00s"
+    ],
+    "joined_and_compact_spans_preserve_d3d12_bytes": [
+      "Verified 40 logical reads via 40 staging copies including destination gaps",
+      "Verified 40 logical reads via 1 staging copies including destination gaps",
+      "Verified 1200 logical reads via 1200 staging copies including destination gaps",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 533 filtered out; finished in 0.31s"
+    ],
+    "the_rest_of_the_one_asking_has_a_number_of_its_own": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 533 filtered out; finished in 0.00s"
+    ],
+    "a_depth_planes_twin_is_drawn_into_the_plane": [
+      "test resource::tests::a_depth_planes_twin_is_drawn_into_the_plane ... Verified exact R8 lighting values: publish_early=true, pixels=[0, 255, 0, 255, 255, 0, 255, 0, 0, 0, 255, 0, 255, 0, 0, 255]",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 533 filtered out; finished in 0.30s"
+    ],
+    "no_write_is_lost_between_askers": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 533 filtered out; finished in 0.28s"
+    ],
+    "batched_constant_slots_preserve_gpu_values_across_heaps": [
+      "Verified three GPU values across two heaps after repeated and missing slots",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 533 filtered out; finished in 0.35s"
+    ],
+    "landings_and_title_bytes_going_in_keep_each_others_bytes": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 533 filtered out; finished in 0.34s"
+    ]
+  }
+}
