@@ -1,0 +1,60 @@
+{
+  "route": {
+    "start_image": "1795895797411.jpg",
+    "end_image": "1795895817699.jpg",
+    "seconds": 20.288,
+    "presents": 260,
+    "fps": 12.815457413249211,
+    "p95_ms": 120.564,
+    "five_second_fps": [
+      13.2,
+      10.6,
+      15.4,
+      12.2
+    ]
+  },
+  "samples": 19,
+  "medians": {
+    "total": 66.6,
+    "write_watch": 6.0,
+    "find_watch_ranges": 0.8,
+    "merge_title_writes": 4.5,
+    "list_steps": 29.0,
+    "refresh_in_steps": 17.4,
+    "flushes": 37.0,
+    "checked": 7147.0,
+    "clean": 6214.0,
+    "copy_fill_in_steps": 2.9,
+    "snapshots": 0.0,
+    "gpu_copy_preparation": 8.7,
+    "send_lists": 2.4,
+    "wait_submit_lock": 0.0,
+    "plan_gpu_steps": 6.6,
+    "wait_flights": 7.3,
+    "heap_records_and_sweep": 0.1,
+    "wait_heap_records": 0.9,
+    "after_send_excluded": 0.7
+  },
+  "sample_nearest_median_total": {
+    "elapsed_s": 16.3596,
+    "total": 66.6,
+    "write_watch": 5.9,
+    "find_watch_ranges": 0.8,
+    "merge_title_writes": 4.5,
+    "list_steps": 32.4,
+    "refresh_in_steps": 16.0,
+    "flushes": 38.0,
+    "checked": 6830.0,
+    "clean": 5936.0,
+    "copy_fill_in_steps": 3.2,
+    "snapshots": 0.0,
+    "gpu_copy_preparation": 8.2,
+    "send_lists": 2.3,
+    "wait_submit_lock": 0.0,
+    "plan_gpu_steps": 4.4,
+    "wait_flights": 6.7,
+    "heap_records_and_sweep": 1.1,
+    "wait_heap_records": 1.1,
+    "after_send_excluded": 1.0
+  }
+}
