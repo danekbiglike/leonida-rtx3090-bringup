@@ -1,0 +1,250 @@
+--- a/crates/victory-gpu/src/watch.rs
++++ b/crates/victory-gpu/src/watch.rs
+@@ -26,6 +26,8 @@
+ //! it has nothing). `VICTORY_VIEW_GUARD=0`: each address for itself, as
+ //! before.
+ 
++mod versions;
++use versions::PageVersions;
+ use std::collections::{BTreeMap, BTreeSet};
+ use std::ops::{Bound, RangeBounds};
+ use std::sync::{Condvar, Mutex, RwLock};
+@@ -58,7 +60,7 @@
+     /// Page `page` was found written by asking `now`: the parts in `parts`
+     /// (a bit each). The asking that found it written before (0: none).
+     fn note(&mut self, page: usize, parts: u16, now: u64) -> u64 {
+-        let before = self.written.insert(page, now).unwrap_or(0);
++        let before = self.written.note(page, now);
+         if parts == WHOLE || !parts_on() {
+             self.parts.remove(&page);
+             return before;
+@@ -119,8 +121,8 @@
+ }
+ 
+ struct Journal {
+-    /// Page number в†’ the asking that last found it written.
+-    written: BTreeMap<usize, u64>,
++    /// Each page points to the last request that observed a write.
++    written: PageVersions,
+     /// The same for each of a page's sixteen parts ([`KERNEL_PAGE`]), where
+     /// the parts are known ([`parts_on`]); a page that is not here was
+     /// written whole, as far as anyone knows.
+@@ -143,7 +145,7 @@
+ /// the submitting thread, and one in six of those at the six threads beside
+ /// it, found it waiting for that lock (run pooloff1).
+ static JOURNAL: RwLock<Journal> = RwLock::new(Journal {
+-    written: BTreeMap::new(),
++    written: PageVersions::new(),
+     parts: std::collections::HashMap::with_hasher(std::hash::BuildHasherDefault::new()),
+     ahead: Vec::new(),
+     ahead_asked: 0,
+@@ -697,7 +699,7 @@
+     let (first, last) = (start / PAGE, end.div_ceil(PAGE));
+     let j = journal();
+     covers(&j.ahead, first, last)
+-        .then(|| (j.ahead_asked, j.written.range(first..last).map(|(&p, &w)| (p, w)).collect()))
++        .then(|| (j.ahead_asked, j.written.within(first, last)))
+ }
+ 
+ /// The pages of `[start, end)` (whole pages) as last written, for pages
+@@ -713,7 +715,7 @@
+         materialize(start, end.saturating_sub(start));
+     }
+     let (first, last) = (start / PAGE, end.div_ceil(PAGE));
+-    let of = |j: &Journal| -> Vec<(usize, u64)> { j.written.range(first..last).map(|(&p, &w)| (p, w)).collect() };
++    let of = |j: &Journal| -> Vec<(usize, u64)> { j.written.within(first, last) };
+     // Asked ahead with the submission's other ranges: the journal has it.
+     let ahead = |j: &Journal| covers(&j.ahead, first, last).then(|| (j.ahead_asked, of(j)));
+     if let Some(known) = ahead(&journal()) {
+@@ -806,7 +808,7 @@
+         return false;
+     };
+     (ranged != 0 || taken.iter().all(|&at| at != 0))
+-        && j.written.range(first..last).all(|(&page, &write)| write <= taken[page - first].max(ranged))
++        && j.written.all_copied(first, last, taken, ranged)
+ }
+ 
+ impl Tracked {
+@@ -3281,7 +3283,7 @@
+     #[test]
+     fn the_parts_of_a_page_written_since_it_was_taken() {
+         let mut j = Journal {
+-            written: BTreeMap::new(),
++            written: PageVersions::new(),
+             parts: std::collections::HashMap::with_hasher(std::hash::BuildHasherDefault::new()),
+             ahead: Vec::new(),
+             ahead_asked: 0,
+@@ -3715,7 +3717,7 @@
+         unsafe { ((p + PAGE) as *mut u8).write_volatile(1) };
+         ask_rest(&ranges);
+         ask_ahead(std::iter::once_with(|| panic!("a retained query must not enumerate the flush")));
+-        let last = journal().written.get(&(p / PAGE + 1)).copied();
++        let last = journal().written.within(p / PAGE + 1, p / PAGE + 2).first().map(|&(_, stamp)| stamp);
+         ask_once_end();
+         assert!(last.is_some_and(|last| last > copied), "{last:?} is not after {copied}");
+         // SAFETY: our allocation.
+--- /dev/null
++++ b/crates/victory-gpu/src/watch/versions.rs
+@@ -0,0 +1,162 @@
++//! Last observed write per 64 KiB page. Sparse ranges retain address order.
++use std::collections::BTreeMap;
++
++const PAGES: usize = 512;
++const GROUP: usize = u64::BITS as usize;
++
++struct Chunk {
++    stamp: [u64; PAGES],
++    written: [u64; PAGES / GROUP],
++    newest: [u64; PAGES / GROUP],
++}
++
++impl Chunk {
++    fn new() -> Self {
++        Self {
++            stamp: [0; PAGES],
++            written: [0; PAGES / GROUP],
++            newest: [0; PAGES / GROUP],
++        }
++    }
++
++    /// Visits only pages ever written, in ascending order. The caller can
++    /// skip a group whose newest write is already known to the whole range.
++    fn visit(
++        &self,
++        from: usize,
++        to: usize,
++        whole_range_stamp: u64,
++        mut page: impl FnMut(usize, u64) -> bool,
++    ) -> bool {
++        for group in from / GROUP..=(to - 1) / GROUP {
++            if self.newest[group] <= whole_range_stamp {
++                continue;
++            }
++            let base = group * GROUP;
++            let lo = from.saturating_sub(base);
++            let hi = (to - base).min(GROUP);
++            let mut bits = self.written[group] & (u64::MAX << lo) & (u64::MAX >> (GROUP - hi));
++            while bits != 0 {
++                let index = base + bits.trailing_zeros() as usize;
++                if !page(index, self.stamp[index]) {
++                    return false;
++                }
++                bits &= bits - 1;
++            }
++        }
++        true
++    }
++}
++
++pub(super) struct PageVersions(BTreeMap<usize, Box<Chunk>>);
++
++impl PageVersions {
++    pub(super) const fn new() -> Self {
++        Self(BTreeMap::new())
++    }
++
++    pub(super) fn note(&mut self, page: usize, generation: u64) -> u64 {
++        debug_assert_ne!(generation, 0);
++        let chunk = self
++            .0
++            .entry(page / PAGES)
++            .or_insert_with(|| Box::new(Chunk::new()));
++        let at = page % PAGES;
++        chunk.written[at / GROUP] |= 1u64 << (at % GROUP);
++        chunk.newest[at / GROUP] = chunk.newest[at / GROUP].max(generation);
++        std::mem::replace(&mut chunk.stamp[at], generation)
++    }
++
++    fn visit(
++        &self,
++        first: usize,
++        last: usize,
++        ranged: u64,
++        mut page: impl FnMut(usize, u64) -> bool,
++    ) -> bool {
++        if first >= last {
++            return true;
++        }
++        for (&key, chunk) in self.0.range(first / PAGES..=(last - 1) / PAGES) {
++            let base = key * PAGES;
++            if !chunk.visit(
++                first.saturating_sub(base),
++                (last - base).min(PAGES),
++                ranged,
++                |idx, stamp| page(base + idx, stamp),
++            ) {
++                return false;
++            }
++        }
++        true
++    }
++
++    pub(super) fn within(&self, first: usize, last: usize) -> Vec<(usize, u64)> {
++        let mut out = Vec::new();
++        self.visit(first, last, 0, |page, stamp| {
++            out.push((page, stamp));
++            true
++        });
++        out
++    }
++
++    pub(super) fn all_copied(
++        &self,
++        first: usize,
++        last: usize,
++        copied: &[u64],
++        ranged: u64,
++    ) -> bool {
++        if copied.len() == 1 && last - first == 1 {
++            return self
++                .0
++                .get(&(first / PAGES))
++                .is_none_or(|chunk| chunk.stamp[first % PAGES] <= copied[0].max(ranged));
++        }
++        self.visit(first, last, ranged, |page, stamp| {
++            stamp <= copied[page - first].max(ranged)
++        })
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn sparse_page_versions_match_the_ordered_journal() {
++        let mut chunks = PageVersions::new();
++        let mut tree = BTreeMap::new();
++        for round in 0..4 {
++            for page in (0..1618).step_by(3 + round) {
++                let stamp = 1 + ((page * 17 + round * 57) % 300) as u64;
++                assert_eq!(
++                    chunks.note(page, stamp),
++                    tree.insert(page, stamp).unwrap_or(0)
++                );
++            }
++        }
++        chunks.note(2_000_000, 567);
++        tree.insert(2_000_000, 567);
++        assert_eq!(
++            chunks.within(0, 2_000_001),
++            tree.iter().map(|(&p, &s)| (p, s)).collect::<Vec<_>>()
++        );
++        for start in [0, 1, 60, 63, 64, 65, 502, 511, 512, 1023, 1500, 1600, 1999] {
++            for len in [0, 1, 2, 5, 64, 65, 143, 515] {
++                let end = start + len;
++                let expected: Vec<_> = tree.range(start..end).map(|(&p, &s)| (p, s)).collect();
++                assert_eq!(chunks.within(start, end), expected);
++                let copied: Vec<_> = (start..end).map(|p| (p % 301) as u64).collect();
++                for ranged in [0, 1, 118, 200, 299, 300, 700] {
++                    assert_eq!(
++                        chunks.all_copied(start, end, &copied, ranged),
++                        expected
++                            .iter()
++                            .all(|&(p, s)| s <= copied[p - start].max(ranged))
++                    );
++                }
++            }
++        }
++    }
++}

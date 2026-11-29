@@ -1,0 +1,46 @@
+{
+  "reference": {
+    "start_image": "1795954671585.jpg",
+    "end_image": "1795954695574.jpg",
+    "seconds": 23.989,
+    "presents": 339,
+    "fps": 14.13147692692484,
+    "p95_ms": 113.601,
+    "five_second_fps": [
+      13.8,
+      17.0,
+      13.6,
+      15.2
+    ]
+  },
+  "inplace": {
+    "start_image": "1795955182762.jpg",
+    "end_image": "1795955208585.jpg",
+    "seconds": 25.823,
+    "presents": 398,
+    "fps": 15.412616659567052,
+    "p95_ms": 103.49,
+    "five_second_fps": [
+      15.8,
+      15.8,
+      16.2,
+      16.0,
+      13.8
+    ]
+  },
+  "pages": {
+    "start_image": "1795956134724.jpg",
+    "end_image": "1795956162558.jpg",
+    "seconds": 27.834,
+    "presents": 363,
+    "fps": 13.041603793921103,
+    "p95_ms": 112.408,
+    "five_second_fps": [
+      12.2,
+      14.6,
+      13.4,
+      13.4,
+      12.6
+    ]
+  }
+}
