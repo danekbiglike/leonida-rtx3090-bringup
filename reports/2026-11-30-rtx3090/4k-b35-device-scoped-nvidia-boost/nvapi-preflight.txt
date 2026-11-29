@@ -1,0 +1,2 @@
+initial=0 original_latency=0 boost_request=0 observed_status=0 latency_with_boost=0 reset_request=0
+unload=0

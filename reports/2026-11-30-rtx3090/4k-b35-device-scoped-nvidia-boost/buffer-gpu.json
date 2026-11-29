@@ -1,0 +1,44 @@
+{
+  "listtime": {
+    "route_presents": 441,
+    "reports": 30,
+    "coverage_seconds": 30.201448,
+    "totals": {
+      "presents": 420,
+      "uploads": 5207,
+      "checks": 5702,
+      "upload_ns": 907862336,
+      "rehash_ns": 49650368,
+      "compare_ns": 250536960,
+      "full": 0,
+      "invalid": 0,
+      "unsampled": 0
+    },
+    "gpu_ms_per_present": {
+      "upload": 2.1616,
+      "rehash": 0.1182,
+      "compare": 0.5965
+    }
+  },
+  "deviceboost": {
+    "route_presents": 468,
+    "reports": 33,
+    "coverage_seconds": 33.192104,
+    "totals": {
+      "presents": 453,
+      "uploads": 5449,
+      "checks": 6047,
+      "upload_ns": 1000394976,
+      "rehash_ns": 56832608,
+      "compare_ns": 272867328,
+      "full": 0,
+      "invalid": 0,
+      "unsampled": 0
+    },
+    "gpu_ms_per_present": {
+      "upload": 2.2084,
+      "rehash": 0.1255,
+      "compare": 0.6024
+    }
+  }
+}

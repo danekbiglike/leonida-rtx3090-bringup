@@ -1,0 +1,62 @@
+--- a/crates/victory-gpu/build.rs
++++ b/crates/victory-gpu/build.rs
+@@ -16,6 +16,11 @@
+ }
+ 
+ fn main() {
++    for name in ["VICTORY_CLOCK_LIB_DIR", "VICTORY_NVAPI_LIB_DIR"] {
++        println!("cargo:rerun-if-env-changed={name}");
++        let directory = std::env::var(name).expect("device boost build requires the NVIDIA and bridge libraries");
++        println!("cargo:rustc-link-search=native={directory}");
++    }
+     let here = PathBuf::from(std::env::var_os("CARGO_MANIFEST_DIR").unwrap_or_default());
+     let crates = here.join("..");
+     let root = crates.join("..");
+--- a/crates/victory-gpu/src/host.rs
++++ b/crates/victory-gpu/src/host.rs
+@@ -4378,6 +4378,7 @@
+ mod place;
+ mod front_ranges;
+ mod buffer_clock;
++mod device_clock;
+ mod send;
+ pub(crate) use send::{goes_as_words, words_under};
+ pub(crate) mod spans;
+--- a/crates/victory-gpu/src/host/buffer_clock.rs
++++ b/crates/victory-gpu/src/host/buffer_clock.rs
+@@ -15,6 +15,7 @@
+         if !in_cell { return; }
+         ACTIVE.store(true, Relaxed);
+     }
++    super::device_clock::update();
+     let [uploads, checks, upload_ns, rehash_ns, compare_ns, full, invalid, unsampled] =
+         COUNTS.each_ref().map(|n| n.load(Relaxed));
+     tracing::info!(target: "victory_gpu::host::slow_refresh", uploads, checks, upload_ns, rehash_ns,
+--- /dev/null
++++ b/crates/victory-gpu/src/host/device_clock.rs
+@@ -0,0 +1,25 @@
++use std::path::PathBuf;
++use std::sync::{Mutex, OnceLock};
++use windows::core::Interface;
++
++#[link(name = "victory_clock", kind = "static")]
++#[link(name = "nvapi64", kind = "static")]
++unsafe extern "C" {
++    fn victory_request_device_boost(device: *mut std::ffi::c_void, enabled: i32) -> i32;
++}
++
++/// Called by the existing five-second benchmark report after entering the cell.
++pub(super) fn update() {
++    static CONTROL: OnceLock<Option<PathBuf>> = OnceLock::new();
++    static REQUESTED: Mutex<Option<bool>> = Mutex::new(None);
++    let Some(control) = CONTROL.get_or_init(|| std::env::var_os("VICTORY_FRAME_CSV")
++        .map(|path| PathBuf::from(path).with_file_name("disable-device-boost.txt"))) else { return };
++    let Some(host) = super::HOST.get().and_then(Option::as_ref) else { return };
++    let enabled = !control.is_file();
++    let mut previous = REQUESTED.lock().unwrap_or_else(|e| e.into_inner());
++    if *previous == Some(enabled) { return; }
++    // SAFETY: the retained host owns this live ID3D12Device throughout this request.
++    let status = unsafe { victory_request_device_boost(host.device.as_raw(), i32::from(enabled)) };
++    *previous = Some(enabled);
++    tracing::info!(enabled, status, "benchmark NVIDIA device boost request");
++}

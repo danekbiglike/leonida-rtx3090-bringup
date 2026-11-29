@@ -1,0 +1,35 @@
+{
+  "listtime": {
+    "board_samples": 16,
+    "clock_min_mhz": 1275.0,
+    "clock_median_mhz": 1515.0,
+    "clock_max_mhz": 1845.0,
+    "board_mean_w": 160.92,
+    "board_peak_w": 213.28,
+    "peak_temp_c": null,
+    "pstates": {
+      "P0": 16
+    },
+    "requests": []
+  },
+  "deviceboost": {
+    "board_samples": 17,
+    "clock_min_mhz": 1095.0,
+    "clock_median_mhz": 1320.0,
+    "clock_max_mhz": 1620.0,
+    "board_mean_w": 143.07,
+    "board_peak_w": 184.06,
+    "peak_temp_c": 57,
+    "pstates": {
+      "P0": 12,
+      "P3": 5
+    },
+    "requests": [
+      {
+        "seconds_from_route_start": -172.342,
+        "boost": true,
+        "nvapi_status": 0
+      }
+    ]
+  }
+}

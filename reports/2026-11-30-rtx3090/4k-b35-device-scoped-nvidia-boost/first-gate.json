@@ -1,0 +1,32 @@
+{
+  "listtime": {
+    "start_image": "1795979907143.jpg",
+    "end_image": "1795979934211.jpg",
+    "seconds": 27.068,
+    "presents": 370,
+    "fps": 13.669277375498742,
+    "p95_ms": 100.424,
+    "five_second_fps": [
+      13.4,
+      11.2,
+      14.0,
+      15.2,
+      13.8
+    ]
+  },
+  "deviceboost": {
+    "start_image": "1795987428424.jpg",
+    "end_image": "1795987458178.jpg",
+    "seconds": 29.754,
+    "presents": 408,
+    "fps": 13.712442024601733,
+    "p95_ms": 101.94,
+    "five_second_fps": [
+      13.8,
+      14.2,
+      13.6,
+      13.0,
+      14.4
+    ]
+  }
+}
