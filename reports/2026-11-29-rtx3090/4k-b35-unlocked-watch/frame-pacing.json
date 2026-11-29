@@ -1,0 +1,18 @@
+{
+  "upload-control": {
+    "presents": 476,
+    "seconds": 32.737,
+    "sliding_five_second_min_fps": 11.6,
+    "worst_window_start_seconds": 18.475593,
+    "complete_intervals": 475,
+    "complete_intervals_at_or_below_40ms_percent": 3.79
+  },
+  "unlocked": {
+    "presents": 599,
+    "seconds": 57.715,
+    "sliding_five_second_min_fps": 0.0,
+    "worst_window_start_seconds": 11.827338,
+    "complete_intervals": 598,
+    "complete_intervals_at_or_below_40ms_percent": 3.68
+  }
+}

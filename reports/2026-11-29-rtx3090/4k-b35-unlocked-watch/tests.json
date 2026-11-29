@@ -1,0 +1,13 @@
+{
+  "tests": {
+    "no_write_is_lost_when_faults_take_no_lock": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 533 filtered out; finished in 0.17s"
+    ],
+    "faults_that_take_no_lock_tell_the_same": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 533 filtered out; finished in 0.02s"
+    ]
+  },
+  "changed_environment": "VICTORY_FAULT_UNLOCKED=1",
+  "candidate_renderer_sha256": "a1795537e5e74e344a379acaa6ba4ac691d90a27c31fdbeab1e0ed559016e8d3",
+  "trial_launcher_sha256": "4231b3a2e98a1f248da7bf51f87bd12f76f87740404efa0279cdbcc26815df88"
+}
