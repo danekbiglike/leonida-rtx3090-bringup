@@ -1,0 +1,94 @@
+{
+  "upload-control": {
+    "native_fps": 14.540122796835384,
+    "all_process_faults": {
+      "delta": 940437,
+      "sample_seconds": 32.0211,
+      "per_second": 29369.32
+    },
+    "hard_process_faults": {
+      "delta": 407,
+      "sample_seconds": 31.001,
+      "per_second": 13.13
+    },
+    "median_resident_gib": 7.988,
+    "min_free_physical_gib": 5.736,
+    "ceiling_history": [
+      {
+        "relative_s": -438.176,
+        "limit_gib": 8.0
+      }
+    ]
+  },
+  "resident": {
+    "native_fps": 12.068713806024624,
+    "all_process_faults": {
+      "delta": 1267671,
+      "sample_seconds": 40.034,
+      "per_second": 31664.83
+    },
+    "hard_process_faults": {
+      "delta": 280,
+      "sample_seconds": 39.9985,
+      "per_second": 7.0
+    },
+    "median_resident_gib": 9.975,
+    "min_free_physical_gib": 5.366,
+    "ceiling_history": [
+      {
+        "relative_s": -421.119,
+        "limit_gib": 8.0
+      },
+      {
+        "relative_s": -118.264,
+        "limit_gib": 9.0
+      },
+      {
+        "relative_s": -112.203,
+        "limit_gib": 10.0
+      }
+    ]
+  },
+  "indexed-a": {
+    "native_fps": 12.176850363671033,
+    "all_process_faults": {
+      "delta": 1521100,
+      "sample_seconds": 36.1117,
+      "per_second": 42122.04
+    },
+    "hard_process_faults": {
+      "delta": 411,
+      "sample_seconds": 34.999,
+      "per_second": 11.74
+    },
+    "median_resident_gib": 7.988,
+    "min_free_physical_gib": 6.16,
+    "ceiling_history": [
+      {
+        "relative_s": -466.112,
+        "limit_gib": 8.0
+      }
+    ]
+  },
+  "indexed-b": {
+    "native_fps": 16.793790980864447,
+    "all_process_faults": {
+      "delta": 746917,
+      "sample_seconds": 29.0264,
+      "per_second": 25732.34
+    },
+    "hard_process_faults": {
+      "delta": 257,
+      "sample_seconds": 27.9997,
+      "per_second": 9.18
+    },
+    "median_resident_gib": 7.996,
+    "min_free_physical_gib": 6.522,
+    "ceiling_history": [
+      {
+        "relative_s": -474.989,
+        "limit_gib": 8.0
+      }
+    ]
+  }
+}

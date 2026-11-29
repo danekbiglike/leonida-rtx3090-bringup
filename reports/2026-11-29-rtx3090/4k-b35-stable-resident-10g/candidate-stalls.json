@@ -1,0 +1,32 @@
+[
+  {
+    "end_relative_s": 19.063496,
+    "gap_ms": 278.13,
+    "inside_process_samples": 0,
+    "inside_disk_samples": 0,
+    "slow_copy_reports": 1,
+    "longest_reported_copy": {
+      "windows_thread": 24984,
+      "elapsed_us": 240324,
+      "span_bytes": 4129424,
+      "copied_bytes": 720896,
+      "run_count": 2,
+      "lock_us": 0,
+      "scan_us": 2,
+      "plan_us": 2,
+      "transfer_us": 240319,
+      "finish_us": 1
+    }
+  },
+  {
+    "end_relative_s": 3.189156,
+    "gap_ms": 258.797,
+    "inside_process_samples": 0,
+    "inside_disk_samples": 1,
+    "slow_copy_reports": 0,
+    "system_pages_in_per_s_median": 995.990339,
+    "paging_disk_read_mib_per_s_median": 0.5507759074735642,
+    "process_logical_processors_median": 8.23,
+    "busiest_thread_logical_processors_median": 0.51
+  }
+]

@@ -1,0 +1,23 @@
+[
+  {
+    "end_relative_s": 27.3759,
+    "gap_ms": 585.502,
+    "inside_process_samples": 0,
+    "inside_disk_samples": 1,
+    "slow_copy_reports": 2,
+    "system_pages_in_per_s_median": 1703.223463,
+    "paging_disk_read_mib_per_s_median": 6.368022984615326,
+    "longest_reported_copy": {
+      "windows_thread": 20188,
+      "elapsed_us": 488996,
+      "span_bytes": 28311552,
+      "copied_bytes": 7798784,
+      "run_count": 77,
+      "lock_us": 0,
+      "scan_us": 11,
+      "plan_us": 2,
+      "transfer_us": 488983,
+      "finish_us": 0
+    }
+  }
+]
