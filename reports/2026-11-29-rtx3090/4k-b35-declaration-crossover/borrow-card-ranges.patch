@@ -1,0 +1,205 @@
+--- a/crates/victory-gpu/src/host.rs
++++ b/crates/victory-gpu/src/host.rs
+@@ -5,7 +5,7 @@
+ //! (unless `VICTORY_LATE_WAIT=1`, see [`late`]);
+ //! overlap them with per-submission fences once more than clears run.
+ 
+-use std::sync::atomic::{AtomicU32, Ordering};
++use std::sync::atomic::{AtomicU32, AtomicU64, Ordering};
+ use std::sync::{Mutex, OnceLock};
+ 
+ use anyhow::Context;
+@@ -3231,6 +3231,92 @@
+ /// (address, end).
+ type Declared = (std::sync::Arc<crate::shadow::Shadow>, Vec<(usize, usize)>);
+ 
++static CARD_DECLARED_FAST: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
++static CARD_DECLARED_COUNTS: [[AtomicU64; 5]; 2] = [const { [const { AtomicU64::new(0) }; 5] }; 2];
++
++fn original_card_spans(ranges: &[(usize, usize)]) -> Vec<(usize, usize)> {
++    let mut sorted = ranges.to_vec();
++    sorted.sort_unstable();
++    let mut spans: Vec<(usize, usize)> = Vec::new();
++    for (from, to) in sorted {
++        match spans.last_mut() {
++            Some(last) if from <= last.1 => last.1 = last.1.max(to),
++            _ => spans.push((from, to)),
++        }
++    }
++    spans
++}
++
++// Change arms only at frame telemetry boundaries. Record the mode used by each
++// actual submission separately so an in-flight operation crossing a boundary is visible.
++fn card_declared_line() {
++    static INDEX: AtomicU64 = AtomicU64::new(0);
++    static ARMED: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
++    if !ARMED.load(Ordering::Relaxed) {
++        let cell = std::env::var_os("VICTORY_FRAME_CSV").is_some_and(|csv|
++            std::path::Path::new(&csv).with_file_name("cell-begin-ms.txt").is_file());
++        if !cell { return; }
++        ARMED.store(true, Ordering::Relaxed);
++    }
++    let block = INDEX.fetch_add(1, Ordering::Relaxed);
++    let next = [false,true,true,false,true,false,false,true][block as usize % 8];
++    let previous = CARD_DECLARED_FAST.swap(next, Ordering::Relaxed);
++    for (mode, counts) in CARD_DECLARED_COUNTS.iter().enumerate() {
++        let [calls, total, borrowed, ordered, spans] = std::array::from_fn(|i| counts[i].swap(0, Ordering::Relaxed));
++        tracing::info!(target: "victory_gpu::host::slow_refresh", block, previous=usize::from(previous),
++            next=usize::from(next), mode, calls, total, borrowed, ordered, spans, "card declaration crossover");
++    }
++}
++
++/// Borrow separated ordered ranges as recorded. Overlapping, adjacent or unordered
++/// declarations share one scratch vector for this submission, under the existing plan lock.
++fn card_declared_spans<'a>(rows: &'a [(usize, usize)], scratch: &'a mut Vec<(usize, usize)>) -> &'a [(usize, usize)] {
++    if rows.windows(2).all(|pair| pair[0] <= pair[1] && pair[0].1 < pair[1].0) {
++        return rows;
++    }
++    scratch.clear();
++    scratch.extend_from_slice(rows);
++    scratch.sort_unstable();
++    scratch.dedup_by(|next, previous| {
++        if next.0 <= previous.1 {
++            previous.1 = previous.1.max(next.1);
++            true
++        } else {
++            false
++        }
++    });
++    scratch
++}
++
++#[cfg(test)]
++#[test]
++fn borrowed_card_spans_preserve_the_ordered_union() {
++    let shapes = [(0,0), (0,1), (1,2), (2,4), (0,4), (7,8), (usize::MAX-1,usize::MAX)];
++    let mut scratch = Vec::new();
++    for length in 0..=5 {
++        for mut shape in 0..shapes.len().pow(length) {
++            let mut input = Vec::new();
++            for _ in 0..length {
++                input.push(shapes[shape % shapes.len()]);
++                shape /= shapes.len();
++            }
++            let mut sorted = input.clone();
++            sorted.sort_unstable();
++            let mut expected = Vec::<(usize,usize)>::new();
++            for (from,to) in sorted {
++                match expected.last_mut() {
++                    Some(last) if from <= last.1 => last.1 = last.1.max(to),
++                    _ => expected.push((from,to)),
++                }
++            }
++            let result = card_declared_spans(&input, &mut scratch);
++            assert_eq!(result, expected);
++            if !input.is_empty() && input == expected { assert_eq!(result.as_ptr(), input.as_ptr()); }
++        }
++    }
++}
++
++
+ /// What [`Host::submit`] hands back for a submission it sent and did not
+ /// wait for.
+ struct Sent {
+@@ -4955,11 +5041,25 @@
+             return None;
+         }
+         // The ranges this submission's shaders may write, per copy.
+-        let declared: Vec<Declared> = declared.iter().filter(|(shadow, _)| shadow.carded()).cloned().collect();
+-        let declared = if crate::picked::lands() { crate::picked::with(declared, &picked.written) } else { declared };
+-        // (Of a copy with a declared range here, that says it.)
+-        let looked: Vec<&crate::picked::Range> =
+-            picked.looked.iter().filter(|l| !declared.iter().any(|(s, _)| Arc::ptr_eq(s, &l.0))).collect();
++        // Only a merge with picked writes needs to own and extend the range vectors.
++        let faster = CARD_DECLARED_FAST.load(Ordering::Relaxed);
++        let merged = if !faster || (crate::picked::lands() && !picked.written.is_empty()) {
++            let carded = declared.iter().filter(|(shadow, _)| shadow.carded()).cloned().collect();
++            Some(if crate::picked::lands() { crate::picked::with(carded, &picked.written) } else { carded })
++        } else {
++            None
++        };
++        let source = merged.as_deref().unwrap_or(declared);
++        let rows = || source.iter().filter(|(shadow, _)| merged.is_some() || shadow.carded());
++        let mut looked = Vec::new();
++        if !picked.looked.is_empty() {
++            if faster && picked.looked.len() >= 8 && source.len() >= 8 {
++                let keys: ByCopy<()> = rows().map(|(shadow, _)| (Arc::as_ptr(shadow) as usize, ())).collect();
++                looked.extend(picked.looked.iter().filter(|r| !keys.contains_key(&(Arc::as_ptr(&r.0) as usize))));
++            } else {
++                looked.extend(picked.looked.iter().filter(|r| !rows().any(|(shadow, _)| Arc::ptr_eq(shadow, &r.0))));
++            }
++        }
+         // With the relay: the order of the queue is held from here until
+         // what is taken is on the queue, and the taking is numbered.
+         let mut order = relay().then(|| QUEUE_ORDER.lock().unwrap_or_else(|e| e.into_inner()));
+@@ -4973,7 +5073,7 @@
+         let gathering = crate::timeline::span("copies in the card's memory: what changed");
+         let mut dirty = crate::shadow::card_dirty(sent_as);
+         gathering.end();
+-        if declared.is_empty() && dirty.is_empty() && looked.is_empty() {
++        if dirty.is_empty() && looked.is_empty() && rows().next().is_none() {
+             return None;
+         }
+         let mut work = CARD_WORK.lock().unwrap_or_else(|e| e.into_inner());
+@@ -4981,7 +5081,7 @@
+         // A copy whose shader writes are declared for the first time gets
+         // its bytes from before, whole.
+         let mut whole: Vec<Arc<crate::shadow::Shadow>> = Vec::new();
+-        for shadow in declared.iter().map(|d| &d.0).chain(looked.iter().map(|l| &l.0)) {
++        for shadow in rows().map(|d| &d.0).chain(looked.iter().map(|l| &l.0)) {
+             if shadow.card_make_before(|size| {
+                 let before = self.uav_buffer(crate::shadow::card_hash_bytes(size))?;
+                 name(&before, || "title buffer on the card, hashes of its pieces".into());
+@@ -5123,18 +5223,22 @@
+         // Each byte once, as the copy-back joins the declared ranges. The
+         // results go behind those of plans still in the air.
+         let mut at = work.taken;
+-        for (shadow, ranges) in &declared {
+-            let mut sorted = ranges.clone();
+-            sorted.sort_unstable();
+-            let mut spans: Vec<(usize, usize)> = Vec::new();
+-            for (from, to) in sorted {
+-                match spans.last_mut() {
+-                    Some(last) if from <= last.1 => last.1 = last.1.max(to),
+-                    _ => spans.push((from, to)),
+-                }
+-            }
++        let mut scratch = Vec::new();
++        let mut range_counts = [1_u64, 0, 0, 0, 0];
++        for (shadow, ranges) in rows() {
++            range_counts[1] += 1;
++            if merged.is_none() { range_counts[2] += 1; }
++            let original;
++            let spans = if faster {
++                card_declared_spans(ranges, &mut scratch)
++            } else {
++                original = original_card_spans(ranges);
++                original.as_slice()
++            };
++            if !ranges.is_empty() && spans.as_ptr() == ranges.as_ptr() { range_counts[3] += 1; }
++            range_counts[4] += spans.len() as u64;
+             let twin = shadow.card_sides().is_some_and(|(_, before, _)| before.is_some());
+-            for (from, to) in spans {
++            for &(from, to) in spans {
+                 let Some(span) = shadow.card_span(from, to) else {
+                     continue;
+                 };
+@@ -5151,6 +5255,9 @@
+                     at += span.pieces;
+                 }
+             }
++        }
++        for (total, count) in CARD_DECLARED_COUNTS[usize::from(faster)].iter().zip(range_counts) {
++            total.fetch_add(count, Ordering::Relaxed);
+         }
+         for (shadow, from, len) in looked {
+             let twin = shadow.card_sides().is_some_and(|(_, before, _)| before.is_some());
+@@ -10208,6 +10315,7 @@
+         crate::shadow::back_line(frames);
+         submit_split_line(frames);
+         buffer_clock::line();
++        card_declared_line();
+         fresh_open_line(frames);
+         crate::heap_marks::line(frames);
+         #[cfg(feature = "diagnostics")]

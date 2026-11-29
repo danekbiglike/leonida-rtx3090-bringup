@@ -1,0 +1,117 @@
+{
+  "route": {
+    "start_image": "1795980938594.jpg",
+    "end_image": "1795980974938.jpg",
+    "seconds": 36.344,
+    "presents": 461,
+    "fps": 12.684349548756328,
+    "p95_ms": 121.532,
+    "five_second_fps": [
+      11.4,
+      12.4,
+      15.8,
+      13.4,
+      12.2,
+      12.2,
+      12.4
+    ]
+  },
+  "complete_native_intervals": 34,
+  "baseline": {
+    "seconds": 17.598699,
+    "presents": 225,
+    "fps": 12.785,
+    "complete_present_intervals": 208,
+    "mean_interval_ms": 77.016,
+    "median_interval_ms": 74.757,
+    "p95_interval_ms": 115.861,
+    "card_preparation_reports": 17,
+    "mean_card_preparation_ms": 10.382,
+    "mean_total_submission_ms": 72.929,
+    "own_mode_plan_calls": 3064,
+    "other_mode_plan_calls": 0,
+    "declared_rows": 75095,
+    "borrowed_rows": 0,
+    "already_ordered_rows": 0
+  },
+  "candidate": {
+    "seconds": 17.697956,
+    "presents": 226,
+    "fps": 12.77,
+    "complete_present_intervals": 209,
+    "mean_interval_ms": 77.228,
+    "median_interval_ms": 75.691,
+    "p95_interval_ms": 115.752,
+    "card_preparation_reports": 17,
+    "mean_card_preparation_ms": 9.718,
+    "mean_total_submission_ms": 72.488,
+    "own_mode_plan_calls": 3086,
+    "other_mode_plan_calls": 0,
+    "declared_rows": 75469,
+    "borrowed_rows": 75469,
+    "already_ordered_rows": 74924
+  },
+  "matched_draw_weight": 169,
+  "draw_band_adjusted_mean_ms": [
+    76.966,
+    77.349
+  ],
+  "balanced_four_interval_groups": [
+    {
+      "group": 33,
+      "baseline_fps": 12.797,
+      "candidate_fps": 10.79,
+      "difference_card_cpu_ms": -1.75,
+      "difference_fps": -2.007
+    },
+    {
+      "group": 34,
+      "baseline_fps": 12.225,
+      "candidate_fps": 13.026,
+      "difference_card_cpu_ms": -3.25,
+      "difference_fps": 0.801
+    },
+    {
+      "group": 35,
+      "baseline_fps": 15.116,
+      "candidate_fps": 15.353,
+      "difference_card_cpu_ms": 0.9,
+      "difference_fps": 0.237
+    },
+    {
+      "group": 36,
+      "baseline_fps": 15.94,
+      "candidate_fps": 13.644,
+      "difference_card_cpu_ms": 1.2,
+      "difference_fps": -2.296
+    },
+    {
+      "group": 37,
+      "baseline_fps": 11.176,
+      "candidate_fps": 12.748,
+      "difference_card_cpu_ms": -0.95,
+      "difference_fps": 1.572
+    },
+    {
+      "group": 38,
+      "baseline_fps": 13.106,
+      "candidate_fps": 13.041,
+      "difference_card_cpu_ms": -0.65,
+      "difference_fps": -0.065
+    },
+    {
+      "group": 39,
+      "baseline_fps": 11.477,
+      "candidate_fps": 11.971,
+      "difference_card_cpu_ms": -0.55,
+      "difference_fps": 0.494
+    },
+    {
+      "group": 40,
+      "baseline_fps": 11.858,
+      "candidate_fps": 13.314,
+      "difference_card_cpu_ms": -0.05,
+      "difference_fps": 1.456
+    }
+  ]
+}

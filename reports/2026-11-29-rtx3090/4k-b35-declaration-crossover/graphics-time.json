@@ -1,0 +1,18 @@
+{
+  "gputime": {
+    "intervals": 14,
+    "seconds": 28.014,
+    "presents": 390,
+    "measured_fps": 13.92,
+    "engine_busy_percent": 78.72,
+    "estimated_3d_active_ms_per_present": 56.54
+  },
+  "borrow": {
+    "intervals": 17,
+    "seconds": 34.031,
+    "presents": 439,
+    "measured_fps": 12.9,
+    "engine_busy_percent": 78.94,
+    "estimated_3d_active_ms_per_present": 61.19
+  }
+}
