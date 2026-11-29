@@ -1,0 +1,30 @@
+[
+  {
+    "attempt": "rootcontrol-try1",
+    "exception": "victory-image-b99f876b74d4a77f.dll+0x23cf683 (write 0x0: nothing mapped there)",
+    "guest_exception": "0xc0000005",
+    "last_timestamp_before_first_chance_utc": "2026-11-29T20:55:10.951716Z",
+    "seconds_since_memory_sample": 0.101522,
+    "job_events": 0,
+    "private_bytes": 31354986496,
+    "working_set_bytes": 8589045760,
+    "process_limit_bytes": 42555109376,
+    "physical_available_bytes": 6505222144,
+    "system_commit_limit_bytes": 77131993088,
+    "system_commit_bytes": 58621997056
+  },
+  {
+    "attempt": "rootcontrol-try2",
+    "exception": "victory-image-b99f876b74d4a77f.dll+0x23cf683 (write 0x0: nothing mapped there)",
+    "guest_exception": "0xc0000005",
+    "last_timestamp_before_first_chance_utc": "2026-11-29T21:01:23.555575Z",
+    "seconds_since_memory_sample": 0.446817,
+    "job_events": 0,
+    "private_bytes": 26929721344,
+    "working_set_bytes": 8587972608,
+    "process_limit_bytes": 42517483520,
+    "physical_available_bytes": 5320916992,
+    "system_commit_limit_bytes": 77131993088,
+    "system_commit_bytes": 54111989760
+  }
+]
