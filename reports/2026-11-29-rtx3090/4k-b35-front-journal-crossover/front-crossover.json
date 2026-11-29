@@ -1,0 +1,73 @@
+{
+  "route": {
+    "start_image": "1795981710187.jpg",
+    "end_image": "1795981737539.jpg",
+    "seconds": 27.352,
+    "presents": 390,
+    "fps": 14.258555133079847,
+    "p95_ms": 97.311,
+    "five_second_fps": [
+      15.6,
+      13.4,
+      13.4,
+      15.6,
+      13.6
+    ]
+  },
+  "reference": {
+    "reports": 13,
+    "seconds": 13.52454,
+    "frames": 198,
+    "fps": 14.64,
+    "mean_refresh_ms": 19.269,
+    "mean_submit_ms": 61.615,
+    "mean_buffer_checks": 6436.9,
+    "mature_clean": 0,
+    "mature_dirty": 0,
+    "mature_fallback": 0
+  },
+  "snapshot": {
+    "reports": 12,
+    "seconds": 12.41274,
+    "frames": 172,
+    "fps": 13.857,
+    "mean_refresh_ms": 20.183,
+    "mean_submit_ms": 64.392,
+    "mean_buffer_checks": 6335.0,
+    "mature_clean": 248832,
+    "mature_dirty": 38144,
+    "mature_fallback": 598272
+  },
+  "balanced_block_differences": [
+    {
+      "group": 26,
+      "delta_refresh_ms": 0.8,
+      "delta_submit_ms": 0.3,
+      "delta_fps": 0.112
+    },
+    {
+      "group": 27,
+      "delta_refresh_ms": 2.5,
+      "delta_submit_ms": -0.1,
+      "delta_fps": -0.44
+    },
+    {
+      "group": 28,
+      "delta_refresh_ms": 0.2,
+      "delta_submit_ms": 1.0,
+      "delta_fps": -0.227
+    },
+    {
+      "group": 29,
+      "delta_refresh_ms": -1.75,
+      "delta_submit_ms": 2.8,
+      "delta_fps": -1.115
+    },
+    {
+      "group": 30,
+      "delta_refresh_ms": 0.75,
+      "delta_submit_ms": 6.35,
+      "delta_fps": -1.881
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "gputime": {
+    "intervals": 14,
+    "seconds": 28.014,
+    "presents": 390,
+    "measured_fps": 13.92,
+    "engine_busy_percent": 78.72,
+    "estimated_3d_active_ms_per_present": 56.54
+  },
+  "ahead": {
+    "intervals": 12,
+    "seconds": 24.013,
+    "presents": 343,
+    "measured_fps": 14.28,
+    "engine_busy_percent": 76.28,
+    "estimated_3d_active_ms_per_present": 53.4
+  }
+}

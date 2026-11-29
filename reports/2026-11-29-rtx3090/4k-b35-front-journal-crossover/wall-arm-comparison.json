@@ -1,0 +1,14 @@
+{
+  "photos": [
+    {
+      "photo": "1795981726049.jpg",
+      "arm": "Original check"
+    },
+    {
+      "photo": "1795981723768.jpg",
+      "arm": "Snapshot check"
+    }
+  ],
+  "mean_luma_difference_on_96_by_48_grid": 2.706,
+  "seconds_apart": 2.281
+}
