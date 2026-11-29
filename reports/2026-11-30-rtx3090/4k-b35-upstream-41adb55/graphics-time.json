@@ -1,0 +1,18 @@
+{
+  "warmused": {
+    "intervals": 15,
+    "seconds": 30.016,
+    "presents": 383,
+    "measured_fps": 12.76,
+    "engine_busy_percent": 78.8,
+    "estimated_3d_active_ms_per_present": 61.76
+  },
+  "upstream41": {
+    "intervals": 9,
+    "seconds": 18.01,
+    "presents": 210,
+    "measured_fps": 11.66,
+    "engine_busy_percent": 77.04,
+    "estimated_3d_active_ms_per_present": 66.07
+  }
+}

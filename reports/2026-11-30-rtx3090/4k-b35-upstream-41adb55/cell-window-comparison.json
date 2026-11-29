@@ -1,0 +1,48 @@
+{
+  "capture_pixels": [
+    1820,
+    1025
+  ],
+  "native_render_pixels": [
+    3840,
+    2160
+  ],
+  "crop_rectangles": [
+    [
+      400,
+      359,
+      640,
+      539
+    ],
+    [
+      819,
+      328,
+      1059,
+      508
+    ],
+    [
+      1219,
+      523,
+      1459,
+      703
+    ]
+  ],
+  "mean_absolute_rgb_difference_0_to_255": [
+    [
+      38.62583333333333,
+      19.548194444444444,
+      7.42375
+    ],
+    [
+      7.834236111111111,
+      12.445949074074074,
+      16.613425925925927
+    ],
+    [
+      6.236574074074074,
+      4.938148148148148,
+      4.7491666666666665
+    ]
+  ],
+  "comparison": "Unregistered captures of live gameplay. Animation, exposure and camera placement can differ."
+}

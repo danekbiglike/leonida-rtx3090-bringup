@@ -1,0 +1,30 @@
+{
+  "warmused": {
+    "start_image": "1795989952316.jpg",
+    "end_image": "1795989977825.jpg",
+    "seconds": 25.509,
+    "presents": 346,
+    "fps": 13.563840213258066,
+    "p95_ms": 122.209,
+    "five_second_fps": [
+      15.6,
+      13.6,
+      14.0,
+      14.2,
+      10.8
+    ]
+  },
+  "upstream41": {
+    "start_image": "1795994997652.jpg",
+    "end_image": "1795995013779.jpg",
+    "seconds": 16.127,
+    "presents": 181,
+    "fps": 11.223414150182924,
+    "p95_ms": 142.652,
+    "five_second_fps": [
+      7.4,
+      13.2,
+      12.6
+    ]
+  }
+}

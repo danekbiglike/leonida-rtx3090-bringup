@@ -1,0 +1,210 @@
+diff --git a/apps/victory/src/run.rs b/apps/victory/src/run.rs
+index f1912a7..90a204b 100644
+--- a/apps/victory/src/run.rs
++++ b/apps/victory/src/run.rs
+@@ -433,6 +433,8 @@ pub fn run(
+     // as a file fails with "Access is denied", which says nothing of the mistake).
+     let found = title_executable(exe)?;
+     let exe = found.as_path();
++    let image_dir = exe.parent().filter(|d| !d.as_os_str().is_empty()).unwrap_or(Path::new("."));
++    let package_dir = cfg.game_dir.as_deref().unwrap_or(image_dir);
+     let original = std::fs::read(exe).with_context(|| format!("reading {}", exe.display()))?;
+     let mut prepared = victory_loader::prepare(&original)?;
+     let hash = prepared.original_hash.to_hex();
+@@ -444,18 +446,17 @@ pub fn run(
+             // place, the title stops in its package mounts at a breakpoint (+0x2237178)
+             // before any window, which names nothing (Marvisak/VIctory#8 and #12).
+             if execute {
+-                let title_dir = exe.parent().filter(|d| !d.as_os_str().is_empty()).unwrap_or(Path::new("."));
+                 // Every archive of the package first, by name (a look-alike named) and by its
+                 // start (`missing_archives`, `damaged_archives`), then upstream's check.
+-                check_archives(title_dir, build.archives)?;
+-                check_startup_archive(&title_dir.join(build.startup_archive))?;
++                check_archives(package_dir, build.archives)?;
++                check_startup_archive(&package_dir.join(build.startup_archive))?;
+             }
+         }
+         None => println!("build          unknown ({hash})"),
+     }
+     if let Some(build) = build {
+         let skip = std::env::var(SKIP_FILE_CHECK_ENV).ok();
+-        check_package_files(build, exe.parent().unwrap_or(Path::new(".")), execute, skip.as_deref())?;
++        check_package_files(build, package_dir, execute, skip.as_deref())?;
+     }
+     // (Not with the title's FidelityFX path asked for: DLSS, frame
+     // generation and `VICTORY_FSR_PATH` take the title's FidelityFX
+@@ -603,7 +604,7 @@ pub fn run(
+         title.storage_bytes >> 20
+     );
+     // The console's fixed drives: the package as `G:`, temporary files `T:`.
+-    victory_hle::modules::files::mount_at('G', title_dir);
++    victory_hle::modules::files::mount_at('G', package_dir);
+     let temp = cfg.data_subdir(&format!("{:08X}/temp", title.id))?;
+     victory_hle::modules::files::mount_at('T', &temp);
+     // The F1 menu's save sharing, and an import it staged put in place before the title runs.
+diff --git a/crates/victory-gpu/src/host/frame_log.rs b/crates/victory-gpu/src/host/frame_log.rs
+index beb236d..2961668 100644
+--- a/crates/victory-gpu/src/host/frame_log.rs
++++ b/crates/victory-gpu/src/host/frame_log.rs
+@@ -9,28 +9,41 @@ pub(super) struct FrameLog {
+     last: Instant,
+     drawn: u64,
+     frame: u64,
++    escort_clock: bool,
+ }
+ 
+ impl FrameLog {
+     pub(super) fn open(now: Instant, drawn: u64) -> Option<Self> {
+-        let path = std::env::var_os("VICTORY_BENCH_CSV")?;
++        let escort = std::env::var_os("VICTORY_FRAME_CSV");
++        let escort_clock = escort.is_some();
++        let path = escort.or_else(|| std::env::var_os("VICTORY_BENCH_CSV"))?;
+         let path = Path::new(&path);
+-        Self::create(path, now, drawn)
++        Self::with_clock(path, now, drawn, escort_clock)
+             .inspect_err(|error| {
+                 tracing::warn!(path = %path.display(), %error, "cannot create frame CSV");
+             })
+             .ok()
+     }
+ 
++    #[cfg(test)]
+     fn create(path: &Path, now: Instant, drawn: u64) -> io::Result<Self> {
++        Self::with_clock(path, now, drawn, false)
++    }
++
++    fn with_clock(path: &Path, now: Instant, drawn: u64, escort_clock: bool) -> io::Result<Self> {
+         let mut file = BufWriter::new(File::create_new(path)?);
+-        writeln!(file, "frame,elapsed_ms,frame_ms,draws")?;
++        if escort_clock {
++            writeln!(file, "present_interval_us,draw_calls,utc_us")?;
++        } else {
++            writeln!(file, "frame,elapsed_ms,frame_ms,draws")?;
++        }
+         Ok(Self {
+             file,
+             start: now,
+             last: now,
+             drawn,
+             frame: 0,
++            escort_clock,
+         })
+     }
+ 
+@@ -38,12 +51,16 @@ impl FrameLog {
+         self.frame += 1;
+         let elapsed = now.duration_since(self.start).as_secs_f64() * 1000.0;
+         let ms = now.duration_since(self.last).as_secs_f64() * 1000.0;
+-        writeln!(
+-            self.file,
+-            "{},{elapsed:.3},{ms:.3},{}",
+-            self.frame,
+-            drawn.saturating_sub(self.drawn)
+-        )?;
++        let draws = drawn.saturating_sub(self.drawn);
++        if self.escort_clock {
++            let utc = std::time::SystemTime::now()
++                .duration_since(std::time::UNIX_EPOCH)
++                .map_err(io::Error::other)?
++                .as_micros();
++            writeln!(self.file, "{},{draws},{utc}", now.duration_since(self.last).as_micros())?;
++        } else {
++            writeln!(self.file, "{},{elapsed:.3},{ms:.3},{draws}", self.frame)?;
++        }
+         if self.frame.is_multiple_of(16) {
+             self.file.flush()?;
+         }
+@@ -58,6 +75,26 @@ mod tests {
+     use super::*;
+     use std::time::Duration;
+ 
++    #[test]
++    fn escort_log_records_present_deltas_draws_and_utc() {
++        let dir = tempfile::tempdir().unwrap();
++        let path = dir.path().join("escort.csv");
++        let start = Instant::now();
++        let mut log = FrameLog::with_clock(&path, start, 50, true).unwrap();
++        log.present(start + Duration::from_micros(40_123), 57).unwrap();
++        log.present(start + Duration::from_micros(82_000), 60).unwrap();
++        drop(log);
++        let csv = std::fs::read_to_string(path).unwrap();
++        let mut rows = csv.lines();
++        assert_eq!(rows.next(), Some("present_interval_us,draw_calls,utc_us"));
++        for expected in [("40123", "7"), ("41877", "3")] {
++            let row: Vec<_> = rows.next().unwrap().split(',').collect();
++            assert_eq!((row[0], row[1]), expected);
++            assert!(row[2].parse::<u64>().unwrap() > 0);
++        }
++        assert!(rows.next().is_none());
++    }
++
+     #[test]
+     fn csv_records_intervals_and_draw_deltas_without_replacing_a_capture() {
+         let dir = tempfile::tempdir().unwrap();
+diff --git a/crates/victory-hle/src/modules/lifecycle.rs b/crates/victory-hle/src/modules/lifecycle.rs
+index f3c0bfe..ae6d421 100644
+--- a/crates/victory-hle/src/modules/lifecycle.rs
++++ b/crates/victory-hle/src/modules/lifecycle.rs
+@@ -362,7 +362,13 @@ struct MouseCapture {
+ static MOUSE_CAPTURE: std::sync::LazyLock<Mutex<MouseCapture>> =
+     std::sync::LazyLock::new(|| Mutex::new(MouseCapture::default()));
+ 
++pub(crate) fn escort_desktop_cursor() -> bool {
++    static ENABLED: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
++    *ENABLED.get_or_init(|| std::env::var_os("VICTORY_FRAME_CSV").is_some())
++}
++
+ fn mouse_capture_enabled() -> bool {
++    if escort_desktop_cursor() { return false; }
+     use super::gameinput::{Controls, controls};
+ 
+     match controls() {
+@@ -641,6 +647,14 @@ extern "system" fn window_proc(
+     wparam: WPARAM,
+     lparam: LPARAM,
+ ) -> LRESULT {
++    if message == wm::WM_SETCURSOR && lparam as u16 == wm::HTCLIENT as u16 && escort_desktop_cursor() {
++        // The benchmark drives the game through its private input file.
++        let arrow = unsafe { wm::LoadCursorW(std::ptr::null_mut(), wm::IDC_ARROW) };
++        if !arrow.is_null() {
++            unsafe { wm::SetCursor(arrow); }
++            return 1;
++        }
++    }
+     if message == wm::WM_SETCURSOR
+         && (lparam as u16) == wm::HTCLIENT as u16
+         && !super::gameinput::native_mouse_enabled()
+diff --git a/crates/victory-hle/src/modules/mnk.rs b/crates/victory-hle/src/modules/mnk.rs
+index 4a6f494..28fc4dd 100644
+--- a/crates/victory-hle/src/modules/mnk.rs
++++ b/crates/victory-hle/src/modules/mnk.rs
+@@ -256,7 +256,7 @@ fn mouse() -> std::sync::MutexGuard<'static, Mouse> {
+ 
+ // Sample cursor displacement on the input polling thread, independently of frame delivery.
+ fn recenter(hwnd: HWND, centered: bool) -> Option<[i32; 2]> {
+-    if crate::modules::lifecycle::mouse_dragging() {
++    if crate::modules::lifecycle::escort_desktop_cursor() || crate::modules::lifecycle::mouse_dragging() {
+         return None;
+     }
+     let mut rect = RECT::default();
+diff --git a/crates/victory-hle/src/modules/xmem.rs b/crates/victory-hle/src/modules/xmem.rs
+index 4acd5c5..f17c54e 100644
+--- a/crates/victory-hle/src/modules/xmem.rs
++++ b/crates/victory-hle/src/modules/xmem.rs
+@@ -1281,10 +1281,12 @@ pub extern "system" fn XMemAllocatePhysicalPages(
+     let Some(size) = n.checked_mul(PAGE).filter(|&s| s > 0) else {
+         return 0;
+     };
+-    // The configured directory applies only under Wine. Native Windows
+-    // retains its existing pagefile sections even if it reads the same
+-    // cross-platform configuration.
+-    let dir = on_wine().then(|| PAGE_FILES.get()).flatten().map(PathBuf::as_path);
++    // The measured Windows run supplies an isolated SSD directory for the large physical pool.
++    let native_pool = (!on_wine() && ((1usize << 30)..=(8usize << 30)).contains(&size))
++        .then(|| std::env::var_os("VICTORY_PAGE_POOL_DIR"))
++        .flatten()
++        .map(PathBuf::from);
++    let dir = native_pool.as_deref().or_else(|| on_wine().then(|| PAGE_FILES.get()).flatten().map(PathBuf::as_path));
+     let section = match Section::new(size, n, dir) {
+         Ok(section) => Arc::new(section),
+         Err(error) => {

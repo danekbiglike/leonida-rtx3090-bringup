@@ -1,0 +1,12 @@
+{
+  "pool-tests.log": [
+    "test modules::xmem::tests::file_backed_pages_alias_data_and_the_last_view_owns_the_file ... ok",
+    "test modules::xmem::tests::file_backed_retained_window_accepts_directstorage_writes ... ok",
+    "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 426 filtered out; finished in 0.00s"
+  ],
+  "frame-tests.log": [
+    "test host::frame_log::tests::csv_records_intervals_and_draw_deltas_without_replacing_a_capture ... ok",
+    "test host::frame_log::tests::escort_log_records_present_deltas_draws_and_utc ... ok",
+    "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 981 filtered out; finished in 0.01s"
+  ]
+}

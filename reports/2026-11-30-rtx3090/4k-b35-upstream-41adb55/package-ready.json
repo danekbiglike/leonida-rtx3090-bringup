@@ -1,0 +1,5 @@
+{
+  "upstream": "41adb55167fa778fcaa5dc36fa18a1fa8dacd657",
+  "local_patch_sha256": "a9fe923b22e9d006c49631ade6fb16bfd6053950f8ba6699943c9f065cda7399",
+  "candidate_renderer_sha256": "8983260aada887f14589c512a11101a26822f377d49dc5302004d18c92ff78f1"
+}
