@@ -1,0 +1,26 @@
+{
+  "warmused": {
+    "intervals": 15,
+    "seconds": 30.016,
+    "presents": 383,
+    "measured_fps": 12.76,
+    "engine_busy_percent": 78.8,
+    "estimated_3d_active_ms_per_present": 61.76
+  },
+  "primed": {
+    "intervals": 24,
+    "seconds": 48.028,
+    "presents": 631,
+    "measured_fps": 13.14,
+    "engine_busy_percent": 79.45,
+    "estimated_3d_active_ms_per_present": 60.47
+  },
+  "primed-repeat": {
+    "intervals": 21,
+    "seconds": 42.022,
+    "presents": 464,
+    "measured_fps": 11.04,
+    "engine_busy_percent": 60.46,
+    "estimated_3d_active_ms_per_present": 54.76
+  }
+}

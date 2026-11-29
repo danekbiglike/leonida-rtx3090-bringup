@@ -1,0 +1,1460 @@
+{
+  "route": {
+    "start_image": "1795992003965.jpg",
+    "end_image": "1795992048118.jpg",
+    "seconds": 44.153,
+    "presents": 497,
+    "fps": 11.256313274296197,
+    "p95_ms": 96.116,
+    "five_second_fps": [
+      15.8,
+      14.6,
+      14.6,
+      16.0,
+      12.4,
+      0.0,
+      1.0,
+      11.6
+    ]
+  },
+  "complete_intervals": 31,
+  "native_presents_in_intervals": 473,
+  "coverage_seconds": 42.51661,
+  "estimated_title_gpu_ms_per_present": 51.322,
+  "pipeline_classes": {
+    "partially named group": {
+      "samples": 480,
+      "sampled_ms": 525.8916,
+      "percent": 69.324
+    },
+    "mixed compute and graphics": {
+      "samples": 390,
+      "sampled_ms": 144.9738,
+      "percent": 19.111
+    },
+    "compute": {
+      "samples": 214,
+      "sampled_ms": 54.6939,
+      "percent": 7.21
+    },
+    "no recorded pipeline names": {
+      "samples": 2253,
+      "sampled_ms": 17.271,
+      "percent": 2.277
+    },
+    "graphics": {
+      "samples": 144,
+      "sampled_ms": 15.7727,
+      "percent": 2.079
+    }
+  },
+  "eligible": 111411,
+  "selected": 3481,
+  "skips": 0,
+  "invalid": 0,
+  "completed_samples": 3481,
+  "distinct_pipeline_sets": 175,
+  "total_sampled_gpu_ms": 758.6029,
+  "groups": [
+    {
+      "pipeline_names": 98,
+      "signature": "8140697940201034775",
+      "samples": 13,
+      "sampled_gpu_ms": 56.5412,
+      "percent_of_sampled_gpu_time": 7.453,
+      "mean_ms": 4.3493
+    },
+    {
+      "pipeline_names": 66,
+      "signature": "277063485459845693",
+      "samples": 11,
+      "sampled_gpu_ms": 50.2333,
+      "percent_of_sampled_gpu_time": 6.622,
+      "mean_ms": 4.5667
+    },
+    {
+      "pipeline_names": 180,
+      "signature": "13347525818455170517",
+      "samples": 15,
+      "sampled_gpu_ms": 41.8499,
+      "percent_of_sampled_gpu_time": 5.517,
+      "mean_ms": 2.79
+    },
+    {
+      "pipeline_names": 6,
+      "signature": "6652647268004446248",
+      "samples": 21,
+      "sampled_gpu_ms": 41.4095,
+      "percent_of_sampled_gpu_time": 5.459,
+      "mean_ms": 1.9719
+    },
+    {
+      "pipeline_names": 4,
+      "signature": "5628385058721309468",
+      "samples": 12,
+      "sampled_gpu_ms": 40.148,
+      "percent_of_sampled_gpu_time": 5.292,
+      "mean_ms": 3.3457
+    },
+    {
+      "pipeline_names": 41,
+      "signature": "13271328149364534480",
+      "samples": 15,
+      "sampled_gpu_ms": 35.498,
+      "percent_of_sampled_gpu_time": 4.679,
+      "mean_ms": 2.3665
+    },
+    {
+      "pipeline_names": 7,
+      "signature": "17420837016123389025",
+      "samples": 13,
+      "sampled_gpu_ms": 30.1568,
+      "percent_of_sampled_gpu_time": 3.975,
+      "mean_ms": 2.3198
+    },
+    {
+      "pipeline_names": 67,
+      "signature": "18042897891539511831",
+      "samples": 7,
+      "sampled_gpu_ms": 27.0459,
+      "percent_of_sampled_gpu_time": 3.565,
+      "mean_ms": 3.8637
+    },
+    {
+      "pipeline_names": 99,
+      "signature": "1631643281267330291",
+      "samples": 6,
+      "sampled_gpu_ms": 24.0404,
+      "percent_of_sampled_gpu_time": 3.169,
+      "mean_ms": 4.0067
+    },
+    {
+      "pipeline_names": 6,
+      "signature": "12835565839999559586",
+      "samples": 16,
+      "sampled_gpu_ms": 22.2126,
+      "percent_of_sampled_gpu_time": 2.928,
+      "mean_ms": 1.3883
+    },
+    {
+      "pipeline_names": 22,
+      "signature": "13156933032389989149",
+      "samples": 11,
+      "sampled_gpu_ms": 21.3576,
+      "percent_of_sampled_gpu_time": 2.815,
+      "mean_ms": 1.9416
+    },
+    {
+      "pipeline_names": 0,
+      "signature": "14695981039346656037",
+      "samples": 2253,
+      "sampled_gpu_ms": 17.271,
+      "percent_of_sampled_gpu_time": 2.277,
+      "mean_ms": 0.0077
+    },
+    {
+      "pipeline_names": 18,
+      "signature": "7194589128095470364",
+      "samples": 13,
+      "sampled_gpu_ms": 14.9156,
+      "percent_of_sampled_gpu_time": 1.966,
+      "mean_ms": 1.1474
+    },
+    {
+      "pipeline_names": 7,
+      "signature": "10865737006454943530",
+      "samples": 48,
+      "sampled_gpu_ms": 12.93,
+      "percent_of_sampled_gpu_time": 1.704,
+      "mean_ms": 0.2694
+    },
+    {
+      "pipeline_names": 9,
+      "signature": "9094469662735209719",
+      "samples": 10,
+      "sampled_gpu_ms": 12.7201,
+      "percent_of_sampled_gpu_time": 1.677,
+      "mean_ms": 1.272
+    },
+    {
+      "pipeline_names": 20,
+      "signature": "17590208306192470602",
+      "samples": 8,
+      "sampled_gpu_ms": 12.0945,
+      "percent_of_sampled_gpu_time": 1.594,
+      "mean_ms": 1.5118
+    },
+    {
+      "pipeline_names": 10,
+      "signature": "17797973628328783175",
+      "samples": 16,
+      "sampled_gpu_ms": 11.1954,
+      "percent_of_sampled_gpu_time": 1.476,
+      "mean_ms": 0.6997
+    },
+    {
+      "pipeline_names": 15,
+      "signature": "3913803014947361852",
+      "samples": 12,
+      "sampled_gpu_ms": 10.9814,
+      "percent_of_sampled_gpu_time": 1.448,
+      "mean_ms": 0.9151
+    },
+    {
+      "pipeline_names": 8,
+      "signature": "2162465441659040783",
+      "samples": 10,
+      "sampled_gpu_ms": 10.9199,
+      "percent_of_sampled_gpu_time": 1.439,
+      "mean_ms": 1.092
+    },
+    {
+      "pipeline_names": 33,
+      "signature": "9116041444485984393",
+      "samples": 15,
+      "sampled_gpu_ms": 10.6947,
+      "percent_of_sampled_gpu_time": 1.41,
+      "mean_ms": 0.713
+    },
+    {
+      "pipeline_names": 25,
+      "signature": "3404948509513322458",
+      "samples": 16,
+      "sampled_gpu_ms": 10.2943,
+      "percent_of_sampled_gpu_time": 1.357,
+      "mean_ms": 0.6434
+    },
+    {
+      "pipeline_names": 39,
+      "signature": "16118278432510743334",
+      "samples": 13,
+      "sampled_gpu_ms": 8.5381,
+      "percent_of_sampled_gpu_time": 1.126,
+      "mean_ms": 0.6568
+    },
+    {
+      "pipeline_names": 6,
+      "signature": "2878061409239979407",
+      "samples": 15,
+      "sampled_gpu_ms": 8.0968,
+      "percent_of_sampled_gpu_time": 1.067,
+      "mean_ms": 0.5398
+    },
+    {
+      "pipeline_names": 1,
+      "signature": "2966445795549518616",
+      "samples": 19,
+      "sampled_gpu_ms": 6.9673,
+      "percent_of_sampled_gpu_time": 0.918,
+      "mean_ms": 0.3667
+    },
+    {
+      "pipeline_names": 7,
+      "signature": "17951075190626195116",
+      "samples": 24,
+      "sampled_gpu_ms": 6.4205,
+      "percent_of_sampled_gpu_time": 0.846,
+      "mean_ms": 0.2675
+    },
+    {
+      "pipeline_names": 19,
+      "signature": "9973447219262415021",
+      "samples": 5,
+      "sampled_gpu_ms": 5.801,
+      "percent_of_sampled_gpu_time": 0.765,
+      "mean_ms": 1.1602
+    },
+    {
+      "pipeline_names": 13,
+      "signature": "2319082076379736510",
+      "samples": 14,
+      "sampled_gpu_ms": 5.7692,
+      "percent_of_sampled_gpu_time": 0.761,
+      "mean_ms": 0.4121
+    },
+    {
+      "pipeline_names": 16,
+      "signature": "15860278682851081084",
+      "samples": 14,
+      "sampled_gpu_ms": 5.7518,
+      "percent_of_sampled_gpu_time": 0.758,
+      "mean_ms": 0.4108
+    },
+    {
+      "pipeline_names": 21,
+      "signature": "16299095020766828045",
+      "samples": 4,
+      "sampled_gpu_ms": 5.7324,
+      "percent_of_sampled_gpu_time": 0.756,
+      "mean_ms": 1.4331
+    },
+    {
+      "pipeline_names": 18,
+      "signature": "4299293701528743456",
+      "samples": 16,
+      "sampled_gpu_ms": 5.6351,
+      "percent_of_sampled_gpu_time": 0.743,
+      "mean_ms": 0.3522
+    },
+    {
+      "pipeline_names": 5,
+      "signature": "3402257396601827605",
+      "samples": 20,
+      "sampled_gpu_ms": 5.3094,
+      "percent_of_sampled_gpu_time": 0.7,
+      "mean_ms": 0.2655
+    },
+    {
+      "pipeline_names": 21,
+      "signature": "14119272640824046166",
+      "samples": 5,
+      "sampled_gpu_ms": 4.9725,
+      "percent_of_sampled_gpu_time": 0.655,
+      "mean_ms": 0.9945
+    },
+    {
+      "pipeline_names": 43,
+      "signature": "8618395279470742051",
+      "samples": 4,
+      "sampled_gpu_ms": 4.7022,
+      "percent_of_sampled_gpu_time": 0.62,
+      "mean_ms": 1.1756
+    },
+    {
+      "pipeline_names": 7,
+      "signature": "11793339483848931102",
+      "samples": 18,
+      "sampled_gpu_ms": 4.6182,
+      "percent_of_sampled_gpu_time": 0.609,
+      "mean_ms": 0.2566
+    },
+    {
+      "pipeline_names": 32,
+      "signature": "3475074541560719264",
+      "samples": 4,
+      "sampled_gpu_ms": 4.3807,
+      "percent_of_sampled_gpu_time": 0.577,
+      "mean_ms": 1.0952
+    },
+    {
+      "pipeline_names": 75,
+      "signature": "8732738517427315379",
+      "samples": 11,
+      "sampled_gpu_ms": 3.8226,
+      "percent_of_sampled_gpu_time": 0.504,
+      "mean_ms": 0.3475
+    },
+    {
+      "pipeline_names": 26,
+      "signature": "9651782727604087205",
+      "samples": 4,
+      "sampled_gpu_ms": 3.7878,
+      "percent_of_sampled_gpu_time": 0.499,
+      "mean_ms": 0.9469
+    },
+    {
+      "pipeline_names": 8,
+      "signature": "9037996991106629374",
+      "samples": 12,
+      "sampled_gpu_ms": 3.7478,
+      "percent_of_sampled_gpu_time": 0.494,
+      "mean_ms": 0.3123
+    },
+    {
+      "pipeline_names": 2,
+      "signature": "1625322524883547179",
+      "samples": 15,
+      "sampled_gpu_ms": 3.5615,
+      "percent_of_sampled_gpu_time": 0.469,
+      "mean_ms": 0.2374
+    },
+    {
+      "pipeline_names": 19,
+      "signature": "6087767366358108528",
+      "samples": 5,
+      "sampled_gpu_ms": 3.2215,
+      "percent_of_sampled_gpu_time": 0.425,
+      "mean_ms": 0.6443
+    },
+    {
+      "pipeline_names": 39,
+      "signature": "8889659787061026738",
+      "samples": 2,
+      "sampled_gpu_ms": 3.0362,
+      "percent_of_sampled_gpu_time": 0.4,
+      "mean_ms": 1.5181
+    },
+    {
+      "pipeline_names": 18,
+      "signature": "10942399068416478908",
+      "samples": 3,
+      "sampled_gpu_ms": 2.9368,
+      "percent_of_sampled_gpu_time": 0.387,
+      "mean_ms": 0.9789
+    },
+    {
+      "pipeline_names": 22,
+      "signature": "13837527430690697971",
+      "samples": 2,
+      "sampled_gpu_ms": 2.9071,
+      "percent_of_sampled_gpu_time": 0.383,
+      "mean_ms": 1.4536
+    },
+    {
+      "pipeline_names": 7,
+      "signature": "5135043776043505831",
+      "samples": 10,
+      "sampled_gpu_ms": 2.8242,
+      "percent_of_sampled_gpu_time": 0.372,
+      "mean_ms": 0.2824
+    },
+    {
+      "pipeline_names": 38,
+      "signature": "7369695755196080507",
+      "samples": 1,
+      "sampled_gpu_ms": 2.7617,
+      "percent_of_sampled_gpu_time": 0.364,
+      "mean_ms": 2.7617
+    },
+    {
+      "pipeline_names": 19,
+      "signature": "16842642700860147333",
+      "samples": 8,
+      "sampled_gpu_ms": 2.7607,
+      "percent_of_sampled_gpu_time": 0.364,
+      "mean_ms": 0.3451
+    },
+    {
+      "pipeline_names": 16,
+      "signature": "17287960017675828698",
+      "samples": 7,
+      "sampled_gpu_ms": 2.5866,
+      "percent_of_sampled_gpu_time": 0.341,
+      "mean_ms": 0.3695
+    },
+    {
+      "pipeline_names": 4,
+      "signature": "10047292118332851061",
+      "samples": 10,
+      "sampled_gpu_ms": 2.5057,
+      "percent_of_sampled_gpu_time": 0.33,
+      "mean_ms": 0.2506
+    },
+    {
+      "pipeline_names": 7,
+      "signature": "9610397081340387439",
+      "samples": 6,
+      "sampled_gpu_ms": 2.5016,
+      "percent_of_sampled_gpu_time": 0.33,
+      "mean_ms": 0.4169
+    },
+    {
+      "pipeline_names": 10,
+      "signature": "6186674447734120475",
+      "samples": 11,
+      "sampled_gpu_ms": 2.4566,
+      "percent_of_sampled_gpu_time": 0.324,
+      "mean_ms": 0.2233
+    },
+    {
+      "pipeline_names": 9,
+      "signature": "11424846867568478103",
+      "samples": 4,
+      "sampled_gpu_ms": 2.3491,
+      "percent_of_sampled_gpu_time": 0.31,
+      "mean_ms": 0.5873
+    },
+    {
+      "pipeline_names": 9,
+      "signature": "801228770571343043",
+      "samples": 13,
+      "sampled_gpu_ms": 2.3101,
+      "percent_of_sampled_gpu_time": 0.305,
+      "mean_ms": 0.1777
+    },
+    {
+      "pipeline_names": 2,
+      "signature": "15942096592874667770",
+      "samples": 15,
+      "sampled_gpu_ms": 2.2845,
+      "percent_of_sampled_gpu_time": 0.301,
+      "mean_ms": 0.1523
+    },
+    {
+      "pipeline_names": 39,
+      "signature": "1974096314246891129",
+      "samples": 1,
+      "sampled_gpu_ms": 2.2385,
+      "percent_of_sampled_gpu_time": 0.295,
+      "mean_ms": 2.2385
+    },
+    {
+      "pipeline_names": 24,
+      "signature": "7337892638508674192",
+      "samples": 1,
+      "sampled_gpu_ms": 2.2344,
+      "percent_of_sampled_gpu_time": 0.295,
+      "mean_ms": 2.2344
+    },
+    {
+      "pipeline_names": 24,
+      "signature": "3007953067659093836",
+      "samples": 4,
+      "sampled_gpu_ms": 2.2057,
+      "percent_of_sampled_gpu_time": 0.291,
+      "mean_ms": 0.5514
+    },
+    {
+      "pipeline_names": 19,
+      "signature": "10819550199987064290",
+      "samples": 2,
+      "sampled_gpu_ms": 2.174,
+      "percent_of_sampled_gpu_time": 0.287,
+      "mean_ms": 1.087
+    },
+    {
+      "pipeline_names": 7,
+      "signature": "6168770912872839499",
+      "samples": 6,
+      "sampled_gpu_ms": 2.1381,
+      "percent_of_sampled_gpu_time": 0.282,
+      "mean_ms": 0.3564
+    },
+    {
+      "pipeline_names": 17,
+      "signature": "15482003075549853271",
+      "samples": 2,
+      "sampled_gpu_ms": 2.1002,
+      "percent_of_sampled_gpu_time": 0.277,
+      "mean_ms": 1.0501
+    },
+    {
+      "pipeline_names": 6,
+      "signature": "1714931015414427655",
+      "samples": 8,
+      "sampled_gpu_ms": 2.0367,
+      "percent_of_sampled_gpu_time": 0.268,
+      "mean_ms": 0.2546
+    },
+    {
+      "pipeline_names": 73,
+      "signature": "14824516432083998243",
+      "samples": 5,
+      "sampled_gpu_ms": 1.9988,
+      "percent_of_sampled_gpu_time": 0.263,
+      "mean_ms": 0.3998
+    },
+    {
+      "pipeline_names": 10,
+      "signature": "12654008517599099264",
+      "samples": 9,
+      "sampled_gpu_ms": 1.9917,
+      "percent_of_sampled_gpu_time": 0.263,
+      "mean_ms": 0.2213
+    },
+    {
+      "pipeline_names": 14,
+      "signature": "17952865149001604886",
+      "samples": 3,
+      "sampled_gpu_ms": 1.9732,
+      "percent_of_sampled_gpu_time": 0.26,
+      "mean_ms": 0.6577
+    },
+    {
+      "pipeline_names": 5,
+      "signature": "15572079827195956952",
+      "samples": 21,
+      "sampled_gpu_ms": 1.9261,
+      "percent_of_sampled_gpu_time": 0.254,
+      "mean_ms": 0.0917
+    },
+    {
+      "pipeline_names": 8,
+      "signature": "15945681213048170252",
+      "samples": 3,
+      "sampled_gpu_ms": 1.8688,
+      "percent_of_sampled_gpu_time": 0.246,
+      "mean_ms": 0.6229
+    },
+    {
+      "pipeline_names": 3,
+      "signature": "10692263475965611331",
+      "samples": 8,
+      "sampled_gpu_ms": 1.8616,
+      "percent_of_sampled_gpu_time": 0.245,
+      "mean_ms": 0.2327
+    },
+    {
+      "pipeline_names": 6,
+      "signature": "3745888024538114305",
+      "samples": 7,
+      "sampled_gpu_ms": 1.8473,
+      "percent_of_sampled_gpu_time": 0.244,
+      "mean_ms": 0.2639
+    },
+    {
+      "pipeline_names": 7,
+      "signature": "16825275715955779862",
+      "samples": 16,
+      "sampled_gpu_ms": 1.7818,
+      "percent_of_sampled_gpu_time": 0.235,
+      "mean_ms": 0.1114
+    },
+    {
+      "pipeline_names": 8,
+      "signature": "11437624019844063859",
+      "samples": 4,
+      "sampled_gpu_ms": 1.7531,
+      "percent_of_sampled_gpu_time": 0.231,
+      "mean_ms": 0.4383
+    },
+    {
+      "pipeline_names": 19,
+      "signature": "11615645925596550822",
+      "samples": 2,
+      "sampled_gpu_ms": 1.7449,
+      "percent_of_sampled_gpu_time": 0.23,
+      "mean_ms": 0.8724
+    },
+    {
+      "pipeline_names": 40,
+      "signature": "14155041969637413581",
+      "samples": 1,
+      "sampled_gpu_ms": 1.708,
+      "percent_of_sampled_gpu_time": 0.225,
+      "mean_ms": 1.708
+    },
+    {
+      "pipeline_names": 3,
+      "signature": "15806181717752016615",
+      "samples": 26,
+      "sampled_gpu_ms": 1.6394,
+      "percent_of_sampled_gpu_time": 0.216,
+      "mean_ms": 0.0631
+    },
+    {
+      "pipeline_names": 17,
+      "signature": "16971074110761626889",
+      "samples": 4,
+      "sampled_gpu_ms": 1.577,
+      "percent_of_sampled_gpu_time": 0.208,
+      "mean_ms": 0.3942
+    },
+    {
+      "pipeline_names": 1,
+      "signature": "5388124842376895305",
+      "samples": 10,
+      "sampled_gpu_ms": 1.5094,
+      "percent_of_sampled_gpu_time": 0.199,
+      "mean_ms": 0.1509
+    },
+    {
+      "pipeline_names": 41,
+      "signature": "15511303243473767824",
+      "samples": 1,
+      "sampled_gpu_ms": 1.493,
+      "percent_of_sampled_gpu_time": 0.197,
+      "mean_ms": 1.493
+    },
+    {
+      "pipeline_names": 7,
+      "signature": "731087143667745205",
+      "samples": 11,
+      "sampled_gpu_ms": 1.4725,
+      "percent_of_sampled_gpu_time": 0.194,
+      "mean_ms": 0.1339
+    },
+    {
+      "pipeline_names": 8,
+      "signature": "12785472699698564856",
+      "samples": 5,
+      "sampled_gpu_ms": 1.4408,
+      "percent_of_sampled_gpu_time": 0.19,
+      "mean_ms": 0.2882
+    },
+    {
+      "pipeline_names": 9,
+      "signature": "6011956225756141315",
+      "samples": 2,
+      "sampled_gpu_ms": 1.4397,
+      "percent_of_sampled_gpu_time": 0.19,
+      "mean_ms": 0.7199
+    },
+    {
+      "pipeline_names": 9,
+      "signature": "1069839529331664013",
+      "samples": 4,
+      "sampled_gpu_ms": 1.3701,
+      "percent_of_sampled_gpu_time": 0.181,
+      "mean_ms": 0.3425
+    },
+    {
+      "pipeline_names": 1,
+      "signature": "292228218787068987",
+      "samples": 10,
+      "sampled_gpu_ms": 1.2954,
+      "percent_of_sampled_gpu_time": 0.171,
+      "mean_ms": 0.1295
+    },
+    {
+      "pipeline_names": 10,
+      "signature": "7225817438982692949",
+      "samples": 5,
+      "sampled_gpu_ms": 1.2687,
+      "percent_of_sampled_gpu_time": 0.167,
+      "mean_ms": 0.2537
+    },
+    {
+      "pipeline_names": 7,
+      "signature": "17683082093927443457",
+      "samples": 8,
+      "sampled_gpu_ms": 1.2493,
+      "percent_of_sampled_gpu_time": 0.165,
+      "mean_ms": 0.1562
+    },
+    {
+      "pipeline_names": 39,
+      "signature": "8002745404999907587",
+      "samples": 1,
+      "sampled_gpu_ms": 1.2472,
+      "percent_of_sampled_gpu_time": 0.164,
+      "mean_ms": 1.2472
+    },
+    {
+      "pipeline_names": 24,
+      "signature": "11720786715322215540",
+      "samples": 3,
+      "sampled_gpu_ms": 1.239,
+      "percent_of_sampled_gpu_time": 0.163,
+      "mean_ms": 0.413
+    },
+    {
+      "pipeline_names": 6,
+      "signature": "13287491122832207210",
+      "samples": 9,
+      "sampled_gpu_ms": 1.2186,
+      "percent_of_sampled_gpu_time": 0.161,
+      "mean_ms": 0.1354
+    },
+    {
+      "pipeline_names": 6,
+      "signature": "18086230114134507332",
+      "samples": 10,
+      "sampled_gpu_ms": 1.2155,
+      "percent_of_sampled_gpu_time": 0.16,
+      "mean_ms": 0.1215
+    },
+    {
+      "pipeline_names": 44,
+      "signature": "14907651555341964626",
+      "samples": 1,
+      "sampled_gpu_ms": 1.2001,
+      "percent_of_sampled_gpu_time": 0.158,
+      "mean_ms": 1.2001
+    },
+    {
+      "pipeline_names": 8,
+      "signature": "12247938884892206281",
+      "samples": 4,
+      "sampled_gpu_ms": 1.1971,
+      "percent_of_sampled_gpu_time": 0.158,
+      "mean_ms": 0.2993
+    },
+    {
+      "pipeline_names": 13,
+      "signature": "11688488626253210864",
+      "samples": 2,
+      "sampled_gpu_ms": 1.1069,
+      "percent_of_sampled_gpu_time": 0.146,
+      "mean_ms": 0.5535
+    },
+    {
+      "pipeline_names": 9,
+      "signature": "15922081735981158810",
+      "samples": 5,
+      "sampled_gpu_ms": 1.1008,
+      "percent_of_sampled_gpu_time": 0.145,
+      "mean_ms": 0.2202
+    },
+    {
+      "pipeline_names": 8,
+      "signature": "3359180465470929071",
+      "samples": 2,
+      "sampled_gpu_ms": 1.0875,
+      "percent_of_sampled_gpu_time": 0.143,
+      "mean_ms": 0.5437
+    },
+    {
+      "pipeline_names": 14,
+      "signature": "2444521342232647778",
+      "samples": 4,
+      "sampled_gpu_ms": 1.0721,
+      "percent_of_sampled_gpu_time": 0.141,
+      "mean_ms": 0.268
+    },
+    {
+      "pipeline_names": 26,
+      "signature": "9322840436767613904",
+      "samples": 1,
+      "sampled_gpu_ms": 1.068,
+      "percent_of_sampled_gpu_time": 0.141,
+      "mean_ms": 1.068
+    },
+    {
+      "pipeline_names": 8,
+      "signature": "737423933738434094",
+      "samples": 5,
+      "sampled_gpu_ms": 1.068,
+      "percent_of_sampled_gpu_time": 0.141,
+      "mean_ms": 0.2136
+    },
+    {
+      "pipeline_names": 5,
+      "signature": "12974523249782342151",
+      "samples": 15,
+      "sampled_gpu_ms": 1.0476,
+      "percent_of_sampled_gpu_time": 0.138,
+      "mean_ms": 0.0698
+    },
+    {
+      "pipeline_names": 43,
+      "signature": "15013082956768257444",
+      "samples": 1,
+      "sampled_gpu_ms": 1.0404,
+      "percent_of_sampled_gpu_time": 0.137,
+      "mean_ms": 1.0404
+    },
+    {
+      "pipeline_names": 9,
+      "signature": "10125428375975946270",
+      "samples": 5,
+      "sampled_gpu_ms": 1.0342,
+      "percent_of_sampled_gpu_time": 0.136,
+      "mean_ms": 0.2068
+    },
+    {
+      "pipeline_names": 5,
+      "signature": "2067657673793078338",
+      "samples": 16,
+      "sampled_gpu_ms": 1.0117,
+      "percent_of_sampled_gpu_time": 0.133,
+      "mean_ms": 0.0632
+    },
+    {
+      "pipeline_names": 14,
+      "signature": "15359174087404231159",
+      "samples": 3,
+      "sampled_gpu_ms": 0.9994,
+      "percent_of_sampled_gpu_time": 0.132,
+      "mean_ms": 0.3331
+    },
+    {
+      "pipeline_names": 7,
+      "signature": "2841303773463813445",
+      "samples": 2,
+      "sampled_gpu_ms": 0.9748,
+      "percent_of_sampled_gpu_time": 0.129,
+      "mean_ms": 0.4874
+    },
+    {
+      "pipeline_names": 10,
+      "signature": "7983968669493060924",
+      "samples": 6,
+      "sampled_gpu_ms": 0.9708,
+      "percent_of_sampled_gpu_time": 0.128,
+      "mean_ms": 0.1618
+    },
+    {
+      "pipeline_names": 28,
+      "signature": "1003710083525284697",
+      "samples": 1,
+      "sampled_gpu_ms": 0.9656,
+      "percent_of_sampled_gpu_time": 0.127,
+      "mean_ms": 0.9656
+    },
+    {
+      "pipeline_names": 4,
+      "signature": "16792770576432788151",
+      "samples": 15,
+      "sampled_gpu_ms": 0.9472,
+      "percent_of_sampled_gpu_time": 0.125,
+      "mean_ms": 0.0631
+    },
+    {
+      "pipeline_names": 6,
+      "signature": "4283715078378767587",
+      "samples": 4,
+      "sampled_gpu_ms": 0.9421,
+      "percent_of_sampled_gpu_time": 0.124,
+      "mean_ms": 0.2355
+    },
+    {
+      "pipeline_names": 2,
+      "signature": "15827915343787398086",
+      "samples": 9,
+      "sampled_gpu_ms": 0.939,
+      "percent_of_sampled_gpu_time": 0.124,
+      "mean_ms": 0.1043
+    },
+    {
+      "pipeline_names": 2,
+      "signature": "15221140387663768086",
+      "samples": 4,
+      "sampled_gpu_ms": 0.9277,
+      "percent_of_sampled_gpu_time": 0.122,
+      "mean_ms": 0.2319
+    },
+    {
+      "pipeline_names": 7,
+      "signature": "6264618726645687098",
+      "samples": 3,
+      "sampled_gpu_ms": 0.8673,
+      "percent_of_sampled_gpu_time": 0.114,
+      "mean_ms": 0.2891
+    },
+    {
+      "pipeline_names": 1,
+      "signature": "5025533973736197382",
+      "samples": 13,
+      "sampled_gpu_ms": 0.8612,
+      "percent_of_sampled_gpu_time": 0.114,
+      "mean_ms": 0.0662
+    },
+    {
+      "pipeline_names": 2,
+      "signature": "13834040203726950150",
+      "samples": 13,
+      "sampled_gpu_ms": 0.8192,
+      "percent_of_sampled_gpu_time": 0.108,
+      "mean_ms": 0.063
+    },
+    {
+      "pipeline_names": 27,
+      "signature": "1694225355341855496",
+      "samples": 1,
+      "sampled_gpu_ms": 0.7967,
+      "percent_of_sampled_gpu_time": 0.105,
+      "mean_ms": 0.7967
+    },
+    {
+      "pipeline_names": 22,
+      "signature": "6406547693040092647",
+      "samples": 1,
+      "sampled_gpu_ms": 0.7803,
+      "percent_of_sampled_gpu_time": 0.103,
+      "mean_ms": 0.7803
+    },
+    {
+      "pipeline_names": 5,
+      "signature": "6652833742855422913",
+      "samples": 2,
+      "sampled_gpu_ms": 0.7752,
+      "percent_of_sampled_gpu_time": 0.102,
+      "mean_ms": 0.3876
+    },
+    {
+      "pipeline_names": 22,
+      "signature": "8529506732074304680",
+      "samples": 1,
+      "sampled_gpu_ms": 0.77,
+      "percent_of_sampled_gpu_time": 0.102,
+      "mean_ms": 0.77
+    },
+    {
+      "pipeline_names": 25,
+      "signature": "11896551701890653131",
+      "samples": 2,
+      "sampled_gpu_ms": 0.7629,
+      "percent_of_sampled_gpu_time": 0.101,
+      "mean_ms": 0.3814
+    },
+    {
+      "pipeline_names": 4,
+      "signature": "2649444652238165556",
+      "samples": 13,
+      "sampled_gpu_ms": 0.7414,
+      "percent_of_sampled_gpu_time": 0.098,
+      "mean_ms": 0.057
+    },
+    {
+      "pipeline_names": 9,
+      "signature": "4562278761769414240",
+      "samples": 1,
+      "sampled_gpu_ms": 0.7393,
+      "percent_of_sampled_gpu_time": 0.097,
+      "mean_ms": 0.7393
+    },
+    {
+      "pipeline_names": 5,
+      "signature": "6957708867390898953",
+      "samples": 3,
+      "sampled_gpu_ms": 0.7352,
+      "percent_of_sampled_gpu_time": 0.097,
+      "mean_ms": 0.2451
+    },
+    {
+      "pipeline_names": 8,
+      "signature": "15035684429390844378",
+      "samples": 1,
+      "sampled_gpu_ms": 0.7199,
+      "percent_of_sampled_gpu_time": 0.095,
+      "mean_ms": 0.7199
+    },
+    {
+      "pipeline_names": 8,
+      "signature": "18096594928278929804",
+      "samples": 3,
+      "sampled_gpu_ms": 0.7117,
+      "percent_of_sampled_gpu_time": 0.094,
+      "mean_ms": 0.2372
+    },
+    {
+      "pipeline_names": 12,
+      "signature": "3778418507472347945",
+      "samples": 1,
+      "sampled_gpu_ms": 0.7004,
+      "percent_of_sampled_gpu_time": 0.092,
+      "mean_ms": 0.7004
+    },
+    {
+      "pipeline_names": 4,
+      "signature": "1247024779108379644",
+      "samples": 6,
+      "sampled_gpu_ms": 0.6973,
+      "percent_of_sampled_gpu_time": 0.092,
+      "mean_ms": 0.1162
+    },
+    {
+      "pipeline_names": 1,
+      "signature": "14334042423214961123",
+      "samples": 17,
+      "sampled_gpu_ms": 0.6861,
+      "percent_of_sampled_gpu_time": 0.09,
+      "mean_ms": 0.0404
+    },
+    {
+      "pipeline_names": 19,
+      "signature": "10723520205210644349",
+      "samples": 3,
+      "sampled_gpu_ms": 0.6758,
+      "percent_of_sampled_gpu_time": 0.089,
+      "mean_ms": 0.2253
+    },
+    {
+      "pipeline_names": 11,
+      "signature": "9590378958577962166",
+      "samples": 1,
+      "sampled_gpu_ms": 0.6605,
+      "percent_of_sampled_gpu_time": 0.087,
+      "mean_ms": 0.6605
+    },
+    {
+      "pipeline_names": 6,
+      "signature": "10260702053816440555",
+      "samples": 2,
+      "sampled_gpu_ms": 0.6513,
+      "percent_of_sampled_gpu_time": 0.086,
+      "mean_ms": 0.3256
+    },
+    {
+      "pipeline_names": 26,
+      "signature": "225593542218028239",
+      "samples": 1,
+      "sampled_gpu_ms": 0.6226,
+      "percent_of_sampled_gpu_time": 0.082,
+      "mean_ms": 0.6226
+    },
+    {
+      "pipeline_names": 18,
+      "signature": "12841979267137468829",
+      "samples": 1,
+      "sampled_gpu_ms": 0.6134,
+      "percent_of_sampled_gpu_time": 0.081,
+      "mean_ms": 0.6134
+    },
+    {
+      "pipeline_names": 21,
+      "signature": "18194860605081351141",
+      "samples": 1,
+      "sampled_gpu_ms": 0.6052,
+      "percent_of_sampled_gpu_time": 0.08,
+      "mean_ms": 0.6052
+    },
+    {
+      "pipeline_names": 18,
+      "signature": "5551448471493915061",
+      "samples": 1,
+      "sampled_gpu_ms": 0.5898,
+      "percent_of_sampled_gpu_time": 0.078,
+      "mean_ms": 0.5898
+    },
+    {
+      "pipeline_names": 18,
+      "signature": "11079510519504457159",
+      "samples": 3,
+      "sampled_gpu_ms": 0.5714,
+      "percent_of_sampled_gpu_time": 0.075,
+      "mean_ms": 0.1905
+    },
+    {
+      "pipeline_names": 1,
+      "signature": "18191569016114005620",
+      "samples": 14,
+      "sampled_gpu_ms": 0.5683,
+      "percent_of_sampled_gpu_time": 0.075,
+      "mean_ms": 0.0406
+    },
+    {
+      "pipeline_names": 1,
+      "signature": "9374300199802526328",
+      "samples": 17,
+      "sampled_gpu_ms": 0.5468,
+      "percent_of_sampled_gpu_time": 0.072,
+      "mean_ms": 0.0322
+    },
+    {
+      "pipeline_names": 1,
+      "signature": "17300927530113379752",
+      "samples": 18,
+      "sampled_gpu_ms": 0.5407,
+      "percent_of_sampled_gpu_time": 0.071,
+      "mean_ms": 0.03
+    },
+    {
+      "pipeline_names": 7,
+      "signature": "9525002496089937283",
+      "samples": 2,
+      "sampled_gpu_ms": 0.5366,
+      "percent_of_sampled_gpu_time": 0.071,
+      "mean_ms": 0.2683
+    },
+    {
+      "pipeline_names": 24,
+      "signature": "15240820122774101147",
+      "samples": 1,
+      "sampled_gpu_ms": 0.5243,
+      "percent_of_sampled_gpu_time": 0.069,
+      "mean_ms": 0.5243
+    },
+    {
+      "pipeline_names": 2,
+      "signature": "7292658928075736830",
+      "samples": 10,
+      "sampled_gpu_ms": 0.5212,
+      "percent_of_sampled_gpu_time": 0.069,
+      "mean_ms": 0.0521
+    },
+    {
+      "pipeline_names": 3,
+      "signature": "12852849953735913828",
+      "samples": 5,
+      "sampled_gpu_ms": 0.513,
+      "percent_of_sampled_gpu_time": 0.068,
+      "mean_ms": 0.1026
+    },
+    {
+      "pipeline_names": 5,
+      "signature": "7710466620062118017",
+      "samples": 2,
+      "sampled_gpu_ms": 0.4997,
+      "percent_of_sampled_gpu_time": 0.066,
+      "mean_ms": 0.2499
+    },
+    {
+      "pipeline_names": 8,
+      "signature": "11293177345705529455",
+      "samples": 1,
+      "sampled_gpu_ms": 0.4813,
+      "percent_of_sampled_gpu_time": 0.063,
+      "mean_ms": 0.4813
+    },
+    {
+      "pipeline_names": 2,
+      "signature": "7889558399658008772",
+      "samples": 4,
+      "sampled_gpu_ms": 0.4782,
+      "percent_of_sampled_gpu_time": 0.063,
+      "mean_ms": 0.1196
+    },
+    {
+      "pipeline_names": 5,
+      "signature": "3517672999546605538",
+      "samples": 2,
+      "sampled_gpu_ms": 0.4577,
+      "percent_of_sampled_gpu_time": 0.06,
+      "mean_ms": 0.2289
+    },
+    {
+      "pipeline_names": 2,
+      "signature": "6748356037224742908",
+      "samples": 5,
+      "sampled_gpu_ms": 0.4536,
+      "percent_of_sampled_gpu_time": 0.06,
+      "mean_ms": 0.0907
+    },
+    {
+      "pipeline_names": 16,
+      "signature": "5739879650459290628",
+      "samples": 2,
+      "sampled_gpu_ms": 0.4444,
+      "percent_of_sampled_gpu_time": 0.059,
+      "mean_ms": 0.2222
+    },
+    {
+      "pipeline_names": 8,
+      "signature": "16284995281058486346",
+      "samples": 1,
+      "sampled_gpu_ms": 0.4393,
+      "percent_of_sampled_gpu_time": 0.058,
+      "mean_ms": 0.4393
+    },
+    {
+      "pipeline_names": 15,
+      "signature": "17953542559434244285",
+      "samples": 2,
+      "sampled_gpu_ms": 0.4372,
+      "percent_of_sampled_gpu_time": 0.058,
+      "mean_ms": 0.2186
+    },
+    {
+      "pipeline_names": 26,
+      "signature": "6564734162474596274",
+      "samples": 1,
+      "sampled_gpu_ms": 0.4301,
+      "percent_of_sampled_gpu_time": 0.057,
+      "mean_ms": 0.4301
+    },
+    {
+      "pipeline_names": 16,
+      "signature": "871150760391206255",
+      "samples": 1,
+      "sampled_gpu_ms": 0.4229,
+      "percent_of_sampled_gpu_time": 0.056,
+      "mean_ms": 0.4229
+    },
+    {
+      "pipeline_names": 4,
+      "signature": "3208529553889446504",
+      "samples": 3,
+      "sampled_gpu_ms": 0.4209,
+      "percent_of_sampled_gpu_time": 0.055,
+      "mean_ms": 0.1403
+    },
+    {
+      "pipeline_names": 2,
+      "signature": "14353904242865087714",
+      "samples": 18,
+      "sampled_gpu_ms": 0.3912,
+      "percent_of_sampled_gpu_time": 0.052,
+      "mean_ms": 0.0217
+    },
+    {
+      "pipeline_names": 2,
+      "signature": "6034731245882144502",
+      "samples": 3,
+      "sampled_gpu_ms": 0.3738,
+      "percent_of_sampled_gpu_time": 0.049,
+      "mean_ms": 0.1246
+    },
+    {
+      "pipeline_names": 4,
+      "signature": "7960210131837930122",
+      "samples": 8,
+      "sampled_gpu_ms": 0.3502,
+      "percent_of_sampled_gpu_time": 0.046,
+      "mean_ms": 0.0438
+    },
+    {
+      "pipeline_names": 3,
+      "signature": "13915197634341399394",
+      "samples": 3,
+      "sampled_gpu_ms": 0.34,
+      "percent_of_sampled_gpu_time": 0.045,
+      "mean_ms": 0.1133
+    },
+    {
+      "pipeline_names": 8,
+      "signature": "8129035701563492822",
+      "samples": 1,
+      "sampled_gpu_ms": 0.3389,
+      "percent_of_sampled_gpu_time": 0.045,
+      "mean_ms": 0.3389
+    },
+    {
+      "pipeline_names": 7,
+      "signature": "17947089595454304313",
+      "samples": 1,
+      "sampled_gpu_ms": 0.3379,
+      "percent_of_sampled_gpu_time": 0.045,
+      "mean_ms": 0.3379
+    },
+    {
+      "pipeline_names": 7,
+      "signature": "2567889876102788298",
+      "samples": 7,
+      "sampled_gpu_ms": 0.3308,
+      "percent_of_sampled_gpu_time": 0.044,
+      "mean_ms": 0.0473
+    },
+    {
+      "pipeline_names": 6,
+      "signature": "6405280694215332824",
+      "samples": 1,
+      "sampled_gpu_ms": 0.3123,
+      "percent_of_sampled_gpu_time": 0.041,
+      "mean_ms": 0.3123
+    },
+    {
+      "pipeline_names": 1,
+      "signature": "11739978562693127012",
+      "samples": 7,
+      "sampled_gpu_ms": 0.3072,
+      "percent_of_sampled_gpu_time": 0.04,
+      "mean_ms": 0.0439
+    },
+    {
+      "pipeline_names": 11,
+      "signature": "4758945132150046795",
+      "samples": 2,
+      "sampled_gpu_ms": 0.299,
+      "percent_of_sampled_gpu_time": 0.039,
+      "mean_ms": 0.1495
+    },
+    {
+      "pipeline_names": 1,
+      "signature": "2643689155119269891",
+      "samples": 18,
+      "sampled_gpu_ms": 0.298,
+      "percent_of_sampled_gpu_time": 0.039,
+      "mean_ms": 0.0166
+    },
+    {
+      "pipeline_names": 2,
+      "signature": "339738783529636127",
+      "samples": 5,
+      "sampled_gpu_ms": 0.298,
+      "percent_of_sampled_gpu_time": 0.039,
+      "mean_ms": 0.0596
+    },
+    {
+      "pipeline_names": 24,
+      "signature": "9870512271798812004",
+      "samples": 1,
+      "sampled_gpu_ms": 0.2642,
+      "percent_of_sampled_gpu_time": 0.035,
+      "mean_ms": 0.2642
+    },
+    {
+      "pipeline_names": 8,
+      "signature": "16805715892094978025",
+      "samples": 2,
+      "sampled_gpu_ms": 0.2499,
+      "percent_of_sampled_gpu_time": 0.033,
+      "mean_ms": 0.1249
+    },
+    {
+      "pipeline_names": 1,
+      "signature": "11759965884859977620",
+      "samples": 12,
+      "sampled_gpu_ms": 0.2232,
+      "percent_of_sampled_gpu_time": 0.029,
+      "mean_ms": 0.0186
+    },
+    {
+      "pipeline_names": 6,
+      "signature": "5713665972981991693",
+      "samples": 4,
+      "sampled_gpu_ms": 0.1966,
+      "percent_of_sampled_gpu_time": 0.026,
+      "mean_ms": 0.0492
+    },
+    {
+      "pipeline_names": 1,
+      "signature": "3955322428082112656",
+      "samples": 7,
+      "sampled_gpu_ms": 0.1946,
+      "percent_of_sampled_gpu_time": 0.026,
+      "mean_ms": 0.0278
+    },
+    {
+      "pipeline_names": 6,
+      "signature": "1896764641075399640",
+      "samples": 2,
+      "sampled_gpu_ms": 0.1915,
+      "percent_of_sampled_gpu_time": 0.025,
+      "mean_ms": 0.0957
+    },
+    {
+      "pipeline_names": 4,
+      "signature": "18175811379916022057",
+      "samples": 2,
+      "sampled_gpu_ms": 0.1843,
+      "percent_of_sampled_gpu_time": 0.024,
+      "mean_ms": 0.0922
+    },
+    {
+      "pipeline_names": 1,
+      "signature": "14389566707805674876",
+      "samples": 4,
+      "sampled_gpu_ms": 0.1505,
+      "percent_of_sampled_gpu_time": 0.02,
+      "mean_ms": 0.0376
+    },
+    {
+      "pipeline_names": 1,
+      "signature": "1436097264667425549",
+      "samples": 6,
+      "sampled_gpu_ms": 0.1413,
+      "percent_of_sampled_gpu_time": 0.019,
+      "mean_ms": 0.0236
+    },
+    {
+      "pipeline_names": 9,
+      "signature": "4012034677212679291",
+      "samples": 1,
+      "sampled_gpu_ms": 0.127,
+      "percent_of_sampled_gpu_time": 0.017,
+      "mean_ms": 0.127
+    },
+    {
+      "pipeline_names": 5,
+      "signature": "16312226071358768200",
+      "samples": 3,
+      "sampled_gpu_ms": 0.0973,
+      "percent_of_sampled_gpu_time": 0.013,
+      "mean_ms": 0.0324
+    },
+    {
+      "pipeline_names": 3,
+      "signature": "5744251549314669351",
+      "samples": 1,
+      "sampled_gpu_ms": 0.0973,
+      "percent_of_sampled_gpu_time": 0.013,
+      "mean_ms": 0.0973
+    },
+    {
+      "pipeline_names": 2,
+      "signature": "14241486416905046959",
+      "samples": 1,
+      "sampled_gpu_ms": 0.0481,
+      "percent_of_sampled_gpu_time": 0.006,
+      "mean_ms": 0.0481
+    },
+    {
+      "pipeline_names": 1,
+      "signature": "16657650170679088131",
+      "samples": 3,
+      "sampled_gpu_ms": 0.0348,
+      "percent_of_sampled_gpu_time": 0.005,
+      "mean_ms": 0.0116
+    },
+    {
+      "pipeline_names": 2,
+      "signature": "17998322017409184674",
+      "samples": 1,
+      "sampled_gpu_ms": 0.0276,
+      "percent_of_sampled_gpu_time": 0.004,
+      "mean_ms": 0.0276
+    }
+  ]
+}

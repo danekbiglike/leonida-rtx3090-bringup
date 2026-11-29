@@ -1,0 +1,26 @@
+{
+  "warmused": {
+    "presents": 418,
+    "seconds": 32.393,
+    "sliding_five_second_min_fps": 9.8,
+    "worst_window_start_seconds": 23.214974,
+    "complete_intervals": 417,
+    "complete_intervals_at_or_below_40ms_percent": 1.44
+  },
+  "primed": {
+    "presents": 646,
+    "seconds": 49.55,
+    "sliding_five_second_min_fps": 11.0,
+    "worst_window_start_seconds": 44.402586,
+    "complete_intervals": 645,
+    "complete_intervals_at_or_below_40ms_percent": 1.09
+  },
+  "primed-repeat": {
+    "presents": 497,
+    "seconds": 44.153,
+    "sliding_five_second_min_fps": 0.0,
+    "worst_window_start_seconds": 24.174669,
+    "complete_intervals": 496,
+    "complete_intervals_at_or_below_40ms_percent": 3.23
+  }
+}

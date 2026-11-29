@@ -1,0 +1,104 @@
+[
+  {
+    "segment": "photographed",
+    "end_relative_s": 31.695,
+    "wall_s": 7.5137,
+    "transfer_s": 7.5137,
+    "copied_bytes": 196608,
+    "complete_sampler_intervals": 6,
+    "covered_seconds": 6.2397,
+    "intervals_reporting_worker_cpu": 0,
+    "reported_user_cpu_s": 0.0,
+    "reported_kernel_cpu_s": 0.0,
+    "worker_name": "victory-wide-5",
+    "observed_thread_states": {
+      "Wait / PageIn": 9
+    },
+    "busiest_threads": [
+      {
+        "name": "(unnamed)",
+        "cpu_s": 6.1719
+      },
+      {
+        "name": "(unnamed)",
+        "cpu_s": 1.6875
+      },
+      {
+        "name": "(unnamed)",
+        "cpu_s": 0.1094
+      },
+      {
+        "name": "(unnamed)",
+        "cpu_s": 0.0938
+      }
+    ]
+  },
+  {
+    "segment": "photographed",
+    "end_relative_s": 35.851,
+    "wall_s": 3.4998,
+    "transfer_s": 3.4998,
+    "copied_bytes": 131072,
+    "complete_sampler_intervals": 2,
+    "covered_seconds": 2.0773,
+    "intervals_reporting_worker_cpu": 0,
+    "reported_user_cpu_s": 0.0,
+    "reported_kernel_cpu_s": 0.0,
+    "worker_name": "victory-submit",
+    "observed_thread_states": {
+      "Wait / PageIn": 4
+    },
+    "busiest_threads": [
+      {
+        "name": "(unnamed)",
+        "cpu_s": 2.0625
+      },
+      {
+        "name": "(unnamed)",
+        "cpu_s": 0.5
+      },
+      {
+        "name": "(unnamed)",
+        "cpu_s": 0.0781
+      },
+      {
+        "name": "(unnamed)",
+        "cpu_s": 0.0625
+      }
+    ]
+  },
+  {
+    "segment": "photographed",
+    "end_relative_s": 35.851,
+    "wall_s": 3.4997,
+    "transfer_s": 3.4997,
+    "copied_bytes": 327680,
+    "complete_sampler_intervals": 2,
+    "covered_seconds": 2.0773,
+    "intervals_reporting_worker_cpu": 0,
+    "reported_user_cpu_s": 0.0,
+    "reported_kernel_cpu_s": 0.0,
+    "worker_name": "victory-wide-2",
+    "observed_thread_states": {
+      "Wait / PageIn": 4
+    },
+    "busiest_threads": [
+      {
+        "name": "(unnamed)",
+        "cpu_s": 2.0625
+      },
+      {
+        "name": "(unnamed)",
+        "cpu_s": 0.5
+      },
+      {
+        "name": "(unnamed)",
+        "cpu_s": 0.0781
+      },
+      {
+        "name": "(unnamed)",
+        "cpu_s": 0.0625
+      }
+    ]
+  }
+]
