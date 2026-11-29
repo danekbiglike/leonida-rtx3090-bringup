@@ -1,0 +1,48 @@
+{
+  "stop_reason": "measurement interrupted",
+  "native_presents_from_cell_start": 645,
+  "longest_completed_interval_ms": 24210.725,
+  "last_present_from_cell_start_s": 95.48418,
+  "peak_working_set_gib": 7.999908447265625,
+  "minimum_available_physical_gib": 6.462432861328125,
+  "upload_median_ms_per_frame": {
+    "layout": 0.106,
+    "allocate": 0.005,
+    "scatter_setup": 0.438,
+    "copies": 2.351
+  },
+  "slow_copies": [
+    {
+      "elapsed_us": 24133504,
+      "span_bytes": 3727488,
+      "copied_bytes": 331776,
+      "run_count": 4,
+      "lock_us": 0,
+      "scan_us": 1,
+      "plan_us": 0,
+      "transfer_us": 24133502,
+      "finish_us": 1,
+      "end_s_from_cell": 87.09,
+      "process_hard_faults_inside": 0,
+      "hard_fault_counter_coverage_s": 22.99991,
+      "system_pages_in_s_median": 38.997956,
+      "available_physical_mib_min": 6843.0
+    },
+    {
+      "elapsed_us": 34360486,
+      "span_bytes": 2916832,
+      "copied_bytes": 938464,
+      "run_count": 2,
+      "lock_us": 0,
+      "scan_us": 1,
+      "plan_us": 0,
+      "transfer_us": 34360484,
+      "finish_us": 1,
+      "end_s_from_cell": 129.994,
+      "process_hard_faults_inside": 16,
+      "hard_fault_counter_coverage_s": 33.00024,
+      "system_pages_in_s_median": 26.994164,
+      "available_physical_mib_min": 6612.0
+    }
+  ]
+}
