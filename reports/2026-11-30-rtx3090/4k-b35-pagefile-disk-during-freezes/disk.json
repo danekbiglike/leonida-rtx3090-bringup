@@ -1,0 +1,165 @@
+{
+  "indexed-a": {
+    "native_fps": 12.176850363671033,
+    "ordinary": {
+      "samples": 36,
+      "paging_volume_read_mib_s": 0.063,
+      "paging_volume_total_read_mib": 8.236,
+      "paging_volume_write_mib_s": 0.0,
+      "paging_volume_mean_read_latency_ms": 11.213,
+      "game_volume_read_mib_s": 2.192,
+      "game_volume_total_read_mib": 97.864,
+      "cache_volume_read_mib_s": 0.0,
+      "system_pages_in_per_s": 287.122,
+      "free_physical_mib": 6476.0
+    },
+    "gaps": []
+  },
+  "indexed-b": {
+    "native_fps": 16.793790980864447,
+    "ordinary": {
+      "samples": 29,
+      "paging_volume_read_mib_s": 1.074,
+      "paging_volume_total_read_mib": 56.121,
+      "paging_volume_write_mib_s": 0.0,
+      "paging_volume_mean_read_latency_ms": 13.41,
+      "game_volume_read_mib_s": 1.531,
+      "game_volume_total_read_mib": 71.12,
+      "cache_volume_read_mib_s": 0.051,
+      "system_pages_in_per_s": 600.14,
+      "free_physical_mib": 6877.0
+    },
+    "gaps": []
+  },
+  "warmused": {
+    "native_fps": 12.904022473991294,
+    "ordinary": {
+      "samples": 31,
+      "paging_volume_read_mib_s": 0.062,
+      "paging_volume_total_read_mib": 12.089,
+      "paging_volume_write_mib_s": 0.0,
+      "paging_volume_mean_read_latency_ms": 4.376,
+      "game_volume_read_mib_s": 1.631,
+      "game_volume_total_read_mib": 57.478,
+      "cache_volume_read_mib_s": 0.156,
+      "system_pages_in_per_s": 298.073,
+      "free_physical_mib": 6112.0
+    },
+    "gaps": []
+  },
+  "primed": {
+    "native_fps": 13.037336024217963,
+    "ordinary": {
+      "samples": 49,
+      "paging_volume_read_mib_s": 0.164,
+      "paging_volume_total_read_mib": 24.379,
+      "paging_volume_write_mib_s": 0.0,
+      "paging_volume_mean_read_latency_ms": 9.614,
+      "game_volume_read_mib_s": 1.645,
+      "game_volume_total_read_mib": 107.916,
+      "cache_volume_read_mib_s": 0.129,
+      "system_pages_in_per_s": 440.865,
+      "free_physical_mib": 6448.0
+    },
+    "gaps": []
+  },
+  "primed-repeat": {
+    "native_fps": 11.256313274296197,
+    "ordinary": {
+      "samples": 30,
+      "paging_volume_read_mib_s": 0.061,
+      "paging_volume_total_read_mib": 15.156,
+      "paging_volume_write_mib_s": 0.0,
+      "paging_volume_mean_read_latency_ms": 7.37,
+      "game_volume_read_mib_s": 0.756,
+      "game_volume_total_read_mib": 23.938,
+      "cache_volume_read_mib_s": 0.059,
+      "system_pages_in_per_s": 91.517,
+      "free_physical_mib": 6742.0
+    },
+    "gaps": [
+      {
+        "duration_s": 7.562,
+        "samples": 7,
+        "paging_volume_read_mib_s": 0.0,
+        "paging_volume_total_read_mib": 0.117,
+        "paging_volume_write_mib_s": 0.0,
+        "paging_volume_mean_read_latency_ms": 0.0,
+        "game_volume_read_mib_s": 0.0,
+        "game_volume_total_read_mib": 0.055,
+        "cache_volume_read_mib_s": 0.027,
+        "system_pages_in_per_s": 16.002,
+        "free_physical_mib": 6717.0
+      },
+      {
+        "duration_s": 3.62,
+        "samples": 3,
+        "paging_volume_read_mib_s": 0.0,
+        "paging_volume_total_read_mib": 0.062,
+        "paging_volume_write_mib_s": 0.0,
+        "paging_volume_mean_read_latency_ms": 0.0,
+        "game_volume_read_mib_s": 0.0,
+        "game_volume_total_read_mib": 0.0,
+        "cache_volume_read_mib_s": 0.109,
+        "system_pages_in_per_s": 33.992,
+        "free_physical_mib": 6486.0
+      }
+    ]
+  },
+  "batchlands": {
+    "native_fps": 8.4543331812448,
+    "ordinary": {
+      "samples": 43,
+      "paging_volume_read_mib_s": 0.187,
+      "paging_volume_total_read_mib": 28.79,
+      "paging_volume_write_mib_s": 0.0,
+      "paging_volume_mean_read_latency_ms": 11.272,
+      "game_volume_read_mib_s": 0.807,
+      "game_volume_total_read_mib": 54.32,
+      "cache_volume_read_mib_s": 0.098,
+      "system_pages_in_per_s": 263.065,
+      "free_physical_mib": 6441.0
+    },
+    "gaps": [
+      {
+        "duration_s": 23.742,
+        "samples": 23,
+        "paging_volume_read_mib_s": 4.487,
+        "paging_volume_total_read_mib": 108.667,
+        "paging_volume_write_mib_s": 0.0,
+        "paging_volume_mean_read_latency_ms": 25.83,
+        "game_volume_read_mib_s": 0.0,
+        "game_volume_total_read_mib": 4.948,
+        "cache_volume_read_mib_s": 0.336,
+        "system_pages_in_per_s": 1341.975,
+        "free_physical_mib": 6722.0
+      },
+      {
+        "duration_s": 1.427,
+        "samples": 1,
+        "paging_volume_read_mib_s": 0.0,
+        "paging_volume_total_read_mib": 0.0,
+        "paging_volume_write_mib_s": 0.0,
+        "paging_volume_mean_read_latency_ms": 0.0,
+        "game_volume_read_mib_s": 0.0,
+        "game_volume_total_read_mib": 0.0,
+        "cache_volume_read_mib_s": 0.004,
+        "system_pages_in_per_s": 2.0,
+        "free_physical_mib": 6370.0
+      },
+      {
+        "duration_s": 2.265,
+        "samples": 1,
+        "paging_volume_read_mib_s": 4.325,
+        "paging_volume_total_read_mib": 4.325,
+        "paging_volume_write_mib_s": 0.0,
+        "paging_volume_mean_read_latency_ms": 14.309,
+        "game_volume_read_mib_s": 1.227,
+        "game_volume_total_read_mib": 1.227,
+        "cache_volume_read_mib_s": 0.051,
+        "system_pages_in_per_s": 1353.303,
+        "free_physical_mib": 6472.0
+      }
+    ]
+  }
+}
