@@ -1,0 +1,47 @@
+{
+  "transfer": {
+    "samples": 33,
+    "medians": {
+      "mib": 26.7,
+      "ordinary_runs": 589.0,
+      "scatter_words": 102974.0,
+      "snapshot_ms": 3.22
+    }
+  },
+  "passes": {
+    "samples": 33,
+    "medians": {
+      "rehash_dispatches": 163.0,
+      "pieces_rehashed": 282.0,
+      "compare_dispatches": 340.0
+    }
+  },
+  "staging": {
+    "samples": 33,
+    "medians": {
+      "fills": 7211.88,
+      "copies": 0.0,
+      "kib_read": 3636.9,
+      "intermediate_reads": 1269.1
+    }
+  },
+  "front": {
+    "samples": 33,
+    "medians": {
+      "setup_ms": 0.881,
+      "until_last_texture_ms": 4.374,
+      "remaining_buffers_and_join_ms": 13.103,
+      "longest_texture_per_batch_summed_ms": 3.393
+    }
+  },
+  "front_tasks": {
+    "samples": 33,
+    "medians": {
+      "mean_sampled_clean_us": 1.706,
+      "mean_sampled_update_us": 69.949,
+      "sampled_clean": 269.7,
+      "sampled_updates": 63.7,
+      "textures": 218.4
+    }
+  }
+}

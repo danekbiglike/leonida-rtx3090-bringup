@@ -1,0 +1,300 @@
+--- a/crates/victory-gpu/src/host.rs
++++ b/crates/victory-gpu/src/host.rs
+@@ -8584,6 +8584,8 @@
+ /// Since the last frame-rate line: flushes of refreshes, their refreshes,
+ /// those known to copy nothing, and those done on several threads.
+ static FLUSHES: [std::sync::atomic::AtomicU64; 4] = [const { std::sync::atomic::AtomicU64::new(0) }; 4];
++static FRONT_PHASE_NS: [std::sync::atomic::AtomicU64; 4] = [const { std::sync::atomic::AtomicU64::new(0) }; 4];
++static FRONT_SAMPLES: [std::sync::atomic::AtomicU64; 5] = [const { std::sync::atomic::AtomicU64::new(0) }; 5];
+ 
+ /// Since the last frame-rate line, nanoseconds of the submitting thread
+ /// around its submissions ([`Host::send_late`]): after one is sent, its
+@@ -9300,19 +9302,45 @@
+             crate::watch::ask_ahead(spans.iter().filter(|r| r.0.asked_ahead()).map(|r| (r.1, r.2)));
+         }
+         FLUSHES[3].fetch_add(spans.len() as u64, Ordering::Relaxed);
++        // Textures and buffers share the same worker queue. After the last
++        // texture finishes, the remaining time can only be buffer work or
++        // returning from the worker pool. With no texture it is all tail.
++        let texture_ends = std::sync::Arc::new([const { std::sync::atomic::AtomicU64::new(0) }; 2]);
++        let ends = texture_ends.clone();
++        let launched = std::time::Instant::now();
+         crate::shadow::wide_each(spans.len() + due.len(), move |i| {
+             // The textures first: they are the longer pieces.
+             let Some(i) = i.checked_sub(due.len()) else {
++                let begin = std::time::Instant::now();
+                 due[i].refresh();
++                let done = std::time::Instant::now();
++                ends[0].fetch_max((done - launched).as_nanos() as u64, Ordering::Relaxed);
++                ends[1].fetch_max((done - begin).as_nanos() as u64, Ordering::Relaxed);
++                FRONT_SAMPLES[4].fetch_add(1, Ordering::Relaxed);
+                 return;
+             };
+             let (shadow, from, to) = &spans[i];
++            let sampled = (i % 16 == 0).then(std::time::Instant::now);
+             if many && shadow.nothing_new(*from, *to - *from) {
++                if let Some(begin) = sampled {
++                    FRONT_SAMPLES[0].fetch_add(begin.elapsed().as_nanos() as u64, Ordering::Relaxed);
++                    FRONT_SAMPLES[1].fetch_add(1, Ordering::Relaxed);
++                }
+                 FLUSHES[2].fetch_add(1, Ordering::Relaxed);
+                 return;
+             }
+             Self::update(shadow, *from, *to);
++            if let Some(begin) = sampled {
++                FRONT_SAMPLES[2].fetch_add(begin.elapsed().as_nanos() as u64, Ordering::Relaxed);
++                FRONT_SAMPLES[3].fetch_add(1, Ordering::Relaxed);
++            }
+         });
++        let queue_ns = launched.elapsed().as_nanos() as u64;
++        let last_texture = texture_ends[0].load(Ordering::Relaxed);
++        for (index, value) in [(0, (launched - started).as_nanos() as u64), (1, last_texture),
++                               (2, queue_ns.saturating_sub(last_texture)), (3, texture_ends[1].load(Ordering::Relaxed))] {
++            FRONT_PHASE_NS[index].fetch_add(value, Ordering::Relaxed);
++        }
+         if ahead {
+             crate::watch::ask_ahead_done();
+         }
+@@ -10188,6 +10216,11 @@
+         split_line(frames);
+         {
+             let [passes, pieces, compares] = [0, 1, 2].map(|i| CARD_PASSES[i].swap(0, Ordering::Relaxed) as f64 / frames);
++            let [setup, mixed, tail, longest] = [0, 1, 2, 3].map(|i| FRONT_PHASE_NS[i].swap(0, Ordering::Relaxed) as f64 / 1e6 / frames);
++            let [checks, clean, updates, dirty, textures] = [0, 1, 2, 3, 4].map(|i| FRONT_SAMPLES[i].swap(0, Ordering::Relaxed) as f64);
++            tracing::info!("front refresh ms/frame: setup {setup:.3}, workers to last texture {mixed:.3}, remaining buffers and join {tail:.3}, longest texture per batch summed {longest:.3}");
++            tracing::info!("front refresh work: clean check {:.3} us, update with check {:.3} us, sampled clean {:.1} and updated {:.1}, textures {:.1} per frame",
++                checks / 1000.0 / clean.max(1.0), updates / 1000.0 / dirty.max(1.0), clean/frames, dirty/frames, textures/frames);
+             let wc_left = crate::shadow::WC_LEFT.swap(0, Ordering::Relaxed) as f64 / 1e6 / frames;
+             let gpu_ro_left = crate::shadow::GPU_RO_LEFT.swap(0, Ordering::Relaxed) as f64 / 1e6 / frames;
+             if crate::shadow::gpu_ro_check() {
+--- a/crates/victory-gpu/src/shadow.rs
++++ b/crates/victory-gpu/src/shadow.rs
+@@ -2829,16 +2829,17 @@
+     #[cfg(target_arch = "x86_64")]
+     if at.is_multiple_of(4) && title.len().is_multiple_of(4) && title.len() == held.len() && std::arch::is_x86_feature_detected!("avx2") {
+         // SAFETY: the processor has AVX2, and the lengths are the same.
+-        return unsafe { word_runs_avx2(title, held) };
++        return unsafe { word_runs_avx2::<false>(title, held.as_ptr().cast_mut()) };
+     }
+     dword_runs(at, title, held, 0)
+ }
+ 
+ /// # Safety
+-/// AVX2, and two slices of one length, whole words.
++/// AVX2, whole words, and a target readable for the source length.
++/// With COPY it must also be exclusively writable and disjoint from the source.
+ #[cfg(target_arch = "x86_64")]
+ #[target_feature(enable = "avx2")]
+-unsafe fn word_runs_avx2(title: &[u8], held: &[u8]) -> Vec<(usize, usize)> {
++unsafe fn word_runs_avx2<const COPY: bool>(title: &[u8], held: *mut u8) -> Vec<(usize, usize)> {
+     use std::arch::x86_64::*;
+     let mut runs: Vec<(usize, usize)> = Vec::new();
+     let mut push = |from: usize, len: usize| match runs.last_mut() {
+@@ -2851,13 +2852,22 @@
+         let mut differ = 0u64;
+         for k in 0..8 {
+             // SAFETY: inside both slices (`i + 256 <= n`).
+-            let same = unsafe {
+-                _mm256_cmpeq_epi32(
+-                    _mm256_loadu_si256(title.as_ptr().add(i + 32 * k).cast()),
+-                    _mm256_loadu_si256(held.as_ptr().add(i + 32 * k).cast()),
+-                )
++            let mask = unsafe {
++                let at = i + 32 * k;
++                let value = _mm256_loadu_si256(title.as_ptr().add(at).cast());
++                let dst = held.add(at);
++                let same = _mm256_cmpeq_epi32(value, _mm256_loadu_si256(dst.cast()));
++                let mask = !_mm256_movemask_ps(_mm256_castsi256_ps(same)) as u8;
++                if COPY && mask != 0 {
++                    if mask == u8::MAX {
++                        _mm256_storeu_si256(dst.cast(), value);
++                    } else {
++                        _mm256_maskstore_epi32(dst.cast(), _mm256_xor_si256(same, _mm256_set1_epi32(-1)), value);
++                    }
++                }
++                mask
+             };
+-            differ |= u64::from(!_mm256_movemask_ps(_mm256_castsi256_ps(same)) as u8) << (8 * k);
++            differ |= u64::from(mask) << (8 * k);
+         }
+         while differ != 0 {
+             let first = differ.trailing_zeros();
+@@ -2871,10 +2881,29 @@
+         i += 256;
+     }
+     while i + 4 <= n {
+-        if title[i..i + 4] != held[i..i + 4] {
++        let value = u32::from_ne_bytes(title[i..i + 4].try_into().unwrap());
++        // SAFETY: the tail contains a full word; COPY has exclusive access.
++        let dst = unsafe { held.add(i).cast::<u32>() };
++        if value != unsafe { dst.read_unaligned() } {
++            if COPY { unsafe { dst.write_unaligned(value) }; }
+             push(i, 4);
+         }
+         i += 4;
++    }
++    runs
++}
++
++/// Copy the changed words and return the exact dirty ranges for upload.
++fn copy_changed_words(at: usize, title: &[u8], held: &mut [u8]) -> Vec<(usize, usize)> {
++    debug_assert_eq!(title.len(), held.len());
++    #[cfg(target_arch = "x86_64")]
++    if at.is_multiple_of(4) && title.len().is_multiple_of(4) && title.len() == held.len() && std::arch::is_x86_feature_detected!("avx2") {
++        // SAFETY: disjoint slices of equal length; the destination is exclusive.
++        return unsafe { word_runs_avx2::<true>(title, held.as_mut_ptr()) };
++    }
++    let runs = dword_runs(at, title, held, 0);
++    for &(from, len) in &runs {
++        held[from..from + len].copy_from_slice(&title[from..from + len]);
+     }
+     runs
+ }
+@@ -3135,6 +3164,67 @@
+         };
+         let runs = || drop(std::hint::black_box(changed_runs(std::hint::black_box(&a), std::hint::black_box(&b))));
+         println!("64 KiB that are the same: {:.1} us by eights, {:.1} us now", best(&eights), best(&runs));
++    }
++
++    #[test]
++    fn fused_word_copy_matches_reference_ranges_and_guard_bytes() {
++        for size in [0, 1, 3, 4, 31, 32, 63, 127, 252, 256, 260, 508, 512, 1027, 65536] {
++            for bias in [0, 1, 3] {
++                for pattern in [0u8, 1, 2, 3, 4, 5] {
++                    let source: Vec<u8> = (0..size).map(|i| (i * 59 + i / 11) as u8).collect();
++                    let mut slab = vec![0xa5; size + 19];
++                    let first = 3 + bias;
++                    let held = &mut slab[first..first + size];
++                    held.copy_from_slice(&source);
++                    for (i, byte) in held.iter_mut().enumerate() {
++                        let changed = match pattern {
++                            0 => false, 1 => true, 2 => i % 17 == 6,
++                            3 => i / 4 % 2 == 1, 4 => (i / 4) % 64 >= 60,
++                            _ => (i * 7 + i / 13) % 19 < 9,
++                        };
++                        if changed { *byte ^= 0x93; }
++                    }
++                    let at = 0x8000 + bias;
++                    let expected = super::dword_runs(at, &source, held, 0);
++                    let actual = super::copy_changed_words(at, &source, held);
++                    assert_eq!(actual, expected, "size={size} bias={bias} pattern={pattern}");
++                    assert_eq!(held, &source);
++                    assert!(slab[..first].iter().chain(&slab[first + size..]).all(|&b| b == 0xa5));
++                }
++            }
++        }
++    }
++
++    #[test]
++    #[ignore = "CPU comparison of the two changed-word copy paths"]
++    fn measure_fused_word_copies() {
++        use std::{hint::black_box, time::Instant};
++        let original: Vec<u8> = (0..65536).map(|i| (i % 251) as u8).collect();
++        for stride in [0usize, 12, 541, 1] {
++            let mut next = original.clone();
++            if stride > 0 {
++                for i in (0..next.len()).step_by(stride) { next[i] ^= 91; }
++            }
++            for round in 0..5 {
++                for fused in [round % 2 == 0, round % 2 != 0] {
++                    let mut held = original.clone();
++                    let started = Instant::now();
++                    for i in 0..160 {
++                        let src = black_box(if i % 2 == 0 { &next } else { &original });
++                        let runs = if fused {
++                            super::copy_changed_words(0, src, &mut held)
++                        } else {
++                            let runs = super::word_runs(0, &held, src);
++                            for &(at, n) in &runs { held[at..at+n].copy_from_slice(&src[at..at+n]); }
++                            runs
++                        };
++                        black_box((&held, runs));
++                    }
++                    println!("WORDCOPY,{stride},{round},{fused},{}", started.elapsed().as_nanos());
++                    assert_eq!(held, original);
++                }
++            }
++        }
+     }
+ 
+     #[test]
+@@ -4907,6 +4997,8 @@
+         };
+         let whole = !known && card.before.lock().unwrap_or_else(|e| e.into_inner()).is_none();
+         let start = self.start as usize;
++        let upcheck = crate::host::upcheck::on();
++        let mut send_totals = [0u64; 4];
+         TITLE.with_borrow_mut(|title| {
+             title.resize(PAGE, 0);
+             let mut at = from;
+@@ -4914,31 +5006,48 @@
+                 let n = (PAGE - at % PAGE).min(to - at);
+                 let title = &mut title[..n];
+                 // (Pages that are not there read as zeros.)
++                let began = std::time::Instant::now();
+                 crate::host::copy_mapped(title.as_mut_ptr(), at as *const u8, n, false);
++                let read = began.elapsed();
+                 // SAFETY: inside the mapping of the copy's CPU side, which
+                 // nothing else reads or writes there (the card copies from
+                 // it): no shader's range holds it, and the parts of a
+                 // refresh lie apart.
+                 let held = unsafe { std::slice::from_raw_parts_mut(self.data.add(at - start), n) };
+-                let was = crate::host::upcheck::on().then(|| held.to_vec());
+-                let runs = if whole { vec![(0, n)] } else { word_runs(at, held, title) };
+-                for &(a, len) in &runs {
+-                    held[a..a + len].copy_from_slice(&title[a..a + len]);
+-                    self.changed(at - start + a, at - start + a + len);
++                let was = upcheck.then(|| held.to_vec());
++                let runs = if whole || keeps() {
++                    let runs = if whole { vec![(0, n)] } else { word_runs(at, held, title) };
++                    for &(a, len) in &runs {
++                        held[a..a + len].copy_from_slice(&title[a..a + len]);
++                        self.changed(at - start + a, at - start + a + len);
++                    }
++                    runs
++                } else {
++                    copy_changed_words(at, title, held)
++                };
++                let copied = began.elapsed();
++                self.card_changed_runs(runs.iter().map(|&(a, len)| (at - start + a, at - start + a + len)));
++                let finished = began.elapsed();
++                if finished.as_millis() >= 100 {
++                    tracing::info!(target: "victory_gpu::host::slow_refresh", windows_thread = crate::host::thread_id(),
++                        bytes = n, title_read_us = read.as_micros() as u64, compare_and_copy_us = (copied - read).as_micros() as u64,
++                        dirty_list_us = (finished - copied).as_micros() as u64, "slow changed-word page");
+                 }
+-                self.card_changed_runs(runs.iter().map(|&(a, len)| (at - start + a, at - start + a + len)));
+                 if let Some(was) = was {
+                     crate::host::upcheck::note(self.id, at - start, &was, held);
+                 }
+-                SEND[0].fetch_add(n as u64, Ordering::Relaxed);
++                send_totals[0] += n as u64;
+                 if runs.is_empty() {
+-                    SEND[1].fetch_add(n as u64, Ordering::Relaxed);
++                    send_totals[1] += n as u64;
+                 }
+-                SEND[2].fetch_add(runs.iter().map(|r| r.1 as u64).sum(), Ordering::Relaxed);
+-                SEND[3].fetch_add(runs.len() as u64, Ordering::Relaxed);
++                send_totals[2] += runs.iter().map(|r| r.1 as u64).sum::<u64>();
++                send_totals[3] += runs.len() as u64;
+                 at += n;
+             }
+         });
++        for (counter, value) in SEND.iter().zip(send_totals) {
++            if value != 0 { counter.fetch_add(value, Ordering::Relaxed); }
++        }
+         to - from
+     }
+ 
+--- a/crates/victory-gpu/src/watch.rs
++++ b/crates/victory-gpu/src/watch.rs
+@@ -85,6 +85,9 @@
+ /// the asking it took the page at): the parts to take again, a bit for each
+ /// 4 KiB, in the same order.
+ pub(crate) fn parts_written(pages: &[(usize, u64)]) -> Vec<u16> {
++    if pages.is_empty() {
++        return Vec::new();
++    }
+     let j = journal();
+     pages.iter().map(|&(page, taken)| j.parts_since(page, taken)).collect()
+ }

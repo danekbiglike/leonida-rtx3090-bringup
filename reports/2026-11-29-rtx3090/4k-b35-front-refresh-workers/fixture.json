@@ -1,0 +1,18 @@
+{
+  "unchanged": {
+    "reference_us": 1.212,
+    "candidate_us": 1.402
+  },
+  "every_12th_byte": {
+    "reference_us": 36.723,
+    "candidate_us": 27.064
+  },
+  "every_541st_byte": {
+    "reference_us": 2.563,
+    "candidate_us": 2.759
+  },
+  "contiguous": {
+    "reference_us": 2.622,
+    "candidate_us": 2.481
+  }
+}

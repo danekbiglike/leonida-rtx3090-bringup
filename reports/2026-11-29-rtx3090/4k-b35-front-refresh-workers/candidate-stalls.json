@@ -1,0 +1,116 @@
+[
+  {
+    "end_relative_s": 8.493075,
+    "gap_ms": 521.158,
+    "inside_process_samples": 1,
+    "inside_disk_samples": 0,
+    "slow_copy_reports": 4,
+    "longest_reported_copy": {
+      "windows_thread": 8376,
+      "elapsed_us": 387010,
+      "span_bytes": 2554192,
+      "copied_bytes": 786432,
+      "run_count": 2,
+      "lock_us": 0,
+      "scan_us": 1,
+      "plan_us": 0,
+      "transfer_us": 387008,
+      "finish_us": 1
+    }
+  },
+  {
+    "end_relative_s": 5.492376,
+    "gap_ms": 321.459,
+    "inside_process_samples": 1,
+    "inside_disk_samples": 0,
+    "slow_copy_reports": 2,
+    "longest_reported_copy": {
+      "windows_thread": 8376,
+      "elapsed_us": 226975,
+      "span_bytes": 4026368,
+      "copied_bytes": 2555904,
+      "run_count": 2,
+      "lock_us": 0,
+      "scan_us": 1,
+      "plan_us": 0,
+      "transfer_us": 226973,
+      "finish_us": 1
+    }
+  },
+  {
+    "end_relative_s": 9.964495,
+    "gap_ms": 295.317,
+    "inside_process_samples": 0,
+    "inside_disk_samples": 1,
+    "slow_copy_reports": 0,
+    "system_pages_in_per_s_median": 1385.887553,
+    "paging_disk_read_mib_per_s_median": 3.0632803075904844,
+    "process_logical_processors_median": 6.89,
+    "busiest_thread_logical_processors_median": 0.42
+  },
+  {
+    "end_relative_s": 22.25132,
+    "gap_ms": 292.282,
+    "inside_process_samples": 0,
+    "inside_disk_samples": 0,
+    "slow_copy_reports": 0
+  },
+  {
+    "end_relative_s": 28.504332,
+    "gap_ms": 278.225,
+    "inside_process_samples": 1,
+    "inside_disk_samples": 0,
+    "slow_copy_reports": 0
+  },
+  {
+    "end_relative_s": 17.558823,
+    "gap_ms": 269.139,
+    "inside_process_samples": 1,
+    "inside_disk_samples": 0,
+    "slow_copy_reports": 1,
+    "longest_reported_copy": {
+      "windows_thread": 11768,
+      "elapsed_us": 219833,
+      "span_bytes": 3592880,
+      "copied_bytes": 655360,
+      "run_count": 1,
+      "lock_us": 0,
+      "scan_us": 2,
+      "plan_us": 0,
+      "transfer_us": 219831,
+      "finish_us": 0
+    },
+    "process_logical_processors_median": 6.32,
+    "busiest_thread_logical_processors_median": 0.32
+  },
+  {
+    "end_relative_s": 27.188792,
+    "gap_ms": 263.263,
+    "inside_process_samples": 0,
+    "inside_disk_samples": 0,
+    "slow_copy_reports": 2,
+    "longest_reported_copy": {
+      "windows_thread": 6328,
+      "elapsed_us": 173021,
+      "span_bytes": 3092480,
+      "copied_bytes": 393216,
+      "run_count": 3,
+      "lock_us": 0,
+      "scan_us": 1,
+      "plan_us": 0,
+      "transfer_us": 173020,
+      "finish_us": 0
+    }
+  },
+  {
+    "end_relative_s": 8.954386,
+    "gap_ms": 261.335,
+    "inside_process_samples": 0,
+    "inside_disk_samples": 1,
+    "slow_copy_reports": 0,
+    "system_pages_in_per_s_median": 2315.48918,
+    "paging_disk_read_mib_per_s_median": 0.062164121037483214,
+    "process_logical_processors_median": 8.81,
+    "busiest_thread_logical_processors_median": 0.54
+  }
+]
