@@ -1,0 +1,19 @@
+{
+  "candidate_renderer_sha256": "a1795537e5e74e344a379acaa6ba4ac691d90a27c31fdbeab1e0ed559016e8d3",
+  "enabled_option": "VICTORY_INDIRECT_MERGE=1",
+  "tests": [
+    "test indirect::merge::tests::a_binding_that_changed_the_list_keeps_the_next_apart ... ok",
+    "test indirect::merge::tests::a_binding_the_title_changed_keeps_them_apart ... ok",
+    "test indirect::merge::tests::a_record_clamped_by_a_pass_of_its_own_does_not_join ... ok",
+    "test indirect::merge::tests::a_title_call_between_keeps_them_apart ... ok",
+    "test indirect::merge::tests::another_kind_or_pipeline_keeps_them_apart ... ok",
+    "test indirect::merge::tests::counts_and_more_records_keep_them_apart ... ok",
+    "test indirect::merge::tests::executions_kept_alone_join_nothing ... ok",
+    "test indirect::merge::tests::records_must_follow_in_the_same_buffer_at_the_same_step ... ok",
+    "test indirect::merge::tests::the_first_of_a_list_joins_nothing ... ok",
+    "test indirect::merge::tests::the_next_record_with_nothing_between_joins ... ok",
+    "test indirect::merge::tests::the_title_calls_come_first_among_the_reasons ... ok",
+    "test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 523 filtered out; finished in 0.00s"
+  ],
+  "trial_launcher_sha256": "a0831cbb132aee77c6611408333d4939ddb97cb4f0dcb76a3a63117b46de1d77"
+}

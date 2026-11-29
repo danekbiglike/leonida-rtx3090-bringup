@@ -1,0 +1,173 @@
+[
+  {
+    "segment": "photographed",
+    "end_relative_s": 43.45,
+    "wall_s": 4.7851,
+    "transfer_s": 4.7851,
+    "copied_bytes": 1048576,
+    "complete_sampler_intervals": 4,
+    "covered_seconds": 4.15,
+    "intervals_reporting_worker_cpu": 0,
+    "reported_user_cpu_s": 0.0,
+    "reported_kernel_cpu_s": 0.0,
+    "worker_name": "victory-wide-0",
+    "observed_thread_states": {
+      "Wait / PageIn": 2,
+      "Wait / Executive": 3
+    },
+    "busiest_threads": [
+      {
+        "name": "(unnamed)",
+        "cpu_s": 4.0312
+      },
+      {
+        "name": "victory-pipelines-3",
+        "cpu_s": 2.625
+      },
+      {
+        "name": "victory-pipelines-1",
+        "cpu_s": 2.6094
+      },
+      {
+        "name": "(unnamed)",
+        "cpu_s": 1.25
+      }
+    ]
+  },
+  {
+    "segment": "photographed",
+    "end_relative_s": 21.845,
+    "wall_s": 3.4523,
+    "transfer_s": 3.4523,
+    "copied_bytes": 1900544,
+    "complete_sampler_intervals": 2,
+    "covered_seconds": 2.1124,
+    "intervals_reporting_worker_cpu": 0,
+    "reported_user_cpu_s": 0.0,
+    "reported_kernel_cpu_s": 0.0,
+    "worker_name": "victory-wide-3",
+    "observed_thread_states": {
+      "Wait / Executive": 4
+    },
+    "busiest_threads": [
+      {
+        "name": "victory-pipelines-1",
+        "cpu_s": 2.0156
+      },
+      {
+        "name": "(unnamed)",
+        "cpu_s": 2.0
+      },
+      {
+        "name": "(unnamed)",
+        "cpu_s": 2.0
+      },
+      {
+        "name": "victory-pipelines-7",
+        "cpu_s": 1.3281
+      }
+    ]
+  },
+  {
+    "segment": "photographed",
+    "end_relative_s": 41.406,
+    "wall_s": 2.7546,
+    "transfer_s": 2.7546,
+    "copied_bytes": 393216,
+    "complete_sampler_intervals": 2,
+    "covered_seconds": 2.0756,
+    "intervals_reporting_worker_cpu": 0,
+    "reported_user_cpu_s": 0.0,
+    "reported_kernel_cpu_s": 0.0,
+    "worker_name": "victory-wide-4",
+    "observed_thread_states": {
+      "Wait / Executive": 2
+    },
+    "busiest_threads": [
+      {
+        "name": "(unnamed)",
+        "cpu_s": 2.0156
+      },
+      {
+        "name": "(unnamed)",
+        "cpu_s": 1.25
+      },
+      {
+        "name": "victory-pipelines-1",
+        "cpu_s": 1.125
+      },
+      {
+        "name": "victory-pipelines-3",
+        "cpu_s": 1.0625
+      }
+    ]
+  },
+  {
+    "segment": "photographed",
+    "end_relative_s": 41.406,
+    "wall_s": 2.7436,
+    "transfer_s": 2.7436,
+    "copied_bytes": 196608,
+    "complete_sampler_intervals": 2,
+    "covered_seconds": 2.0756,
+    "intervals_reporting_worker_cpu": 0,
+    "reported_user_cpu_s": 0.0,
+    "reported_kernel_cpu_s": 0.0,
+    "worker_name": "victory-wide-2",
+    "observed_thread_states": {
+      "Wait / Executive": 2
+    },
+    "busiest_threads": [
+      {
+        "name": "(unnamed)",
+        "cpu_s": 2.0156
+      },
+      {
+        "name": "(unnamed)",
+        "cpu_s": 1.25
+      },
+      {
+        "name": "victory-pipelines-1",
+        "cpu_s": 1.125
+      },
+      {
+        "name": "victory-pipelines-3",
+        "cpu_s": 1.0625
+      }
+    ]
+  },
+  {
+    "segment": "photographed",
+    "end_relative_s": 63.262,
+    "wall_s": 2.6458,
+    "transfer_s": 2.6458,
+    "copied_bytes": 786432,
+    "complete_sampler_intervals": 1,
+    "covered_seconds": 1.0352,
+    "intervals_reporting_worker_cpu": 0,
+    "reported_user_cpu_s": 0.0,
+    "reported_kernel_cpu_s": 0.0,
+    "worker_name": "victory-wide-0",
+    "observed_thread_states": {
+      "Wait / Executive": 3
+    },
+    "busiest_threads": [
+      {
+        "name": "(unnamed)",
+        "cpu_s": 1.0312
+      },
+      {
+        "name": "victory-pipelines-2",
+        "cpu_s": 0.9844
+      },
+      {
+        "name": "(unnamed)",
+        "cpu_s": 0.375
+      },
+      {
+        "name": "victory-pipelines-3",
+        "cpu_s": 0.125
+      }
+    ]
+  }
+]

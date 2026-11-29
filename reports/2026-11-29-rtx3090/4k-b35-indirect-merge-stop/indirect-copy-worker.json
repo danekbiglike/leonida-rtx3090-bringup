@@ -1,0 +1,206 @@
+[
+  {
+    "segment": "ends_after_last_photo",
+    "end_relative_s": 87.709,
+    "wall_s": 32.7449,
+    "transfer_s": 32.7448,
+    "copied_bytes": 1376256,
+    "complete_sampler_intervals": 31,
+    "covered_seconds": 32.0463,
+    "intervals_reporting_worker_cpu": 0,
+    "reported_user_cpu_s": 0.0,
+    "reported_kernel_cpu_s": 0.0,
+    "worker_name": "victory-wide-1",
+    "observed_thread_states": {
+      "Wait / Executive": 44
+    },
+    "busiest_threads": [
+      {
+        "name": "(unnamed)",
+        "cpu_s": 31.8906
+      },
+      {
+        "name": "(unnamed)",
+        "cpu_s": 4.5312
+      },
+      {
+        "name": "(unnamed)",
+        "cpu_s": 3.3906
+      },
+      {
+        "name": "victory-pipelines-6",
+        "cpu_s": 1.5938
+      }
+    ]
+  },
+  {
+    "segment": "ends_after_last_photo",
+    "end_relative_s": 87.709,
+    "wall_s": 32.7449,
+    "transfer_s": 32.7449,
+    "copied_bytes": 1376256,
+    "complete_sampler_intervals": 31,
+    "covered_seconds": 32.0463,
+    "intervals_reporting_worker_cpu": 0,
+    "reported_user_cpu_s": 0.0,
+    "reported_kernel_cpu_s": 0.0,
+    "worker_name": "victory-wide-5",
+    "observed_thread_states": {
+      "Wait / Unknown": 44
+    },
+    "busiest_threads": [
+      {
+        "name": "(unnamed)",
+        "cpu_s": 31.8906
+      },
+      {
+        "name": "(unnamed)",
+        "cpu_s": 4.5312
+      },
+      {
+        "name": "(unnamed)",
+        "cpu_s": 3.3906
+      },
+      {
+        "name": "victory-pipelines-6",
+        "cpu_s": 1.5938
+      }
+    ]
+  },
+  {
+    "segment": "ends_after_last_photo",
+    "end_relative_s": 87.709,
+    "wall_s": 32.7447,
+    "transfer_s": 32.7447,
+    "copied_bytes": 851968,
+    "complete_sampler_intervals": 31,
+    "covered_seconds": 32.0463,
+    "intervals_reporting_worker_cpu": 0,
+    "reported_user_cpu_s": 0.0,
+    "reported_kernel_cpu_s": 0.0,
+    "worker_name": "victory-wide-2",
+    "observed_thread_states": {
+      "Wait / Executive": 44
+    },
+    "busiest_threads": [
+      {
+        "name": "(unnamed)",
+        "cpu_s": 31.8906
+      },
+      {
+        "name": "(unnamed)",
+        "cpu_s": 4.5312
+      },
+      {
+        "name": "(unnamed)",
+        "cpu_s": 3.3906
+      },
+      {
+        "name": "victory-pipelines-6",
+        "cpu_s": 1.5938
+      }
+    ]
+  },
+  {
+    "segment": "ends_after_last_photo",
+    "end_relative_s": 54.892,
+    "wall_s": 18.7608,
+    "transfer_s": 18.7607,
+    "copied_bytes": 1703936,
+    "complete_sampler_intervals": 17,
+    "covered_seconds": 17.5774,
+    "intervals_reporting_worker_cpu": 0,
+    "reported_user_cpu_s": 0.0,
+    "reported_kernel_cpu_s": 0.0,
+    "worker_name": "victory-wide-0",
+    "observed_thread_states": {
+      "Wait / Executive": 23
+    },
+    "busiest_threads": [
+      {
+        "name": "(unnamed)",
+        "cpu_s": 17.4375
+      },
+      {
+        "name": "(unnamed)",
+        "cpu_s": 5.1719
+      },
+      {
+        "name": "D3D Background Thread 2",
+        "cpu_s": 0.5781
+      },
+      {
+        "name": "victory-pipelines-4",
+        "cpu_s": 0.3438
+      }
+    ]
+  },
+  {
+    "segment": "ends_after_last_photo",
+    "end_relative_s": 54.892,
+    "wall_s": 18.7602,
+    "transfer_s": 18.7602,
+    "copied_bytes": 393216,
+    "complete_sampler_intervals": 17,
+    "covered_seconds": 17.5774,
+    "intervals_reporting_worker_cpu": 0,
+    "reported_user_cpu_s": 0.0,
+    "reported_kernel_cpu_s": 0.0,
+    "worker_name": "victory-wide-0",
+    "observed_thread_states": {
+      "Wait / Executive": 23
+    },
+    "busiest_threads": [
+      {
+        "name": "(unnamed)",
+        "cpu_s": 17.4375
+      },
+      {
+        "name": "(unnamed)",
+        "cpu_s": 5.1719
+      },
+      {
+        "name": "D3D Background Thread 2",
+        "cpu_s": 0.5781
+      },
+      {
+        "name": "victory-pipelines-4",
+        "cpu_s": 0.3438
+      }
+    ]
+  },
+  {
+    "segment": "ends_after_last_photo",
+    "end_relative_s": 54.893,
+    "wall_s": 18.7512,
+    "transfer_s": 18.7512,
+    "copied_bytes": 196608,
+    "complete_sampler_intervals": 17,
+    "covered_seconds": 17.5774,
+    "intervals_reporting_worker_cpu": 0,
+    "reported_user_cpu_s": 0.0,
+    "reported_kernel_cpu_s": 0.0,
+    "worker_name": "victory-wide-5",
+    "observed_thread_states": {
+      "Wait / Executive": 23
+    },
+    "busiest_threads": [
+      {
+        "name": "(unnamed)",
+        "cpu_s": 17.4375
+      },
+      {
+        "name": "(unnamed)",
+        "cpu_s": 5.1719
+      },
+      {
+        "name": "D3D Background Thread 2",
+        "cpu_s": 0.5781
+      },
+      {
+        "name": "victory-pipelines-4",
+        "cpu_s": 0.3438
+      }
+    ]
+  }
+]
