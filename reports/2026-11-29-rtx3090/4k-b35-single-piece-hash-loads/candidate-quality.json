@@ -1,0 +1,53 @@
+{
+  "median_draw_calls_per_present": 4672,
+  "output_pixels": [
+    3840,
+    2160
+  ],
+  "min_free_physical_gib": 5.674346923828125,
+  "working_set_limit_gib": 8.0,
+  "renderer_sha256": "4afac0b194f7495e5fb63ff7006e0103032cd3f773bf493b13f55e2d14f18e9f",
+  "median_resident_gib": 7.96771240234375,
+  "peak_resident_gib": 8.0,
+  "draw_samples_columns": [
+    "draws_per_frame",
+    "missing_pipeline",
+    "building",
+    "indirect_drops"
+  ],
+  "draw_samples": [
+    [
+      4937,
+      422,
+      215,
+      624
+    ],
+    [
+      3988,
+      424,
+      206,
+      569
+    ],
+    [
+      4461,
+      442,
+      198,
+      604
+    ],
+    [
+      4737,
+      459,
+      189,
+      617
+    ],
+    [
+      4940,
+      442,
+      181,
+      586
+    ]
+  ],
+  "gpu_samples": 13,
+  "median_gpu_utilization_percent": 95.0,
+  "mean_board_power_watts": 109.26
+}

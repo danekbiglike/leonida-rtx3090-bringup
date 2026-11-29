@@ -1,0 +1,28 @@
+{
+  "transfer": {
+    "samples": 24,
+    "medians": {
+      "mib": 24.05,
+      "ordinary_runs": 520.0,
+      "scatter_words": 72054.5,
+      "snapshot_ms": 2.91
+    }
+  },
+  "passes": {
+    "samples": 24,
+    "medians": {
+      "rehash_dispatches": 166.5,
+      "pieces_rehashed": 278.5,
+      "compare_dispatches": 335.0
+    }
+  },
+  "staging": {
+    "samples": 24,
+    "medians": {
+      "fills": 7394.969999999999,
+      "copies": 0.0,
+      "kib_read": 3996.55,
+      "intermediate_reads": 1094.4499999999998
+    }
+  }
+}

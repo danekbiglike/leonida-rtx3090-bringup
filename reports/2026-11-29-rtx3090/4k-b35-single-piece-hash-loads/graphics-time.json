@@ -1,0 +1,18 @@
+{
+  "gputime": {
+    "intervals": 14,
+    "seconds": 28.014,
+    "presents": 390,
+    "measured_fps": 13.92,
+    "engine_busy_percent": 78.72,
+    "estimated_3d_active_ms_per_present": 56.54
+  },
+  "load32": {
+    "intervals": 12,
+    "seconds": 24.023,
+    "presents": 289,
+    "measured_fps": 12.03,
+    "engine_busy_percent": 75.49,
+    "estimated_3d_active_ms_per_present": 62.75
+  }
+}

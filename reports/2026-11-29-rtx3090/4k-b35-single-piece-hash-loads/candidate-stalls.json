@@ -1,0 +1,11 @@
+[
+  {
+    "end_relative_s": 19.268626,
+    "gap_ms": 507.573,
+    "inside_process_samples": 0,
+    "inside_disk_samples": 1,
+    "slow_copy_reports": 0,
+    "system_pages_in_per_s_median": 266.17301,
+    "paging_disk_read_mib_per_s_median": 0.0
+  }
+]

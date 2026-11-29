@@ -1,0 +1,44 @@
+{
+  "gputime": {
+    "route_presents": 413,
+    "reports": 29,
+    "coverage_seconds": 28.920773,
+    "totals": {
+      "presents": 404,
+      "uploads": 4830,
+      "checks": 5437,
+      "upload_ns": 863447136,
+      "rehash_ns": 51507680,
+      "compare_ns": 239554560,
+      "full": 0,
+      "invalid": 0,
+      "unsampled": 0
+    },
+    "gpu_ms_per_present": {
+      "upload": 2.1372,
+      "rehash": 0.1275,
+      "compare": 0.593
+    }
+  },
+  "load32": {
+    "route_presents": 307,
+    "reports": 24,
+    "coverage_seconds": 24.449419,
+    "totals": {
+      "presents": 296,
+      "uploads": 3337,
+      "checks": 3745,
+      "upload_ns": 647060288,
+      "rehash_ns": 43664384,
+      "compare_ns": 187948032,
+      "full": 0,
+      "invalid": 0,
+      "unsampled": 0
+    },
+    "gpu_ms_per_present": {
+      "upload": 2.186,
+      "rehash": 0.1475,
+      "compare": 0.635
+    }
+  }
+}
