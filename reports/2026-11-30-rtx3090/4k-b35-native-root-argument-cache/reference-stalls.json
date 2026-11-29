@@ -1,0 +1,11 @@
+[
+  {
+    "end_relative_s": 6.83406,
+    "gap_ms": 253.821,
+    "inside_process_samples": 0,
+    "inside_disk_samples": 0,
+    "slow_copy_reports": 0,
+    "process_logical_processors_median": 7.4,
+    "busiest_thread_logical_processors_median": 0.55
+  }
+]

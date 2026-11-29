@@ -1,0 +1,29 @@
+{
+  "1": {
+    "groups": 101,
+    "weight": 2717,
+    "matched_mean_ms_original": 0.146647,
+    "matched_mean_ms_candidate": 0.170005,
+    "change_percent": 15.93,
+    "covered_sampled_gpu_percent_original": 85.95,
+    "covered_sampled_gpu_percent_candidate": 73.58
+  },
+  "3": {
+    "groups": 73,
+    "weight": 2678,
+    "matched_mean_ms_original": 0.144172,
+    "matched_mean_ms_candidate": 0.165338,
+    "change_percent": 14.68,
+    "covered_sampled_gpu_percent_original": 81.42,
+    "covered_sampled_gpu_percent_candidate": 69.38
+  },
+  "5": {
+    "groups": 61,
+    "weight": 2637,
+    "matched_mean_ms_original": 0.143404,
+    "matched_mean_ms_candidate": 0.164812,
+    "change_percent": 14.93,
+    "covered_sampled_gpu_percent_original": 78.9,
+    "covered_sampled_gpu_percent_candidate": 68.06
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "cache_enabled": true,
+  "covered_seconds": 32.279175,
+  "recorded_argument_checks": 7978752,
+  "skipped_setters": 952576,
+  "omitted_percent": 11.939,
+  "native_presents": 416,
+  "counter_batch": 128,
+  "same_constants": 8576,
+  "sent_constants": 4785024,
+  "same_resources": 944000,
+  "sent_resources": 2241152
+}

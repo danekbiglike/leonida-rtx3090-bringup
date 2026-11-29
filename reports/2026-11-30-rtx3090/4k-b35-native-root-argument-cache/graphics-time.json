@@ -1,0 +1,18 @@
+{
+  "listtime": {
+    "intervals": 14,
+    "seconds": 28.016,
+    "presents": 387,
+    "measured_fps": 13.81,
+    "engine_busy_percent": 77.56,
+    "estimated_3d_active_ms_per_present": 56.14
+  },
+  "rootbind": {
+    "intervals": 16,
+    "seconds": 32.028,
+    "presents": 416,
+    "measured_fps": 12.99,
+    "engine_busy_percent": 77.48,
+    "estimated_3d_active_ms_per_present": 59.65
+  }
+}
