@@ -1,5 +1,7 @@
 # GTA VI Xbox to PC on an RTX 3090 with Leonida
 
+**16.79 native FPS in the 4K prison corridor.** Explore our indexed-renderer experiment, compare our VIctory-NVIDIA test with Vice-Tay, and help test the source. [Read the build comparison](reports/2026-11-30-rtx3090/4k-rtx3090-build-comparison/)
+
 ## RTX 3090 gameplay reports
 
 The descriptor heap lifetime fix and the texture queue optimization passed thirty descriptor tests. The RTX 3090 measured **3.08 FPS walking along the prison corridor** and **2.44 FPS entering the common room**. [Source patch, escort screenshots and per-frame measurements](reports/2026-11-26-rtx3090/heap-owner-escort.md)
