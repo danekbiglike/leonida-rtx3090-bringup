@@ -1,0 +1,37 @@
+[
+  {
+    "end_relative_s": 0.247506,
+    "gap_ms": 548.677,
+    "inside_process_samples": 1,
+    "inside_disk_samples": 0,
+    "slow_copy_reports": 0
+  },
+  {
+    "end_relative_s": 1.078722,
+    "gap_ms": 517.266,
+    "inside_process_samples": 0,
+    "inside_disk_samples": 1,
+    "slow_copy_reports": 0,
+    "system_pages_in_per_s_median": 315.946352,
+    "paging_disk_read_mib_per_s_median": 0.5155374617385864,
+    "process_logical_processors_median": 9.28,
+    "busiest_thread_logical_processors_median": 0.72
+  },
+  {
+    "end_relative_s": 2.215857,
+    "gap_ms": 453.3,
+    "inside_process_samples": 1,
+    "inside_disk_samples": 0,
+    "slow_copy_reports": 0
+  },
+  {
+    "end_relative_s": 1.643019,
+    "gap_ms": 452.313,
+    "inside_process_samples": 0,
+    "inside_disk_samples": 0,
+    "slow_copy_reports": 0,
+    "gpu_utilization_percent_samples": [
+      92.0
+    ]
+  }
+]

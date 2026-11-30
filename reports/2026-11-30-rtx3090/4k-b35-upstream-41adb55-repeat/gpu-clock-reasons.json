@@ -1,0 +1,39 @@
+{
+  "samples": 32,
+  "graphics_mhz_min_median_max": [
+    810.0,
+    1230.0,
+    1485.0
+  ],
+  "reported_pstates": {
+    "P3": 13,
+    "P0": 14,
+    "P2": 5
+  },
+  "clock_reason_samples": {
+    "gpu_idle": {
+      "Active": 32
+    },
+    "sw_power_cap": {
+      "Not Active": 32
+    },
+    "hw_slowdown": {
+      "Not Active": 32
+    },
+    "sw_thermal_slowdown": {
+      "Not Active": 32
+    },
+    "hw_thermal_slowdown": {
+      "Not Active": 32
+    },
+    "hw_power_brake_slowdown": {
+      "Not Active": 32
+    }
+  },
+  "board_power_w_median": 132.87,
+  "board_power_w_peak": 159.77,
+  "configured_power_limit_w": [
+    370.0
+  ],
+  "maximum_gpu_temperature_c": 62
+}

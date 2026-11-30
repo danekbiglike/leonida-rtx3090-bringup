@@ -1,0 +1,18 @@
+{
+  "upstream41": {
+    "presents": 227,
+    "seconds": 19.948,
+    "sliding_five_second_min_fps": 7.4,
+    "worst_window_start_seconds": 0.0,
+    "complete_intervals": 226,
+    "complete_intervals_at_or_below_40ms_percent": 8.85
+  },
+  "upstream41-repeat": {
+    "presents": 411,
+    "seconds": 31.604,
+    "sliding_five_second_min_fps": 7.8,
+    "worst_window_start_seconds": 0.032102,
+    "complete_intervals": 410,
+    "complete_intervals_at_or_below_40ms_percent": 9.02
+  }
+}

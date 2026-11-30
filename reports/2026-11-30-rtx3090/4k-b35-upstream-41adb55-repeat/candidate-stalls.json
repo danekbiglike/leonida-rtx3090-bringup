@@ -1,0 +1,80 @@
+[
+  {
+    "end_relative_s": 1.899739,
+    "gap_ms": 387.78,
+    "inside_process_samples": 1,
+    "inside_disk_samples": 1,
+    "slow_copy_reports": 0,
+    "system_pages_in_per_s_median": 2564.830749,
+    "paging_disk_read_mib_per_s_median": 6.298915218639374,
+    "gpu_utilization_percent_samples": [
+      93.0
+    ]
+  },
+  {
+    "end_relative_s": 27.146091,
+    "gap_ms": 352.523,
+    "inside_process_samples": 0,
+    "inside_disk_samples": 1,
+    "slow_copy_reports": 0,
+    "system_pages_in_per_s_median": 2191.96186,
+    "paging_disk_read_mib_per_s_median": 6.1053625166921615
+  },
+  {
+    "end_relative_s": 26.527305,
+    "gap_ms": 311.182,
+    "inside_process_samples": 0,
+    "inside_disk_samples": 0,
+    "slow_copy_reports": 0,
+    "process_logical_processors_median": 7.72,
+    "busiest_thread_logical_processors_median": 0.49
+  },
+  {
+    "end_relative_s": 2.790606,
+    "gap_ms": 305.94,
+    "inside_process_samples": 1,
+    "inside_disk_samples": 0,
+    "slow_copy_reports": 0
+  },
+  {
+    "end_relative_s": 1.257087,
+    "gap_ms": 302.023,
+    "inside_process_samples": 0,
+    "inside_disk_samples": 0,
+    "slow_copy_reports": 0
+  },
+  {
+    "end_relative_s": 0.955064,
+    "gap_ms": 300.319,
+    "inside_process_samples": 0,
+    "inside_disk_samples": 1,
+    "slow_copy_reports": 0,
+    "system_pages_in_per_s_median": 2311.082275,
+    "paging_disk_read_mib_per_s_median": 5.984588051334381
+  },
+  {
+    "end_relative_s": 0.313827,
+    "gap_ms": 281.724,
+    "inside_process_samples": 0,
+    "inside_disk_samples": 0,
+    "slow_copy_reports": 0
+  },
+  {
+    "end_relative_s": 2.484665,
+    "gap_ms": 280.508,
+    "inside_process_samples": 0,
+    "inside_disk_samples": 0,
+    "slow_copy_reports": 0,
+    "process_logical_processors_median": 6.62,
+    "busiest_thread_logical_processors_median": 0.62
+  },
+  {
+    "end_relative_s": 1.511958,
+    "gap_ms": 254.871,
+    "inside_process_samples": 0,
+    "inside_disk_samples": 0,
+    "slow_copy_reports": 0,
+    "process_logical_processors_median": 9.31,
+    "busiest_thread_logical_processors_median": 0.8
+  }
+]

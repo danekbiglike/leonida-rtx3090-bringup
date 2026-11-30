@@ -1,0 +1,30 @@
+{
+  "upstream41": {
+    "start_image": "1795994997652.jpg",
+    "end_image": "1795995013779.jpg",
+    "seconds": 16.127,
+    "presents": 181,
+    "fps": 11.223414150182924,
+    "p95_ms": 142.652,
+    "five_second_fps": [
+      7.4,
+      13.2,
+      12.6
+    ]
+  },
+  "upstream41-repeat": {
+    "start_image": "1795995585638.jpg",
+    "end_image": "1795995610685.jpg",
+    "seconds": 25.047,
+    "presents": 329,
+    "fps": 13.135305625424202,
+    "p95_ms": 133.573,
+    "five_second_fps": [
+      8.0,
+      15.8,
+      13.6,
+      15.8,
+      12.6
+    ]
+  }
+}

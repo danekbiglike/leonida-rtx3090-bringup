@@ -1,0 +1,18 @@
+{
+  "upstream41": {
+    "intervals": 9,
+    "seconds": 18.01,
+    "presents": 210,
+    "measured_fps": 11.66,
+    "engine_busy_percent": 77.04,
+    "estimated_3d_active_ms_per_present": 66.07
+  },
+  "upstream41-repeat": {
+    "intervals": 15,
+    "seconds": 30.012,
+    "presents": 397,
+    "measured_fps": 13.23,
+    "engine_busy_percent": 76.38,
+    "estimated_3d_active_ms_per_present": 57.74
+  }
+}
