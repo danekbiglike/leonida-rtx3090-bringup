@@ -1,0 +1,114 @@
+diff --git a/apps/victory/src/run.rs b/apps/victory/src/run.rs
+index 2c54994..59187e5 100644
+--- a/apps/victory/src/run.rs
++++ b/apps/victory/src/run.rs
+@@ -245,7 +245,7 @@ pub fn run(
+         HostPolicy::default()
+     });
+     let wanted = |dll: &str| title_dll(&resolver.host, dll);
+-    let title_dir = exe.parent().unwrap_or(Path::new("."));
++    let title_dir = cfg.game_dir.as_deref().unwrap_or_else(|| exe.parent().unwrap_or(Path::new(".")));
+     // A missing manifest leaves id 0 and no storage quota.
+     let manifest =
+         std::fs::read_to_string(title_dir.join("MicrosoftGame.config")).unwrap_or_default();
+diff --git a/crates/victory-gpu/src/host.rs b/crates/victory-gpu/src/host.rs
+index f4fb7c9..b9d3c33 100644
+--- a/crates/victory-gpu/src/host.rs
++++ b/crates/victory-gpu/src/host.rs
+@@ -5274,6 +5274,7 @@ fn late_line(frames: f64) {
+ pub(crate) mod aside;
+ pub(crate) mod awake;
+ mod mapping_fence;
++mod frame_log;
+ mod prelude_pool;
+ mod title_stock;
+ mod card_steps;
+@@ -11081,6 +11082,7 @@ fn meter_lines(lines: impl FnOnce() + Send + 'static) {
+ 
+ struct Meter {
+     last_present: windows::core::HRESULT,
++    frame_log: Option<frame_log::FrameLog>,
+     since: std::time::Instant,
+     frames: u32,
+     #[cfg(feature = "diagnostics")]
+@@ -11096,6 +11098,7 @@ impl Meter {
+         let now = std::time::Instant::now();
+         Meter {
+             last_present: windows::Win32::Foundation::S_OK,
++            frame_log: frame_log::FrameLog::open(now, crate::draw::drawn()),
+             since: now,
+             frames: 0,
+             #[cfg(feature = "diagnostics")]
+@@ -11128,6 +11131,12 @@ impl Meter {
+ 
+     /// Counts a presented frame.
+     fn frame(&mut self, hwnd: HWND) {
++        if let Some(log) = &mut self.frame_log
++            && let Err(error) = log.present(std::time::Instant::now(), crate::draw::drawn())
++        {
++            tracing::warn!(%error, "stopped writing frame CSV");
++            self.frame_log = None;
++        }
+         #[cfg(feature = "diagnostics")]
+         tracing::debug!(target: "victory_gpu::frame", token = crate::frame::current(), "present");
+         #[cfg(feature = "diagnostics")]
+diff --git a/crates/victory-hle/src/modules/gameinput.rs b/crates/victory-hle/src/modules/gameinput.rs
+index 83ebed6..8baa04d 100644
+--- a/crates/victory-hle/src/modules/gameinput.rs
++++ b/crates/victory-hle/src/modules/gameinput.rs
+@@ -1366,7 +1366,7 @@ mod host {
+                 Some((file.into(), taken.into()))
+             });
+         /// Keys held, until when; when the file was last looked at.
+-        type Held = (Vec<(Instant, u8)>, Option<Instant>);
++        type Held = (Vec<(Instant, Instant, u8)>, Option<Instant>);
+         static HELD: Mutex<Held> = Mutex::new((Vec::new(), None));
+         let Some((file, taken)) = &*FILE else {
+             return Vec::new();
+@@ -1382,8 +1382,8 @@ mod host {
+                 held.0.extend(asked(&text, now));
+             }
+         }
+-        held.0.retain(|&(until, _)| until > now);
+-        held.0.iter().map(|&(_, vk)| vk).collect()
++        held.0.retain(|&(_, until, _)| until > now);
++        held.0.iter().filter(|&&(from, _, _)| from <= now).map(|&(_, _, vk)| vk).collect()
+     }
+ 
+     /// What the keys file holds, taken away: it is first renamed to `taken`
+@@ -1400,13 +1400,17 @@ mod host {
+     /// The keys of a [`asked_keys`] file read at `now`: each with the time
+     /// it is held until. Lines that do not read as `<key> <seconds>` are
+     /// left out.
+-    fn asked(text: &str, now: Instant) -> Vec<(Instant, u8)> {
++    fn asked(text: &str, now: Instant) -> Vec<(Instant, Instant, u8)> {
+         text.lines()
+             .filter_map(|line| {
+                 let mut words = line.split_whitespace();
+                 let vk = key_code(words.next()?)?;
+                 let long = Duration::try_from_secs_f64(words.next()?.parse().ok()?).ok()?;
+-                Some((now + long, vk))
++                let delay = words.next().and_then(|word| word.parse::<f64>().ok())
++                    .and_then(|seconds| Duration::try_from_secs_f64(seconds).ok())
++                    .unwrap_or_default();
++                let start = now + delay;
++                Some((start, start + long, vk))
+             })
+             .collect()
+     }
+@@ -1452,12 +1456,12 @@ mod host {
+     #[test]
+     fn a_keys_file_holds_each_key_for_its_seconds() {
+         let now = Instant::now();
+-        let asked = asked("Enter 0.2\nJ 1.5\nnot a key 3\nW -1\nX\n", now);
++        let asked = asked("Enter 0.2\nJ 1.5 2\nnot a key 3\nW -1\nX\n", now);
+         assert_eq!(
+             asked,
+             [
+-                (now + Duration::from_millis(200), 0x0D),
+-                (now + Duration::from_millis(1500), b'J')
++                (now, now + Duration::from_millis(200), 0x0D),
++                (now + Duration::from_secs(2), now + Duration::from_millis(3500), b'J')
+             ]
+         );
+     }
