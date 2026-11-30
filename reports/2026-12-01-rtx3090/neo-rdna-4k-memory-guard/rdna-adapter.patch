@@ -1,0 +1,315 @@
+diff --git a/apps/victory/src/run.rs b/apps/victory/src/run.rs
+index ee433ba..e537267 100644
+--- a/apps/victory/src/run.rs
++++ b/apps/victory/src/run.rs
+@@ -115,7 +115,7 @@ pub fn run(
+         HostPolicy::default()
+     });
+     let wanted = |dll: &str| title_dll(&resolver.host, dll);
+-    let title_dir = exe.parent().unwrap_or(Path::new("."));
++    let title_dir = cfg.game_dir.as_deref().unwrap_or_else(|| exe.parent().unwrap_or(Path::new(".")));
+     // A missing manifest leaves id 0 and no storage quota.
+     let manifest =
+         std::fs::read_to_string(title_dir.join("MicrosoftGame.config")).unwrap_or_default();
+diff --git a/crates/victory-gpu/src/host.rs b/crates/victory-gpu/src/host.rs
+index 665040a..7ca5531 100644
+--- a/crates/victory-gpu/src/host.rs
++++ b/crates/victory-gpu/src/host.rs
+@@ -3951,6 +3951,7 @@ fn late_line(frames: f64) {
+ pub(crate) mod aside;
+ pub(crate) mod awake;
+ mod card_steps;
++mod frame_log;
+ #[cfg_attr(not(feature = "diagnostics"), allow(dead_code))]
+ pub(crate) mod indirects;
+ mod panel;
+@@ -10163,6 +10164,7 @@ fn meter_lines(lines: impl FnOnce() + Send + 'static) {
+ 
+ struct Meter {
+     last_present: windows::core::HRESULT,
++    frame_log: Option<frame_log::FrameLog>,
+     since: std::time::Instant,
+     frames: u32,
+     frame_times: Option<FrameTimes>,
+@@ -10185,6 +10187,7 @@ impl Meter {
+         let now = std::time::Instant::now();
+         Meter {
+             last_present: windows::Win32::Foundation::S_OK,
++            frame_log: frame_log::FrameLog::open(now, crate::draw::drawn()),
+             since: now,
+             frames: 0,
+             frame_times: crate::switch::on("VICTORY_FRAME_TIMES").then(FrameTimes::default),
+@@ -10217,6 +10220,12 @@ impl Meter {
+ 
+     /// Counts a presented frame.
+     fn frame(&mut self, hwnd: HWND) {
++        if let Some(log) = &mut self.frame_log
++            && let Err(error) = log.present(std::time::Instant::now(), crate::draw::drawn())
++        {
++            tracing::warn!(%error, "stopped writing frame CSV");
++            self.frame_log = None;
++        }
+         #[cfg(feature = "diagnostics")]
+         tracing::debug!(target: "victory_gpu::frame", token = crate::frame::current(), "present");
+         #[cfg(feature = "diagnostics")]
+diff --git a/crates/victory-hle/src/modules/gameinput.rs b/crates/victory-hle/src/modules/gameinput.rs
+index 3552d9d..4346522 100644
+--- a/crates/victory-hle/src/modules/gameinput.rs
++++ b/crates/victory-hle/src/modules/gameinput.rs
+@@ -1246,6 +1246,7 @@ mod host {
+             let mut down = scripted();
+             #[cfg(not(feature = "diagnostics"))]
+             let mut down = Vec::new();
++            down.extend(live());
+             if focused() {
+                 // Left/right modifier keys only, as devices report them; no
+                 // mouse buttons (below 0x08).
+@@ -1291,6 +1292,103 @@ mod host {
+         })
+     }
+ 
++    fn key_code(name: &str) -> Option<u8> {
++        Some(match name.trim() {
++            "Enter" => 0x0D,
++            "Esc" => 0x1B,
++            "Tab" => 0x09,
++            "Back" => 0x08,
++            "Up" => 0x26,
++            "Down" => 0x28,
++            "Left" => 0x25,
++            "Right" => 0x27,
++            k if k.len() == 1 && k.as_bytes()[0].is_ascii_alphanumeric() => k.as_bytes()[0].to_ascii_uppercase(),
++            _ => return None,
++        })
++    }
++
++    struct LiveKey {
++        from: Instant,
++        hold: Duration,
++        vk: u8,
++    }
++
++    /// One line of `VICTORY_KEYS_FILE`: `<key> [<hold s> [<after s>]]`, held
++    /// 0.2 s by default, starting `after` seconds after it is read (0 by
++    /// default). `None` for a line that says nothing of the kind.
++    fn live_line(line: &str, read: Instant) -> Option<LiveKey> {
++        let mut words = line.split_whitespace();
++        let vk = key_code(words.next()?)?;
++        let mut seconds = || words.next().and_then(|w| w.parse::<f64>().ok()).and_then(|s| Duration::try_from_secs_f64(s).ok());
++        let hold = seconds().unwrap_or(Duration::from_millis(200)).min(Duration::from_secs(60));
++        let after = seconds().unwrap_or_default().min(Duration::from_secs(600));
++        Some(LiveKey { from: read + after, hold, vk })
++    }
++
++    /// Debugging aid for a driver outside the process:
++    /// `VICTORY_KEYS_FILE=<file>`, a text file the driver appends lines to
++    /// while the title runs, each `<key> [<hold seconds> [<after seconds>]]`
++    /// (keys as [`key_code`] names them), e.g. `Enter`, `W 3` (walk ahead for
++    /// three seconds) or `Enter 0.2 5`. A thread of ours reads what was
++    /// appended every 50 ms; lines in the file before the run are skipped.
++    /// With or without focus, as [`scripted`]. The keys held now.
++    fn live() -> Vec<u8> {
++        use std::io::{Read, Seek, SeekFrom};
++        use std::sync::Mutex;
++        static KEYS: Mutex<Vec<LiveKey>> = Mutex::new(Vec::new());
++        static STARTED: std::sync::Once = std::sync::Once::new();
++        STARTED.call_once(|| {
++            let Some(path) = std::env::var_os("VICTORY_KEYS_FILE") else { return };
++            tracing::info!(file = %std::path::Path::new(&path).display(), "keys are read from a file as it grows (VICTORY_KEYS_FILE)");
++            let _ = std::thread::Builder::new().name("victory-keys-file".into()).spawn(move || {
++                // Skip what is there already.
++                let mut at = std::fs::metadata(&path).map_or(0, |m| m.len());
++                let mut rest = String::new();
++                loop {
++                    std::thread::sleep(Duration::from_millis(50));
++                    let Ok(mut file) = std::fs::File::open(&path) else { continue };
++                    let len = file.metadata().map_or(0, |m| m.len());
++                    if len < at {
++                        // Emptied or replaced: read it from the start.
++                        at = 0;
++                        rest.clear();
++                    }
++                    if len == at || file.seek(SeekFrom::Start(at)).is_err() {
++                        continue;
++                    }
++                    let mut bytes = Vec::new();
++                    let Ok(n) = file.read_to_end(&mut bytes) else { continue };
++                    at += n as u64;
++                    rest.push_str(&String::from_utf8_lossy(&bytes));
++                    let read = Instant::now();
++                    // Whole lines only; a line still being written waits.
++                    let Some(end) = rest.rfind('\n') else { continue };
++                    let lines: String = rest.drain(..=end).collect();
++                    let mut keys = KEYS.lock().unwrap_or_else(|e| e.into_inner());
++                    for line in lines.lines().filter(|l| !l.trim().is_empty()) {
++                        match live_line(line, read) {
++                            Some(key) => keys.push(key),
++                            None => tracing::warn!(line, "VICTORY_KEYS_FILE: not a key line"),
++                        }
++                    }
++                }
++            });
++        });
++        let now = Instant::now();
++        let mut keys = KEYS.lock().unwrap_or_else(|e| e.into_inner());
++        keys.retain(|k| now < k.from + k.hold);
++        keys.iter().filter(|k| k.from <= now).map(|k| k.vk).collect()
++    }
++
++    #[test]
++    fn live_input_respects_start_delay() {
++        let now = Instant::now();
++        let key = live_line("W 2 3", now).unwrap();
++        assert_eq!(key.vk, b'W');
++        assert_eq!(key.from, now + Duration::from_secs(3));
++        assert_eq!(key.hold, Duration::from_secs(2));
++    }
++
+     /// Debugging aid: `VICTORY_KEYS=<seconds>:<key>,...` holds each key for
+     /// 0.2 s that long after input starts (`<from>-<to>:<key>`: all that
+     /// time), with or without focus. A key is a
+diff --git a/crates/victory-hle/src/modules/xmem.rs b/crates/victory-hle/src/modules/xmem.rs
+index 94dd86c..4a56551 100644
+--- a/crates/victory-hle/src/modules/xmem.rs
++++ b/crates/victory-hle/src/modules/xmem.rs
+@@ -31,6 +31,7 @@ use windows_sys::Win32::System::Threading::GetCurrentProcess;
+ use windows_sys::core::BOOL;
+ 
+ use crate::{HleModule, hle_export};
++mod ssd_pool;
+ 
+ const MIB: usize = 1 << 20;
+ 
+@@ -523,6 +524,7 @@ const PAGE: usize = 64 << 10;
+ 
+ struct Section {
+     handle: HANDLE,
++    backing: Option<ssd_pool::Backing>,
+     pages: usize,
+     /// A view of the whole section, kept ([`Section::window`]); 0 if the
+     /// host gave none.
+@@ -557,6 +559,9 @@ impl Section {
+         if base == 0 {
+             return None;
+         }
++        if self.backing.is_some() {
++            return Some(base + index * PAGE);
++        }
+         let missing = |page: usize| self.committed[page / 64].load(Ordering::Acquire) >> (page % 64) & 1 == 0;
+         let mut page = index;
+         while page < index + n {
+@@ -585,6 +590,9 @@ impl Section {
+     /// all of them are ([`lean`]): committed for one view is for all.
+     fn commit_shown(&self, index: usize, base: usize, len: usize) -> bool {
+         use std::sync::atomic::Ordering;
++        if self.backing.is_some() {
++            return true;
++        }
+         let pages = index..(index + len / PAGE).min(self.pages);
+         let bit = |p: usize| (&self.committed[p / 64], 1 << (p % 64));
+         let done = || {
+@@ -785,20 +793,25 @@ pub extern "system" fn XMemAllocatePhysicalPages(
+     // A pagefile-backed section of `size` bytes, its pages committed when
+     // first mapped or written (`commit`): the title asks for 6.1
+     // GiB at once, which a busy host often cannot commit (error 1450).
+-    // SAFETY: plain section creation.
+-    let handle = unsafe {
+-        CreateFileMappingW(
+-            INVALID_HANDLE_VALUE,
+-            std::ptr::null(),
+-            // Under Wine a committed section is a sparse file, free until
+-            // touched, and committing a reserved one page by page costs a
+-            // wineserver request each that scans every range committed so
+-            // far: commit it whole there.
+-            PAGE_READWRITE | if on_wine() { SEC_COMMIT } else { SEC_RESERVE },
+-            (size as u64 >> 32) as u32,
+-            size as u32,
+-            std::ptr::null(),
+-        )
++    let (handle, backing) = if let Some((handle, file)) = ssd_pool::Backing::for_pool(size) {
++        (handle, Some(file))
++    } else {
++        // SAFETY: unnamed section managed by the kernel.
++        let handle = unsafe {
++            CreateFileMappingW(
++                INVALID_HANDLE_VALUE,
++                std::ptr::null(),
++                // Under Wine a committed section is a sparse file, free until
++                // touched, and committing a reserved one page by page costs a
++                // wineserver request each that scans every range committed so
++                // far: commit it whole there.
++                PAGE_READWRITE | if on_wine() { SEC_COMMIT } else { SEC_RESERVE },
++                (size as u64 >> 32) as u32,
++                size as u32,
++                std::ptr::null(),
++            )
++        };
++        (handle, None)
+     };
+     if handle.is_null() {
+         let error = std::io::Error::last_os_error();
+@@ -814,9 +827,10 @@ pub extern "system" fn XMemAllocatePhysicalPages(
+     );
+     // For the GPU side's in-place census: only a committed section can be
+     // opened as a host heap.
+-    victory_gpu::title_memory_section(handle as usize, size as u64, on_wine());
++    victory_gpu::title_memory_section(handle as usize, size as u64, backing.is_none() && on_wine());
+     let section = Arc::new(Section {
+         handle,
++        backing,
+         pages: n,
+         window: std::sync::OnceLock::new(),
+         committed: (0..n.div_ceil(64)).map(|_| std::sync::atomic::AtomicU64::new(0)).collect(),
+@@ -888,7 +902,7 @@ impl View {
+             return None;
+         }
+         let view = View { at, len };
+-        if !commit(at.Value as usize, len) {
++        if slice.section.backing.is_none() && !commit(at.Value as usize, len) {
+             tracing::warn!(error = %std::io::Error::last_os_error(), n, "physical pages not committed for a write");
+             return None;
+         }
+@@ -2191,6 +2205,43 @@ pub(crate) fn module() -> HleModule {
+ mod tests {
+     use super::*;
+ 
++    #[test]
++    fn file_pool_aliases_windows_and_releases_its_file() {
++        let dir = std::env::temp_dir().join(format!("victory-file-pool-test-{}", std::process::id()));
++        std::fs::create_dir(&dir).unwrap();
++        assert!(ssd_pool::Backing::create(&dir.join("missing"), 3 * PAGE).is_err());
++        let (handle, backing) = ssd_pool::Backing::create(&dir, 3 * PAGE).unwrap().unwrap();
++        assert!(ssd_pool::Backing::create(&dir, PAGE).unwrap().is_none());
++        let section = Arc::new(Section {
++            handle, pages: 3, backing: Some(backing), window: Default::default(),
++            committed: vec![AtomicU64::new(0)].into_boxed_slice(),
++        });
++        let slice = Slice { section: section.clone(), index: 1 };
++        let mut view = View::map(&slice, 1).expect("DirectStorage write view");
++        assert!(view.bytes().iter().all(|&byte| byte == 0));
++        let window = section.window(1, 1).unwrap() as *mut u8;
++        // SAFETY: reserve a placeholder and map this slice over it exactly
++        // as a title mapping does. All views are held throughout the checks.
++        unsafe {
++            let base = VirtualAlloc2(GetCurrentProcess(), std::ptr::null_mut(), PAGE,
++                MEM_RESERVE | MEM_RESERVE_PLACEHOLDER, PAGE_NOACCESS, std::ptr::null_mut(), 0);
++            assert!(!base.is_null());
++            assert!(show(base as usize, PAGE, &slice, true));
++            view.bytes()[PAGE - 1] = 41;
++            assert_eq!(base.cast::<u8>().add(PAGE - 1).read(), 41);
++            base.cast::<u8>().write(17);
++            assert_eq!(window.read(), 17);
++            assert_ne!(UnmapViewOfFile2(GetCurrentProcess(), MEMORY_MAPPED_VIEW_ADDRESS { Value: base }, MEM_PRESERVE_PLACEHOLDER), 0);
++            assert_ne!(VirtualFree(base, 0, MEM_RELEASE), 0);
++        }
++        drop(view);
++        drop(slice);
++        drop(section);
++        assert_eq!(std::fs::read_dir(&dir).unwrap().count(), 0);
++        std::fs::remove_dir(&dir).unwrap();
++    }
++
++
+     #[test]
+     fn a_release_of_size_zero_covers_its_whole_allocation() {
+         // SAFETY: a fresh allocation of ours, freed at the end.

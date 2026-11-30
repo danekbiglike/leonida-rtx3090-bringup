@@ -1,0 +1,199 @@
+diff --git a/apps/victory/src/run.rs b/apps/victory/src/run.rs
+index 9c027b1..8821bba 100644
+--- a/apps/victory/src/run.rs
++++ b/apps/victory/src/run.rs
+@@ -277,7 +277,7 @@ pub fn run(
+         HostPolicy::default()
+     });
+     let wanted = |dll: &str| title_dll(&resolver.host, dll);
+-    let title_dir = exe.parent().unwrap_or(Path::new("."));
++    let title_dir = cfg.game_dir.as_deref().unwrap_or_else(|| exe.parent().unwrap_or(Path::new(".")));
+     // A missing manifest leaves id 0 and no storage quota.
+     let manifest =
+         std::fs::read_to_string(title_dir.join("MicrosoftGame.config")).unwrap_or_default();
+diff --git a/crates/victory-gpu/src/host.rs b/crates/victory-gpu/src/host.rs
+index ab16176..c9514ed 100644
+--- a/crates/victory-gpu/src/host.rs
++++ b/crates/victory-gpu/src/host.rs
+@@ -4707,6 +4707,7 @@ fn late_line(frames: f64) {
+ pub(crate) mod aside;
+ pub(crate) mod awake;
+ mod card_steps;
++mod frame_log;
+ #[cfg(feature = "diagnostics")]
+ pub(crate) mod indirects;
+ mod font;
+@@ -10766,6 +10767,7 @@ fn frame_times_line(intervals: &mut Vec<f32>) {
+ }
+ 
+ struct Meter {
++    frame_log: Option<frame_log::FrameLog>,
+     since: std::time::Instant,
+     frames: u32,
+     #[cfg(feature = "diagnostics")]
+@@ -10900,6 +10902,7 @@ impl Meter {
+     fn new() -> Self {
+         let now = std::time::Instant::now();
+         Meter {
++            frame_log: frame_log::FrameLog::open(now, crate::draw::drawn()),
+             since: now,
+             frames: 0,
+             #[cfg(feature = "diagnostics")]
+@@ -11797,6 +11800,12 @@ impl Host {
+             p.panel.frame(p.meter.line_due());
+             p.advisor.frame();
+             p.menu.frame();
++            if shown.is_ok() && let Some(log) = &mut p.meter.frame_log
++                && let Err(error) = log.present(std::time::Instant::now(), crate::draw::drawn())
++            {
++                tracing::warn!(%error, "stopped writing frame CSV");
++                p.meter.frame_log = None;
++            }
+             p.meter.frame(p.hwnd);
+             showing.end();
+             #[cfg(feature = "diagnostics")]
+diff --git a/crates/victory-hle/src/modules/xmem.rs b/crates/victory-hle/src/modules/xmem.rs
+index 6744c31..b79a5ba 100644
+--- a/crates/victory-hle/src/modules/xmem.rs
++++ b/crates/victory-hle/src/modules/xmem.rs
+@@ -31,6 +31,7 @@ use windows_sys::Win32::System::Threading::GetCurrentProcess;
+ use windows_sys::core::BOOL;
+ 
+ use crate::{HleModule, hle_export};
++mod ssd_pool;
+ 
+ const MIB: usize = 1 << 20;
+ 
+@@ -527,6 +528,7 @@ const PAGE: usize = 64 << 10;
+ 
+ struct Section {
+     handle: HANDLE,
++    backing: Option<ssd_pool::Backing>,
+     pages: usize,
+     /// A view of the whole section, kept ([`Section::window`]); 0 if the
+     /// host gave none.
+@@ -561,6 +563,9 @@ impl Section {
+         if base == 0 {
+             return None;
+         }
++        if self.backing.is_some() {
++            return Some(base + index * PAGE);
++        }
+         let missing = |page: usize| self.committed[page / 64].load(Ordering::Acquire) >> (page % 64) & 1 == 0;
+         let mut page = index;
+         while page < index + n {
+@@ -589,6 +594,9 @@ impl Section {
+     /// all of them are ([`lean`]): committed for one view is for all.
+     fn commit_shown(&self, index: usize, base: usize, len: usize) -> bool {
+         use std::sync::atomic::Ordering;
++        if self.backing.is_some() {
++            return true;
++        }
+         let pages = index..(index + len / PAGE).min(self.pages);
+         let bit = |p: usize| (&self.committed[p / 64], 1 << (p % 64));
+         let done = || {
+@@ -861,20 +869,25 @@ pub extern "system" fn XMemAllocatePhysicalPages(
+     // A pagefile-backed section of `size` bytes, its pages committed when
+     // first mapped or written (`commit`): the title asks for 6.1
+     // GiB at once, which a busy host often cannot commit (error 1450).
+-    // SAFETY: plain section creation.
+-    let handle = unsafe {
+-        CreateFileMappingW(
+-            INVALID_HANDLE_VALUE,
+-            std::ptr::null(),
+-            // Under Wine a committed section is a sparse file, free until
+-            // touched, and committing a reserved one page by page costs a
+-            // wineserver request each that scans every range committed so
+-            // far: commit it whole there.
+-            PAGE_READWRITE | if on_wine() { SEC_COMMIT } else { SEC_RESERVE },
+-            (size as u64 >> 32) as u32,
+-            size as u32,
+-            std::ptr::null(),
+-        )
++    let (handle, backing) = if let Some((handle, file)) = ssd_pool::Backing::for_pool(size) {
++        (handle, Some(file))
++    } else {
++        // SAFETY: unnamed section managed by the kernel.
++        let handle = unsafe {
++            CreateFileMappingW(
++                INVALID_HANDLE_VALUE,
++                std::ptr::null(),
++                // Under Wine a committed section is a sparse file, free until
++                // touched, and committing a reserved one page by page costs a
++                // wineserver request each that scans every range committed so
++                // far: commit it whole there.
++                PAGE_READWRITE | if on_wine() { SEC_COMMIT } else { SEC_RESERVE },
++                (size as u64 >> 32) as u32,
++                size as u32,
++                std::ptr::null(),
++            )
++        };
++        (handle, None)
+     };
+     if handle.is_null() {
+         let error = std::io::Error::last_os_error();
+@@ -890,9 +903,10 @@ pub extern "system" fn XMemAllocatePhysicalPages(
+     );
+     // For the GPU side's in-place census: only a committed section can be
+     // opened as a host heap.
+-    victory_gpu::title_memory_section(handle as usize, size as u64, on_wine());
++    victory_gpu::title_memory_section(handle as usize, size as u64, backing.is_none() && on_wine());
+     let section = Arc::new(Section {
+         handle,
++        backing,
+         pages: n,
+         window: std::sync::OnceLock::new(),
+         committed: (0..n.div_ceil(64)).map(|_| std::sync::atomic::AtomicU64::new(0)).collect(),
+@@ -970,7 +984,7 @@ impl View {
+             return None;
+         }
+         let view = View { at, len };
+-        if !commit(at.Value as usize, len) {
++        if slice.section.backing.is_none() && !commit(at.Value as usize, len) {
+             tracing::warn!(error = %std::io::Error::last_os_error(), n, "physical pages not committed for a write");
+             return None;
+         }
+@@ -2997,6 +3011,43 @@ pub(crate) fn module() -> HleModule {
+ mod tests {
+     use super::*;
+ 
++    // danekbiglike/rtx3090-20261127-ssd-physical-pool
++    #[test]
++    fn file_pool_aliases_windows_and_releases_its_file() {
++        let dir = std::env::temp_dir().join(format!("victory-file-pool-test-{}", std::process::id()));
++        std::fs::create_dir(&dir).unwrap();
++        assert!(ssd_pool::Backing::create(&dir.join("missing"), 3 * PAGE).is_err());
++        let (handle, backing) = ssd_pool::Backing::create(&dir, 3 * PAGE).unwrap().unwrap();
++        assert!(ssd_pool::Backing::create(&dir, PAGE).unwrap().is_none());
++        let section = Arc::new(Section {
++            handle, pages: 3, backing: Some(backing), window: Default::default(),
++            committed: vec![AtomicU64::new(0)].into_boxed_slice(),
++        });
++        let slice = Slice { section: section.clone(), index: 1 };
++        let mut view = View::map(&slice, 1).expect("DirectStorage write view");
++        assert!(view.bytes().iter().all(|&byte| byte == 0));
++        let window = section.window(1, 1).unwrap() as *mut u8;
++        // SAFETY: reserve a placeholder and map this slice over it exactly
++        // as a title mapping does. All views are held throughout the checks.
++        unsafe {
++            let base = VirtualAlloc2(GetCurrentProcess(), std::ptr::null_mut(), PAGE,
++                MEM_RESERVE | MEM_RESERVE_PLACEHOLDER, PAGE_NOACCESS, std::ptr::null_mut(), 0);
++            assert!(!base.is_null());
++            assert!(show(base as usize, PAGE, &slice, true));
++            view.bytes()[PAGE - 1] = 41;
++            assert_eq!(base.cast::<u8>().add(PAGE - 1).read(), 41);
++            base.cast::<u8>().write(17);
++            assert_eq!(window.read(), 17);
++            assert_ne!(UnmapViewOfFile2(GetCurrentProcess(), MEMORY_MAPPED_VIEW_ADDRESS { Value: base }, MEM_PRESERVE_PLACEHOLDER), 0);
++            assert_ne!(VirtualFree(base, 0, MEM_RELEASE), 0);
++        }
++        drop(view);
++        drop(slice);
++        drop(section);
++        assert_eq!(std::fs::read_dir(&dir).unwrap().count(), 0);
++        std::fs::remove_dir(&dir).unwrap();
++    }
++
+     fn query(address: *const c_void) -> BasicInformation {
+         // SAFETY: plain data; zero is a valid value.
+         let mut info: BasicInformation = unsafe { std::mem::zeroed() };
