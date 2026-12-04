@@ -1,0 +1,88 @@
+--- a/crates/victory-gpu/src/shadow.rs
++++ b/crates/victory-gpu/src/shadow.rs
+@@ -46,6 +46,7 @@
+ 
+ /// A title buffer's host copy.
+ pub(crate) struct Shadow {
++    by_address_card_bytes: u64,
+     /// Title memory's pages of 4 KiB (from the one `start` lies in on), a bit
+     /// each, that what shaders wrote was put into since a refresh last looked
+     /// at them ([`Shadow::take_landed`]); empty until then.
+@@ -3232,6 +3233,9 @@
+ 
+ impl Drop for Shadow {
+     fn drop(&mut self) {
++        if self.by_address_card_bytes != 0 {
++            BY_ADDRESS_CARD_BYTES.fetch_sub(self.by_address_card_bytes, Ordering::Relaxed);
++        }
+         if self.place.is_some() {
+             // Never counted with the copies (`Shadow::placed`).
+             crate::inplace::gone(self.window, self.len);
+@@ -3719,6 +3723,7 @@
+         LIVE[0].fetch_add(1, Ordering::Relaxed);
+         LIVE[1].fetch_add(len, Ordering::Relaxed);
+         Shadow {
++            by_address_card_bytes: 0,
+             landings: Mutex::default(),
+             landing: Default::default(),
+             width: Default::default(),
+@@ -6187,6 +6192,25 @@
+         .any(|(key, entry)| entry.end > address && entry.end - key.0 <= most)
+ }
+ 
++// Count live card copies so retired resources return their share of the budget.
++static BY_ADDRESS_CARD_BYTES: AtomicU64 = AtomicU64::new(0);
++
++fn try_reserve_card_bytes(used: &AtomicU64, len: u64, limit: u64) -> bool {
++    used.fetch_update(Ordering::Relaxed, Ordering::Relaxed, |current| {
++        current.checked_add(len).filter(|&total| total <= limit)
++    }).is_ok()
++}
++
++#[test]
++fn card_budget_can_be_reused_after_retirement() {
++    let used = AtomicU64::new(0);
++    assert!(try_reserve_card_bytes(&used, 75, 100));
++    assert!(!try_reserve_card_bytes(&used, 50, 100));
++    assert_eq!(used.fetch_sub(75, Ordering::Relaxed), 75);
++    assert!(try_reserve_card_bytes(&used, 100, 100));
++    assert!(!try_reserve_card_bytes(&used, u64::MAX, u64::MAX));
++}
++
+ /// A copy of the memory `[start, start + len)` (an arena of
+ /// [`crate::memory`]'s, its directory, title memory around a small buffer)
+ /// for the programs that find memory by address, on the card: the structures
+@@ -6204,18 +6228,22 @@
+     // `VICTORY_MEMORY_CARD_MB` says otherwise), and while it has room; past
+     // that the side shaders see is in the PC's memory.
+     static MOST: std::sync::OnceLock<u64> = std::sync::OnceLock::new();
+-    static USED: AtomicU64 = AtomicU64::new(0);
+     let most = *MOST.get_or_init(|| {
+         let mb = std::env::var("VICTORY_MEMORY_CARD_MB").ok().and_then(|v| v.trim().parse::<u64>().ok());
+         mb.unwrap_or(4096) << 20
+     });
+     let room = host.video_memory().is_none_or(|[budget, used, ..]| used + len < budget / 100 * 97);
+     let (staging, data) = host.shared_buffer(len)?;
+-    let on_card = if room && USED.fetch_add(len, Ordering::Relaxed) + len <= most {
+-        host.uav_buffer(len)
++    let on_card = if room && try_reserve_card_bytes(&BY_ADDRESS_CARD_BYTES, len, most) {
++        let buffer = host.uav_buffer(len);
++        if buffer.is_none() {
++            BY_ADDRESS_CARD_BYTES.fetch_sub(len, Ordering::Relaxed);
++        }
++        buffer
+     } else {
+         None
+     };
++    let card_bytes = if on_card.is_some() { len } else { 0 };
+     let buffer = match on_card {
+         Some(buffer) => buffer,
+         None => host.shared_buffer(len)?.0,
+@@ -6228,6 +6256,7 @@
+     let gpu = unsafe { buffer.GetGPUVirtualAddress() };
+     let mut shadow = Shadow::new(buffer, data, gpu, start, len);
+     shadow.window = true;
++    shadow.by_address_card_bytes = card_bytes;
+     shadow.changes_only.store(true, Ordering::Relaxed);
+     shadow.card = Some(Card {
+         staging,
